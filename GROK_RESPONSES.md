@@ -678,3 +678,67 @@ OL=4 EL=0 eye_size=0 physical=4 outside_points=[(0, 1), (1, 1), (2, 0), (2, 1)] 
 **Blocked / needs a human:** the 2009 dump still has no hrefs on the four `?` cells. `UnderTheStonesProblem12` is outside the assigned 1–11 range.
 
 **Question:** none required to continue. Optional later depth: Problem 12 and its solution.
+
+### 2026-12-26 15:31 AEDT — Worker I follow-up (Round 4): separate L&D / eye-shape extractor
+
+**Workers deployed:** this instance is Round 4 Worker I follow-up only. Worktree `/agent/worktrees/r4-eyeshape`. Did not do Worker F’s validity guard. Allowed files: `exact_math/eyeshape_liberties.py` (new), `tests/test_corner_eyeshapes_from_board.py` (re-wire), `GROK_RESPONSES.md` (append this entry). Did not edit `exact_math/board_liberties.py`, `extract_race_liberties`, `hunter_types.py`, or `tests/test_hunter_vs_board_seki_agreement.py`.
+
+**Task:** Round 4 `NEXT_TASKS.md` Worker I answer. Capturing-race exclusive OL and life-and-death “liberties of the chain outside the eyespace” are different quantities. Build a second extraction path for the eye-shape/L&D domain. Do not fix `extract_race_liberties` to serve both.
+
+**Done:**
+- New module `exact_math/eyeshape_liberties.py` with `extract_eyeshape_liberties(board, owner)`.
+- Eyespace = any enclosed empty region bordered only by the owner colour and the board edge. Interior empty points the chain does not touch stay in the eyespace. The capturing-race sealed-hole / exclusive-OL filter is not applied.
+- L&D outside liberties = liberties of the surrounding chain that are not in the eyespace, including liberties that also touch the opponent.
+- `tests/test_corner_eyeshapes_from_board.py` now runs `Board.from_ascii` → `extract_eyeshape_liberties` → `classify_points`. Combined pipeline matches SL corner statuses: rectangular six in the corner (0 dead / 1 ko / ≥2 alive), rectangular eight in the corner (0 hyperactive / ≥1 alive with 7 points), square nine in the corner (0 sente seki / 1 gote seki / ≥2 seki attempt fails).
+
+**Verification** (`python3 -m pytest -v tests/test_corner_eyeshapes_from_board.py`):
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /agent/worktrees/r4-eyeshape
+configfile: pyproject.toml
+collecting ... collected 32 items
+
+tests/test_corner_eyeshapes_from_board.py::test_sl_corner_diagram_is_the_named_corner_eyespace[rectangular six in the corner, 0 OL] PASSED [  3%]
+tests/test_corner_eyeshapes_from_board.py::test_sl_corner_diagram_is_the_named_corner_eyespace[rectangular six in the corner, 1 OL] PASSED [  6%]
+tests/test_corner_eyeshapes_from_board.py::test_sl_corner_diagram_is_the_named_corner_eyespace[rectangular six in the corner, ≥2 OL] PASSED [  9%]
+tests/test_corner_eyeshapes_from_board.py::test_sl_corner_diagram_is_the_named_corner_eyespace[rectangular eight in the corner, 0 OL] PASSED [ 12%]
+tests/test_corner_eyeshapes_from_board.py::test_sl_corner_diagram_is_the_named_corner_eyespace[rectangular eight in the corner, ≥1 OL] PASSED [ 15%]
+tests/test_corner_eyeshapes_from_board.py::test_sl_corner_diagram_is_the_named_corner_eyespace[square nine in the corner, 0 OL] PASSED [ 18%]
+tests/test_corner_eyeshapes_from_board.py::test_sl_corner_diagram_is_the_named_corner_eyespace[square nine in the corner, 1 OL] PASSED [ 21%]
+tests/test_corner_eyeshapes_from_board.py::test_sl_corner_diagram_is_the_named_corner_eyespace[square nine in the corner, ≥2 OL] PASSED [ 25%]
+tests/test_corner_eyeshapes_from_board.py::test_extractor_finds_the_corner_eyespace[rectangular six in the corner, 0 OL] PASSED [ 28%]
+tests/test_corner_eyeshapes_from_board.py::test_extractor_finds_the_corner_eyespace[rectangular six in the corner, 1 OL] PASSED [ 31%]
+tests/test_corner_eyeshapes_from_board.py::test_extractor_finds_the_corner_eyespace[rectangular six in the corner, ≥2 OL] PASSED [ 34%]
+tests/test_corner_eyeshapes_from_board.py::test_extractor_finds_the_corner_eyespace[rectangular eight in the corner, 0 OL] PASSED [ 37%]
+tests/test_corner_eyeshapes_from_board.py::test_extractor_finds_the_corner_eyespace[rectangular eight in the corner, ≥1 OL] PASSED [ 40%]
+tests/test_corner_eyeshapes_from_board.py::test_extractor_finds_the_corner_eyespace[square nine in the corner, 0 OL] PASSED [ 43%]
+tests/test_corner_eyeshapes_from_board.py::test_extractor_finds_the_corner_eyespace[square nine in the corner, 1 OL] PASSED [ 46%]
+tests/test_corner_eyeshapes_from_board.py::test_extractor_finds_the_corner_eyespace[square nine in the corner, ≥2 OL] PASSED [ 50%]
+tests/test_corner_eyeshapes_from_board.py::test_extracted_outside_liberties_match_sl_count[rectangular six in the corner, 0 OL] PASSED [ 53%]
+tests/test_corner_eyeshapes_from_board.py::test_extracted_outside_liberties_match_sl_count[rectangular six in the corner, 1 OL] PASSED [ 56%]
+tests/test_corner_eyeshapes_from_board.py::test_extracted_outside_liberties_match_sl_count[rectangular six in the corner, ≥2 OL] PASSED [ 59%]
+tests/test_corner_eyeshapes_from_board.py::test_extracted_outside_liberties_match_sl_count[rectangular eight in the corner, 0 OL] PASSED [ 62%]
+tests/test_corner_eyeshapes_from_board.py::test_extracted_outside_liberties_match_sl_count[rectangular eight in the corner, ≥1 OL] PASSED [ 65%]
+tests/test_corner_eyeshapes_from_board.py::test_extracted_outside_liberties_match_sl_count[square nine in the corner, 0 OL] PASSED [ 68%]
+tests/test_corner_eyeshapes_from_board.py::test_extracted_outside_liberties_match_sl_count[square nine in the corner, 1 OL] PASSED [ 71%]
+tests/test_corner_eyeshapes_from_board.py::test_extracted_outside_liberties_match_sl_count[square nine in the corner, ≥2 OL] PASSED [ 75%]
+tests/test_corner_eyeshapes_from_board.py::test_combined_pipeline_matches_sl_corner_status[rectangular six in the corner, 0 OL] PASSED [ 78%]
+tests/test_corner_eyeshapes_from_board.py::test_combined_pipeline_matches_sl_corner_status[rectangular six in the corner, 1 OL] PASSED [ 81%]
+tests/test_corner_eyeshapes_from_board.py::test_combined_pipeline_matches_sl_corner_status[rectangular six in the corner, ≥2 OL] PASSED [ 84%]
+tests/test_corner_eyeshapes_from_board.py::test_combined_pipeline_matches_sl_corner_status[rectangular eight in the corner, 0 OL] PASSED [ 87%]
+tests/test_corner_eyeshapes_from_board.py::test_combined_pipeline_matches_sl_corner_status[rectangular eight in the corner, ≥1 OL] PASSED [ 90%]
+tests/test_corner_eyeshapes_from_board.py::test_combined_pipeline_matches_sl_corner_status[square nine in the corner, 0 OL] PASSED [ 93%]
+tests/test_corner_eyeshapes_from_board.py::test_combined_pipeline_matches_sl_corner_status[square nine in the corner, 1 OL] PASSED [ 96%]
+tests/test_corner_eyeshapes_from_board.py::test_combined_pipeline_matches_sl_corner_status[square nine in the corner, ≥2 OL] PASSED [100%]
+
+============================== 32 passed in 0.09s ==============================
+```
+
+Round 3 Worker I left these 24 extractor/composition tests red on purpose. They now pass on the new L&D path. Capturing-race `extract_race_liberties` is unchanged.
+
+**Blocked:** none for this task.
+
+**Question:** none required to continue. Worker F’s Type-2 validity guard is a separate Round 4 job and was not touched here.
