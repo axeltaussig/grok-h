@@ -3400,3 +3400,221 @@ Batch 22 read the throw-in family, crane’s nest, sending two/three returning o
 - HTML pages fully read: ThrowIn and aliases ThrowIns / ThrowsIn / HoriKomi; ThrowInKo; ThrowInOrNot; ThrowInUnderThree; SecondLessonInThrowins and Solution / Attempts; CranesNest and CranesNestTesuji; ConnectAndDie; Oiotoshi re-read and Discussion; SendingTwoReturningOne; SendingThreeReturningOne and Discussion; ShortageOfLibertiesExercises; ShortageOfLibertiesExercise1; ShortageOfLibertiesExercise2 and Solution; CaptureThreeRecaptureOne; SendTwoReturnOneWatari
 - Batches 1–21 prefix sha256 before this append: `d09e119137c8d2980fe83c39a08dbce821add70c64aac2fe5cd317af2910b963`
 - New checkable findings this batch: 20
+
+
+## Batch 23 — capture three to make an eye, triple ko, eternal life, ko fighting, nakade examples, squeeze, net, ladders
+
+`NEXT_TASKS.md` on `origin/grok-honinbo` is still Round 6. No Round 7 heading and no `NEW_ASSIGNMENT` exist. Batch 22 left the named thin pages `CaptureThreeToMakeAnEye`, `TripleKo`, `EternalLife`, `KoFighting`, `NakadeExample1`–`3`, `SqueezeTesuji`, `Geta` / `Net`, and the ladder exercise pages. This batch reads those pages in full, plus the immediate aliases and the unread `KoFighting` path children. Batches 1–22 above are unchanged. This batch adds **28** checkable findings.
+
+Pages read in full: `CaptureThreeToMakeAnEye` and aliases `CaptureThreeToGetAnEye` / `CapturesThreeToMakeAnEye`; `TripleKo` and `/Discussion`; `EternalLife`; `EternalKo`; `KoFighting`; `BasicsOnKos`; `BasicKoFightExample`; `KoThreatEvaluation`; `KoPreparation`; `AnExampleOfRemovingALocalThreat`; `NakadeExample1`; `NakadeExample2` and `/Discussion`; `NakadeExample3`; `SqueezeTesuji` and `/Discussion`; aliases `Squeeze`; `SqueezeTesujiInAction1`; `SqueezeTesujiInAction2`; `SqueezeTesujiInJoseki`; `Net` and aliases `Geta` / `Nets`; `NetExample1`; `NetExample2`; `NetExample9`; `NetVersusLadder`; alias `NetsAreBetterThanLadders`; `GetaEtymology`; `Ladder` and aliases `Ladders`; `Ladder/Example`; `Ladder/ReadingTechniques`; `LadderExercises`; `BasicLadderExercise1` and `/Solution`; `LadderExercise1`–`6` and surviving `/Solution` pages; `LadderExercise1/Attempts`; `LadderExercise4b` and `/Attempts`; `LadderAndNet`; `KyuExercise107` and `/Solution`. Diagram SGFs were converted to ASCII and the checkable capture lines were played on `Board.play`.
+
+### Capture three to make an eye is a proverb with named exceptions
+
+- **Page:** [CaptureThreeToMakeAnEye](https://senseis.xmp.net/?CaptureThreeToMakeAnEye); aliases `CaptureThreeToGetAnEye`, `CapturesThreeToMakeAnEye`
+- **Claim:** Beginner proverb on the EyesCollection and GoProverbs paths. Capturing three stones suffices to make an eye, at the edge and away from the edge. The page then prints exceptions, a heuristic using points `a` and `b`, and a related page Capture two recapture one. `CaptureThreeToGetAnEye` is an alias.
+- **Why checkable:** Read the proverb sentence, the exception heading, and confirm the alias page type.
+- **Notes:** Batch 22 left this page unread after CaptureThreeRecaptureOne.
+
+### Edge capture of three still makes an eye after a Black throw-in
+
+- **Page:** [CaptureThreeToMakeAnEye](https://senseis.xmp.net/?CaptureThreeToMakeAnEye) edge diagrams; SGFs `7fc95c270431fcb62446e4d2448542b1`, `04220c5a753e227faf8d3cc66ed4ae12`
+- **Claim:** An example at the edge of the board. When White captures at 1, three Black stones come off. Even when Black throws in with 2, White can make a second eye with 3.
+- **Why checkable:** Play White’s capture of three. Then play Black’s throw-in and White 3. White 3 captures the throw-in stone, and the captured point is a liberty of the White group.
+- **Notes:** The remainder test plays both lines. Immediate recapture is legal; the test does not require a ko ban.
+
+### Centre capture of three also makes an eye
+
+- **Page:** [CaptureThreeToMakeAnEye](https://senseis.xmp.net/?CaptureThreeToMakeAnEye) centre diagram; SGF `e37f9ed494f64920a35a4f58b7251d90`
+- **Claim:** This works away from the edge, too. Capturing three White stones at 1 makes an eye, so Black lives.
+- **Why checkable:** Play Black’s capture. Three White stones come off, and the three emptied points are liberties of the surrounding Black group.
+- **Notes:** The remainder test plays that capture.
+
+### Exception: capturing three can still leave a miai kill
+
+- **Page:** [CaptureThreeToMakeAnEye](https://senseis.xmp.net/?CaptureThreeToMakeAnEye) first exception; SGFs `39317511fb937ac83302df271ca6d91e`, `c77ca909d04f66649fa2aff991d053ed`
+- **Claim:** Despite capturing three Black stones, Black 2 kills. Points `a` and `b` are miai, so White dies. A second counter-example exists away from the side: Black captures three, White recaptures, and the eye around `a` is a false eye.
+- **Why checkable:** Play White’s capture of three on the first exception. Read the miai sentence and the false-eye sentence.
+- **Notes:** The kill after Black 2 is a life-and-death claim. The remainder test records the three-stone capture only.
+
+### Heuristic: if White can occupy every `b` point after the capture, Black has no eye
+
+- **Page:** [CaptureThreeToMakeAnEye](https://senseis.xmp.net/?CaptureThreeToMakeAnEye) heuristic diagrams
+- **Claim:** Look at the position immediately after capturing. In each of the four cases, see whether Black can form an eye at either `a` point. If White can occupy all the `b` points after Black’s capture, then Black has no eye here. Diagrams cover corner, side, and centre.
+- **Why checkable:** Read the heuristic sentence and confirm the four case captions.
+- **Notes:** Shape heuristic, not a board-play test.
+
+### Triple ko is three simultaneous kos; six takes restore the position
+
+- **Page:** [TripleKo](https://senseis.xmp.net/?TripleKo)
+- **Claim:** Intermediate. Chinese 三劫 / 三劫循环. Japanese 三コウ. Korean 삼패. Three kos `a`, `b`, and `c` are in play together. Black takes `a`, White takes `b`, Black takes `c`, White retakes `a`, Black retakes `b`, White retakes `c`, repeating the original position with the same player to play. Under the simple ko rule the cycle would go on forever. Traditionally a triple ko meant no result. Superko treats it like a regular ko. A simple ko plus a double-ko seki can behave like a triple ko. October 1998 Meijin game O Rissei–Cho Chikun ended without result. December 2005 Luo Xihe gave up a 23-stone group and later won by 7.5. Honinbo Sansa’s 1582 game was suspended; the next day Nobunaga was killed. From 1924-07-24 to 2007-06-30, Nihon Kiin professionals recorded 19 no-result games in 168,813 games, about 1 in 9000. 2007-06-28 Agon Cup Kono–Akiyama ended in no result from a quadruple ko.
+- **Why checkable:** Play the six dump takes. Each take captures one stone, and the board restores. Read the 19 / 168,813 count.
+- **Notes:** The remainder test plays the restoring cycle. `Board.play` allows the sixth retake. The test does not add superko.
+
+### Triple ko discussion: cycle length six under PSK and SSK; Japanese no-result is by agreement
+
+- **Page:** [TripleKo/Discussion](https://senseis.xmp.net/?TripleKo/Discussion)
+- **Claim:** Positional superko forbids repeating a position. Situational superko forbids repeating a position with the same player to play. In the a/b/c example the cycle length is six under both. Japanese rules treat a prohibited repetition as no-result, not jigo, and Bob Myers adds that the no-result is pronounced only on agreement. Bill: the position is a triple ko regardless of who has the move. Jasiek: a basic ko plus a double-ko seki may have triple-ko behaviour without being a triple-ko shape.
+- **Why checkable:** Read the cycle-length-six sentence and the no-result / agreement sentences.
+- **Notes:** Rules commentary. No superko implementation.
+
+### Eternal life is a repeating cycle; some rulesets void the game
+
+- **Page:** [EternalLife](https://senseis.xmp.net/?EternalLife); alias `Chosei`
+- **Claim:** Chinese 长生. Japanese 長生. Korean 장생. A cycle in which the board position repeats. Under some rule sets the game can become void. Superko and the Ing Ko Rule forbid the recurring sequence. The Chinese celebration verse is quoted as exaggeration. Initial position: the marked White stone makes a false eye. If White plays `a`, Black dies in a bulky five. Black sacrifices two stones. White must capture, otherwise Black takes four stones and makes life. Black takes back two White stones. White throws in and the first position returns. White can instead make seki. Strictly, the position after White 1 in the seki diagram is hyperactive, but it almost always becomes seki. A Sakata–Yamabe kado joseki could have led to chosei.
+- **Why checkable:** Play Black’s sacrifice at `a`. The two Black stones have one liberty. White captures two. Black takes two White stones. White’s throw-in restores the start board.
+- **Notes:** The remainder test plays the restoring cycle. No superko is added.
+
+### Eternal ko is an eternal-life variant that voided Rin–Komatsu 1993
+
+- **Page:** [EternalKo](https://senseis.xmp.net/?EternalKo)
+- **Claim:** Next page on SecondCourseOnKo after EternalLife. 1993-09-02 Rin Kaiho–Komatsu Hideki, Honinbo league game 2, was voided by an eternal-life variant involving a ko. Each side’s only remaining threat is local. White could capture the marked Black stone, but that ko White cannot win. Lin’s book ends the game Chosei mushobu. GoBase records no result and 1/2 point each. Filling `a` instead would have lost by half a point. Each side has 143 stones. Black counts 50, White 42; Black must add three stones and give 5.5 komi. Superko would need alternating external threats.
+- **Why checkable:** Read the 143-stone count, the 50 / 42 counts, and the half-point sentence.
+- **Notes:** EternalLife names Eternal ko as a variant. This page was still unread.
+
+### Ko Fighting is the beginner path for ko-fights and ko threats
+
+- **Page:** [KoFighting](https://senseis.xmp.net/?KoFighting); aliases `KoFight`, `KoFights`, `KoStrategy`
+- **Claim:** Beginner path. Chinese 劫争. A ko cannot be recaptured straight away; if the ko has value, a ko-fight develops. Path contents: Basics on Kos, Ko threats - basic, Basic ko-fight example, Ko Threat Evaluation, Ko threat playing order, Lopsided kos, Finding a ko, Ko preparation, An example of removing a local threat. More at Second Course on Ko.
+- **Why checkable:** Read the recapture sentence and the path list.
+- **Notes:** KoThreatsBasic, KoThreatPlayingOrder, LopsidedKos, and FindingAKo were already folded in earlier batches.
+
+### Basics on kos: winner gains, threat unanswered gains two plays, small kos may wait
+
+- **Page:** [BasicsOnKos](https://senseis.xmp.net/?BasicsOnKos)
+- **Claim:** Introductory, first page of the KoFighting path. Most ko situations are a trade: one player wins the ko, the other gets two moves in a row elsewhere. If the opponent starts a ko, you cannot retake immediately. The winner should gain life, death, or territory. A ko threat, if unanswered, lets you play two stones there. Compare threat value with ko value. It is possible to lose the game by trying too hard to win one ko. A small ko may be left unresolved.
+- **Why checkable:** Read the two-moves-in-a-row sentence and the lose-the-game sentence.
+- **Notes:** Terminology. The dump states the simple ko rule; this board still allows immediate recapture.
+
+### Basic ko-fight example: the life ko is 27 points, 9 by miai counting
+
+- **Page:** [BasicKoFightExample](https://senseis.xmp.net/?BasicKoFightExample)
+- **Claim:** Intermediate. Black has just taken a White stone at `a`. Connecting lives. The group has two territory points, but if it dies White gains 25, so the ko difference is 27 points. That is 3 plays, each worth 9 by miai counting. White’s threat is worth 22; responding is 11 by miai counting. Bill: if Black fills and White lives, net 0; if Black answers and loses the ko, local loss 5, so an elsewhere move worth more than 5 is better. A local threat can capture two marked White stones. If White has no more threats, Black connects later. Bill’s later ko-fight: Black wins the ko and one elsewhere move; White gets three elsewhere moves. If those are worth about 7, White gains 14. Not fighting leaves White only 7.
+- **Why checkable:** Read 25+2=27, 27/3=9, 22/2=11, and the 14 / 7 comparison.
+- **Notes:** Arithmetic from the page. No ko-rule test.
+
+### Ko threat evaluation: Bill’s K > H0 + M0 − T rule; books’ 2K/3 vs H is derived
+
+- **Page:** [KoThreatEvaluation](https://senseis.xmp.net/?KoThreatEvaluation)
+- **Claim:** Intermediate. Bill’s 1970s rule: K is the deiri difference of the ko; H and M are threat values; T is the miai value of the largest other play. If the opponent played H0, win the ko when K > H0 + M0 − T. With no own threat, win when K > H0 + T. Books say compare 2K/3 vs H. That advice assumes the ko is fought at ambient temperature K/3 = T and ignores remaining threats. Derivation: K vs H + T becomes K vs H + K/3, hence 2K/3 vs H. Each ko play is K/3; each threat play is H/2.
+- **Why checkable:** Read the K > H0 + M0 − T inequality and the 2K/3 derivation.
+- **Notes:** Formula page. No board test.
+
+### Ko preparation can waste one threat to promote a larger later threat
+
+- **Page:** [KoPreparation](https://senseis.xmp.net/?KoPreparation)
+- **Claim:** Advanced. Takao Shinji–Xu Shuxiang, 2000-05-16. The exchange that looks like a wasted ko threat is ko preparation: the second threat in that area is bigger. White later interpolates a second preparation because the third threat is bigger than the second. Without preparation White has better shape, but only needed one threat if Black finishes the ko immediately.
+- **Why checkable:** Read the promoting-a-ko-threat sentence.
+- **Notes:** Game commentary.
+
+### Remove a local double threat before starting the ko
+
+- **Page:** [AnExampleOfRemovingALocalThreat](https://senseis.xmp.net/?AnExampleOfRemovingALocalThreat)
+- **Claim:** White can win this fight only via the ko, being too short of liberties for a capturing race. Before first capturing the ko, White plays the preliminary move that makes Black answer at `a`. Playing at `a` immediately would reduce the size of the ko. Special case of removing double threats before starting the ko.
+- **Why checkable:** Read the preliminary-move sentence and the reducing-the-ko sentence.
+- **Notes:** Last page of the dump KoFighting path.
+
+### Nakade example 1: cutting points make rectangular six killable
+
+- **Page:** [NakadeExample1](https://senseis.xmp.net/?NakadeExample1)
+- **Claim:** Normally rectangular six is alive, with 3 and `a` as miai. Here the two marked stones are cutting points. Black 1 is atari, White answers at 2, Black 3 kills. Bill: Black could play 3 first.
+- **Why checkable:** Play Black 1, White 2, Black 3. After Black 3 the White group has three liberties.
+- **Notes:** The kill is the remaining three-point shape. Immediate capture is not claimed.
+
+### Nakade example 2: a cutting point lets White kill a bent four
+
+- **Page:** [NakadeExample2](https://senseis.xmp.net/?NakadeExample2) and `/Discussion`
+- **Claim:** White 1 or `a` kills this seemingly alive bent four. Another nakade enabled by a cutting point, often linked with shortage of liberties. Discussion: Bill is unsure this is nakade in the technical sense. John F. follows Hayashi: the base meaning is a move inside a continuous surrounding group; X-moku nakade is a counter phrase, not a shape name. Chinese dian is the related term.
+- **Why checkable:** Read the White 1 or `a` sentence and the discussion’s technical-sense doubt.
+- **Notes:** Life-and-death claim. No immediate capture on the dump diagram.
+
+### Nakade example 3: four-moku and two-moku differ by three liberties
+
+- **Page:** [NakadeExample3](https://senseis.xmp.net/?NakadeExample3)
+- **Claim:** Intermediate. Go Seigen–Fujisawa, Modern Famous Games vol. 6 p. 59. Both players thought Black should take the two marked stones. That is a mistake: White wins the semeai. Commentary: the corner is four moku nakade, so White has five liberties. Bill: after Black’s atari and White’s capture of four, the shape is four moku nakade. Correct play fills first, then takes. Black’s later beautiful play threatens a one-move approach ko. White’s corner becomes two moku nakade rather than four moku nakade, a difference of three liberties. Bill later: moku counting refers to the eye size when the next nakade is played.
+- **Why checkable:** Play Black’s mistaken capture of the two marked White stones. Read the three-liberty difference sentence.
+- **Notes:** The remainder test plays the two-stone capture.
+
+### Squeeze tesuji forces dumpling shape and can capture
+
+- **Page:** [SqueezeTesuji](https://senseis.xmp.net/?SqueezeTesuji); aliases `Squeeze`, `Shibori`, `Squeezing`, `Wringer`
+- **Claim:** Chinese 滚包 / 滚打. Japanese シボリ. Korean 조여 붙이다. A squeeze forces the opponent into inefficient dumpling shape, often after a sacrifice. It wrings liberties by atari or atari threats. Example 1: Black invites the cut, sacrifices, forces, and squeezes, leaving White in dango. Example 2: lethal squeeze; White 4 connects; Black kills. Example 3: White seals Black in and Black is dead. Top two examples from goproblems.com. `Squeeze` is an alias.
+- **Why checkable:** Confirm the alias. Play the lethal line through White’s connect and Black 5. The connected White group of six has one liberty.
+- **Notes:** The remainder test plays that atari. The kill is the remaining liberty.
+
+### Squeeze discussion rejects the light-treatment diagram as aji-keshi
+
+- **Page:** [SqueezeTesuji/Discussion](https://senseis.xmp.net/?SqueezeTesuji/Discussion)
+- **Claim:** aLegendWai suggests White can treat the stones lightly and sacrifice for a few points. crux: the diagram is an unmitigated disaster; overconcentrated shape is not the issue; at best it is aji-keshi. Charles: it is bad play; forcing play is not necessarily good.
+- **Why checkable:** Read the disaster sentence and the aji-keshi sentence.
+- **Notes:** Evaluation commentary.
+
+### Squeeze in joseki: Black need not defend the cut if the net and squeeze work
+
+- **Page:** [SqueezeTesujiInJoseki](https://senseis.xmp.net/?SqueezeTesujiInJoseki)
+- **Claim:** First reaction: defend the cut at `a` only if the ladder favours White. That analysis is incorrect. If White cuts, Black ataris and nets. White’s break-free attempt is met by a squeeze tesuji. After the capture and the next atari, the cut failed. The start is a common san-san invasion under Black’s hoshi. Marked White stones or a liberty fill prevent the squeeze. An alternative capture does not use squeeze; one reply threatens snapback.
+- **Why checkable:** Read the incorrect-analysis sentence and the snapback sentence.
+- **Notes:** Joseki reading. Action 1 and Action 2 are game illustrations: Action 1 sacrifices two Black stones and nets White’s cutting stones; Action 2 White resigned after the squeeze.
+
+### Net / geta captures by blocking exits; Geta and Nets are aliases
+
+- **Page:** [Net](https://senseis.xmp.net/?Net); aliases [Geta](https://senseis.xmp.net/?Geta), [Nets](https://senseis.xmp.net/?Nets)
+- **Claim:** Introductory path. Chinese 枷 / 枷吃. Japanese 下駄 / ゲタ. Korean 장문. A net captures one or a few stones by blocking the exits. Basic form: if Black `a`, White `b`; if Black `c`, White `d`. A more complicated net is also printed. Potential nets guard connections; see Net example 9. `Geta` and `Nets` are aliases. Net example 1: the marked play is canonical; either `a` also captures, a knight’s move net. Net example 2 is a diagram titled Geta. Geta etymology: the Japanese word means sandals or clogs; Kageyama gives the same private etymology.
+- **Why checkable:** Confirm both aliases. After White’s net, play Black `a` and White `b`, and Black `c` and White `d`.
+- **Notes:** The remainder test plays both answers. Net example 9: Black has three nets; choice 2 looks like a ladder but is not.
+
+### Nets are better than ladders is an alias of Net versus ladder
+
+- **Page:** [NetVersusLadder](https://senseis.xmp.net/?NetVersusLadder); alias [NetsAreBetterThanLadders](https://senseis.xmp.net/?NetsAreBetterThanLadders)
+- **Claim:** Andre Engels: a net is generally better because it does not risk a ladder block. Morten Pahle: a ladder is quicker when the capture keeps a group alive; a net can cost a liberty. Taisha: the books’ ladder condition is not replaced by the net continuation, because the marked Black stone remains. Kageyama: when two captures work, choose the firmer. Dieter: ladders have long-range aji; nets have short-range aji. A short ladder is often preferred to a net.
+- **Why checkable:** Confirm the alias. Read the ladder-block sentence and the long-range / short-range sentence.
+- **Notes:** Proverb commentary.
+
+### Ladder reduces two liberties to one at each step; Ladders is an alias
+
+- **Page:** [Ladder](https://senseis.xmp.net/?Ladder); alias [Ladders](https://senseis.xmp.net/?Ladders)
+- **Claim:** Introductory. Chinese 征子 / 征. Japanese シチョウ. Korean 축. A ladder captures by reducing the defender from two liberties to one at each step. If White tries to escape, Black ataris until capture. A long ladder can cross the board. A stone in the path breaks the ladder; after the break Black is in atari and the formation is full of double-atari cuts. Proverb: if you don’t know ladders, don’t play go. Any series of ataris forcing stones around is a ladder, including straight and bent ladders. Crasmaru and Tromp: computing ladders is PSPACE-complete on arbitrarily large boards. `Ladders` is an alias.
+- **Why checkable:** Play the nine-move dump ladder. The White group then has one liberty; Black’s capture removes five White stones. Confirm the alias.
+- **Notes:** The remainder test plays that capture.
+
+### Ladder breaker: the marked stone puts Black in atari
+
+- **Page:** [Ladder](https://senseis.xmp.net/?Ladder) broken-ladder diagrams; SGFs `598f5ffbeb283b3df0c07d45107be104`, `660e621c12ee706ed25d76d1bccb07ac`
+- **Claim:** With the marked White stone in the path, after the continuation Black is suddenly in atari and cannot continue. White can capture a stone. Black’s formation has cutting points that are double ataris. Disaster for Black.
+- **Why checkable:** Play the dump continuation. A Black stone is then in atari.
+- **Notes:** Played on the 19×19 dump SGF. No extra rule.
+
+### Ladder exercises: index, basic exercise fails with three liberties, exercise 2 is connect-and-die
+
+- **Page:** [LadderExercises](https://senseis.xmp.net/?LadderExercises); `BasicLadderExercise1`; `LadderExercise1`–`6`
+- **Claim:** Index lists Basic Ladder Exercise 1, Ladder Exercises 1–6, Longest Ladder Problem, Valentine’s Day Problem, Nakayama Ladder Problem, and Hayashi Gembi’s Loose Ladder. Basic exercise solution: White gets 3 liberties and can double-atari; the star-point projection shows the ladder fails. Exercise 1: Weon–Chang Hao; if Black does not give up the corner, White’s exchange makes the ladder work. Exercise 2: 2000 Honinbo Cho–O; after the ladder White resigned; if White captures a stone, Black captures the whole group in connect-and-die; O won the match 4–2. Exercise 3: the intended ladder breaker is ineffective; the ladder changes direction halfway. Exercise 4: Black can capture a stone. Exercise 5: Feng–Jiang 2004; both missed the ladder; Feng later won. Exercise 6 is the reading-techniques diagram; the solution is diagram-only. Exercise 4b asks how White should continue given that the ladder works. Exercise 1 Attempts: unkx80 plays the exchange and says the ladder then works; ChrisSchack notes the first-diagram move threatens the corner. Exercise 4b Attempts: White continued with an attack on the top-left group; the dump links the KGS game record.
+- **Why checkable:** Read the 3-liberties sentence, the connect-and-die sentence, and the 4–2 match result.
+- **Notes:** Whole-board exercises. The remainder tests use the textbook Ladder diagram rather than the 19×19 game records.
+
+### Ladder reading techniques: Kageyama says read move by move; shortcuts are disputed
+
+- **Page:** [Ladder/ReadingTechniques](https://senseis.xmp.net/?Ladder/ReadingTechniques) and `/Example`
+- **Claim:** Kageyama: ladders teach patient reading, black white black white; no triangle theorem. Workaround 1 marks six diagonal breaker lines, with exceptions `a`, `b`, `c`. Workaround 2 reads only the zigzag until a possible breaker. Workaround 3 treats hoshi stones as equivalent to shorten the read. Klaus and Kageyama reject shortcuts. Ladder Exercise 6 is the “does the ladder work?” diagram. `/Example`: Malweth says White cannot escape and Black has a squeeze tesuji; other variations remain disputed on the dump page.
+- **Why checkable:** Read Kageyama’s no-shortcut sentence and the six-diagonal-lines sentence.
+- **Notes:** Reading advice. `/Example` is not a settled capture count.
+
+### Kyu exercise 107 ends in damezumari; connecting at `a` loses the whole group
+
+- **Page:** [KyuExercise107](https://senseis.xmp.net/?KyuExercise107) and `/Solution`
+- **Claim:** Listed by ShortageOfLibertiesExercises. Black to play. Dieter: many variations to be added. Solution starts with cutting and ends in damezumari. The marked stones cannot live alone. The sequence places the White stones in atari. They cannot be saved by connecting at `a`, because that group has only two liberties `a` and `b`. The connection fills one liberty and Black takes the whole group at `b`.
+- **Why checkable:** Read the two-liberties sentence and the whole-group capture sentence.
+- **Notes:** Shortage remainder from Batch 22. Solution diagram is a long edge crop; the finding records the printed liberty count.
+
+### Remaining unread pages after Batch 23
+
+This batch folded the named Batch 22 remainder: capture three to make an eye, triple ko, eternal life, the KoFighting path, nakade examples 1–3, squeeze tesuji, net / geta, and the ladder exercise index plus exercises 1–6. Still thin or missing: Snapback Problem 0/23/33 solutions; DoubleSnapback Solution1–3; Problem 41 Attempts; Net Examples 3–8 and 10–12; composed ladder problems LongestLadderProblem, NakayamaLadderProblem, and Hayashi Gembi’s Loose Ladder. LadderExercise4b has Attempts only; the dump has no Solution page. Humour pages were not in this batch.
+
+## High-value pages still not fully folded after Batch 23
+
+Batch 23 read the named thin pages from Batch 22. Still available: remaining Net examples, composed ladder problems, and the dump-missing snapback solution pages.
+
+## Batch 23 sweep stats
+
+- Round check: `NEXT_TASKS.md` still Round 6; no Round 7 / `NEW_ASSIGNMENT`
+- HTML pages fully read: CaptureThreeToMakeAnEye and aliases CaptureThreeToGetAnEye / CapturesThreeToMakeAnEye; TripleKo and Discussion; EternalLife; EternalKo; KoFighting; BasicsOnKos; BasicKoFightExample; KoThreatEvaluation; KoPreparation; AnExampleOfRemovingALocalThreat; NakadeExample1; NakadeExample2 and Discussion; NakadeExample3; SqueezeTesuji and Discussion; Squeeze; SqueezeTesujiInAction1; SqueezeTesujiInAction2; SqueezeTesujiInJoseki; Net and aliases Geta / Nets; NetExample1; NetExample2; NetExample9; NetVersusLadder; NetsAreBetterThanLadders; GetaEtymology; Ladder and alias Ladders; Ladder/Example; Ladder/ReadingTechniques; LadderExercises; BasicLadderExercise1 and Solution; LadderExercise1–6 and surviving Solution pages; LadderExercise1/Attempts; LadderExercise4b and Attempts; LadderAndNet; KyuExercise107 and Solution
+- Batches 1–22 prefix sha256 before this append: `9c70eb569c9b94e8b693d1de088bb5c6170e5c4f1aab0302437a363eab3d19b2`
+- New checkable findings this batch: 28

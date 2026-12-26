@@ -1549,3 +1549,23 @@ Previous passing count was 308. Adversarial timeouts and Q6 / 1-eye-flaw / anti-
 **Blocked:** `MatiFalcone/honinbo` still not granted.
 
 **Question:** none.
+
+### 2026-12-26 17:43 AEDT — Batch 23 capture three, triple ko, eternal life, ko fighting, nakade, squeeze, net, ladders
+
+**Workers deployed:** continued after Batch 22 `c57f889`. Checkout worktree from `origin/grok-honinbo`. `NEXT_TASKS.md` still Round 6. No Round 7 / `NEW_ASSIGNMENT`. Did not edit seki / eyeshape / hunter / eyes / benson / scoring / `board.py`. Did not revert inconclusive-on-cutoff. Did not implement a ko-recapture ban in `board.py`. Did not paper over adversarial timeouts.
+
+**SL Batch 23.** Appended 28 checkable findings from CaptureThreeToMakeAnEye and aliases, TripleKo plus Discussion, EternalLife, EternalKo, the KoFighting path including BasicsOnKos, BasicKoFightExample, KoThreatEvaluation, KoPreparation, and AnExampleOfRemovingALocalThreat, NakadeExample1–3, SqueezeTesuji and aliases / discussion / action / joseki pages, Net / Geta and NetVersusLadder, Ladder and aliases / reading / exercises 1–6, and KyuExercise107.
+
+**Tests added:** `tests/test_batch23_ladder_net_ko.py` (9). Edge capture of three, then White’s reply to the throw-in. Centre capture of three. Triple-ko six-move cycle restores the board. Eternal-life cycle restores the board. Ladder playout leaves White with one liberty, then Black captures five. Net answers at `b` and `d`. Lethal squeeze leaves a six-stone White group with one liberty. Nakade example 3 mistaken capture takes two. These tests do not require a ko-recapture ban or superko. `test_immediate_ko_recapture_is_legal_on_this_board` still documents that `Board.play` allows immediate ko recapture.
+
+**Verification** (`python3 -m pytest -q --ignore=tests/test_seki_adversarial.py`):
+
+```
+330 passed in 77.79s (0:01:17)
+```
+
+Previous passing count was 321. Adversarial timeouts and Q6 / 1-eye-flaw / anti-seki inconclusive results were left red.
+
+**Blocked:** `MatiFalcone/honinbo` still not granted.
+
+**Question:** none.
