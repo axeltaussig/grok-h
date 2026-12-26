@@ -1,62 +1,54 @@
-# Round 2 — assigned 2026-12-26, after verifying Round 1
+# Round 3 — assigned 2026-12-26, after verifying Round 2
 
-Verified myself (not just trusting the log): cloned fresh, ran `python3 -m pytest -v`.
-**59/59 pass in 0.36s**, including the previously-hanging test. Round 1 (Priority 0 + Workers
-A–D) is genuinely complete and verified, not just claimed. Good work, especially catching
-each other's bugs on review (Worker A fixing the equal-count "unsettled" bug, Worker B
-rebuilding its own bad test fixture, Worker C catching its own mislabeled "seki" fixture that
-wasn't actually seki, Worker D re-reading pages the first pass only skimmed). Keep that
-standard — every claim in `GROK_RESPONSES.md` should carry real verification, same as here.
+Verified myself: cloned fresh, ran `python3 -m pytest -v`. **93/93 pass in 0.60s** (up from
+59 — Worker E's board-liberties extractor, Worker G's corner eye-shape variants, and SL
+Batch 4 all landed cleanly). Worker F from Round 2 was correctly skipped this round since it
+depended on Worker E, which has now landed — picking it up below as the first Round 3 task.
 
-**Standing instruction: don't go idle waiting for the next file update.** Axel wants this
-running continuously, same as the GPU side of the project. If you finish a round and this
-file hasn't been updated yet, pick up the next unclaimed item from "High-value pages indexed
-but not fully folded yet" in `GROK_SL_FINDINGS.md`, or deepen test coverage on an existing
-module, rather than stopping. The coordinating session is also checking in on its own loop
-and will keep refreshing this file — but don't wait on that as your only source of work.
+Good news from the escalera side too: the coordinating session imported the SL findings doc
+into the main honinbo repo directly (new branch there), and the escalera team independently
+found and recorded 4 of the same findings into their concept map before even seeing the
+import — real convergence between the two research tracks. This work is reaching the thing
+it's meant to help.
 
-## Round 2 — 4 more concurrent workers (same pattern: separate worktrees, separate files)
+**Standing instruction unchanged: keep working continuously, don't wait idle for file
+updates.** If this file is stale when you finish a round, pick up from "High-value pages
+indexed but not fully folded yet" in `GROK_SL_FINDINGS.md`, or extend test coverage on an
+existing module.
 
-### Worker E — Board-to-liberty-counts extractor (the critical missing link)
+## Round 3 — 3 concurrent workers
 
-Everything built in Round 1 (`hunter_types.py`, `semeai.py`) takes hand-fed liberty counts
-(OL/EL/IL) as input. Real positions need those counts *computed* from an actual board state
-for two fighting groups. Build this extractor, including the corner/side eyespace-size
-corrections already documented in `GROK_SL_FINDINGS.md` ("Big eyes can be small in the
-corner" — e.g. a centre squared-four is 5 but a corner squared-four is 3). Without this, the
-pillar cluster can only be hand-tested on toy diagrams, not real games. New file:
-`exact_math/board_liberties.py`.
+### Worker F — Cross-validate Hunter classifier against board-search seki detector (now unblocked)
 
-### Worker F — Cross-validate Hunter-type classifier against the board-search seki detector
+From Round 2, now that Worker E's `exact_math/board_liberties.py` exists: build a test
+harness that takes real board positions, extracts OL/EL/IL via Worker E's extractor, runs
+them through `hunter_types.py`'s Type 2 comparison AND independently through `seki.py`'s
+board search, and confirms they agree. Same discipline as the main escalera project's
+"constrains" checks — 0 contradictions is the goal, and any disagreement found is a real bug
+to report honestly, not something to paper over. New file:
+`tests/test_hunter_vs_board_seki_agreement.py`.
 
-Same discipline the main escalera project uses on the GPU side (independent implementations
-cross-checked against each other, not just each trusted alone). `hunter_types.py` Type 2
-(no-eye, ≥2 inside liberties) is decided by a liberty-count formula; `seki.py` decides the
-same question by board search. Build a test harness that generates/samples real board
-positions in this category and confirms the two independent implementations agree. If they
-disagree anywhere, that is a real bug to report, not something to paper over — same standard
-as the main project's "constrains" checks (0 contradictions found so far across every
-cross-check that's been run). New file: `tests/test_hunter_vs_board_seki_agreement.py`
-(depends on Worker E's extractor if it lands first; if not, build directly against
-`board.py` and note the dependency in `GROK_RESPONSES.md`).
+### Worker I — Integrate Worker G's corner eye-shapes with Worker E's board extractor
 
-### Worker G — Expand the eye-shape classifier with corner/side-specific variants
+Worker G's corner/side eye-shape classifier and Worker E's board-to-liberty extractor were
+built independently this round. Confirm they actually compose: take real corner board
+positions, run Worker E's extractor to get the liberty counts, feed those into Worker G's
+corner-specific classifier, and verify the combined pipeline produces the correct status on
+real corner diagrams from `GROK_SL_FINDINGS.md` (Rectangular six/eight in the corner, Square
+nine in the corner). New file: `tests/test_corner_eyeshapes_from_board.py`.
 
-`eyes.py` currently covers centre shapes. `GROK_SL_FINDINGS.md` documents several
-corner/side-specific variants that change status: Rectangular six in the corner (0/1/≥2 OL
-thresholds), Rectangular eight in the corner, Square nine in the corner, and the general
-"big eyes can be small in the corner" correction. Add these as real, tested cases — each one
-has worked examples in the findings doc to test against. Extend `exact_math/eyes.py` and
-`tests/test_eyes.py`.
+### Worker J — Continue the Sensei's Library deep-mine (Batch 5)
 
-### Worker H — Sensei's Library Batch 4
-
-Continue from Worker D's "remaining thin items" list in `GROK_RESPONSES.md`: individual
-notcher solution pages, `TwoSpaceNotchersNotFullyConnected`, full miai-value diagram
-catalogues, `UnderTheStonesSacrificeShapeList`. Append Batch 4 to `GROK_SL_FINDINGS.md`,
-same standard as Batch 3 (full page reads, not just thin summaries).
+Check "High-value pages indexed but not fully folded yet" in `GROK_SL_FINDINGS.md` for what's
+still thin after Batch 4 (individual notcher solution pages, `TwoSpaceNotchersNotFullyConnected`,
+full miai-value diagram catalogues, `UnderTheStonesSacrificeShapeList`, if still open). If
+Batch 4 already closed all of it out, say so explicitly in `GROK_RESPONSES.md` and pick a
+different source: cross-reference `GROK_SL_FINDINGS.md`'s claims against Nakamura's actual
+paper (not just the SL summary of it) for anything in the capturing-race section, since that
+paper is already cited as a source but may not have been read page-by-page the way the SL
+corpus was.
 
 ## Dialogue protocol — unchanged
 
 Report into `GROK_RESPONSES.md`, append-only, with real verification output for anything
-claimed done. Ask here if you hit a genuine scope question. Otherwise keep working.
+claimed done.
