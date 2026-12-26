@@ -1452,7 +1452,7 @@ Previous passing count was 290. Adversarial timeouts and Q6 / 1-eye-flaw / anti-
 
 **Question:** none.
 
-### 2026-12-26 17:20 AEDT — Batch 18 three-stage ko and two-stage discussion pages
+### 2026-12-26 17:18 AEDT — Batch 18 three-stage ko and two-stage discussion pages
 
 **Workers deployed:** continued after Batch 17 `18bc1d6`. `NEXT_TASKS.md` still Round 6. No Round 7 / `NEW_ASSIGNMENT`. Did not edit seki / eyeshape / hunter / eyes. Did not revert inconclusive-on-cutoff.
 
