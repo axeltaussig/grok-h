@@ -2788,3 +2788,60 @@ Batch 18 read ThreeStageKo, TwoStageKoExamples, and the DirectKo / TwoStageKo / 
 - HTML pages fully read: ThreeStageKo, TwoStageKoExamples, TwoStageKo/Discussion, DirectKo/Discussion, TwoStepKoTwoStageKoDiscussion
 - Batches 1–17 prefix sha256 before this append: `fe5d4cc845210f94f882b614386400bee912f27ec5c7c7569c19982e61ef3bf8`
 - New checkable findings this batch: 6
+
+
+## Batch 19 — multi-stage aliases, two-step naming, ko types, lopsided kos
+
+`NEXT_TASKS.md` on `origin/grok-honinbo` is still Round 6. No Round 7 heading and no `NEW_ASSIGNMENT` exist. Batch 18 left `MultiStageKo`, `DanKo`, `TwoStepKo`, and `LopsidedKos`. This batch reads those pages plus `KoTypes` and the `IteratedKo` alias. Batches 1–18 above are unchanged. This batch adds **6** checkable findings.
+
+Pages read in full: `MultiStageKo`, `IteratedKo` (alias), `DanKo`, `TwoStepKo`, `KoTypes`, `LopsidedKos`.
+
+### Multi-stage ko: taking the ko produces another ko; aliases IteratedKo and StageKo
+
+- **Page:** [MultiStageKo](https://senseis.xmp.net/?MultiStageKo); aliases `IteratedKo`, `IteratedKos`, `StageKo`
+- **Claim:** Also called iterated ko, or *dan ko* in Japanese. Taking the ko simply produces another ko which must also be won; this may continue for several stages. Examples live on TwoStageKo and ThreeStageKo. `IteratedKo` is an alias page of MultiStageKo.
+- **Why checkable:** Read the produces-another-ko sentence and confirm the alias.
+- **Notes:** Glossary head for the two-stage / three-stage pages already folded.
+
+### Dan ko means iterated ko; nidan and sandan alias two-stage and three-stage
+
+- **Page:** [DanKo](https://senseis.xmp.net/?DanKo)
+- **Claim:** Literal translation of *dan ko* is step ko, but that English phrase has also been used for approach kos. Unambiguous translation: iterated ko. SL consensus: Multi-Stage Ko. A nidan ko is aliased as two-stage ko; a sandan ko as three-stage ko.
+- **Why checkable:** Read the nidan / sandan alias sentences.
+- **Notes:** Naming page.
+
+### Two-step ko is ambiguous: SL says use two-stage ko or approach ko
+
+- **Page:** [TwoStepKo](https://senseis.xmp.net/?TwoStepKo)
+- **Claim:** Two-step ko has two English meanings. First: taking the ko produces another ko mouth — use two-stage ko. Second: after winning the ko one must make an approach move and fight again — use approach ko / one-move approach ko. SL advises avoiding “two-step ko.” Davies coined the second usage in *Life and Death* (1975). Chinese 二手劫.
+- **Why checkable:** Read the two numbered meanings and the avoid-the-term instruction.
+- **Notes:** Matches the Batch 18 discussion page.
+
+### Ko types: classify by context, fight nature, L&D, cycle, value, and shape
+
+- **Page:** [KoTypes](https://senseis.xmp.net/?KoTypes)
+- **Claim:** Classification axes: positional context (hanami-ko, game-deciding ko); nature of fight (hon-ko, two-stage, three-stage, approach, rogue, ten-thousand-year); life and death; cycle length (2-move basic ko, 3-move sending-two-returning-one, long cycles); value (half-point, real half-point, placid, active, hyperactive); shape (double, triple, quadruple, multiple, moonshine, molasses, eternal life/ko, round-robin, sending two returning one, pinwheel). Jasiek L&D top level: fighting kos, disturbing kos, semi-stable kos, default unknown kos. Disturbing death includes dead ko, double disturbing death, closed death. Disturbing life includes 1-eye flaw. Semi-stable includes molasses open/closed kill and molasses life. Location: external vs internal ko.
+- **Why checkable:** Read the six axes and the 2-move / 3-move cycle counts.
+- **Notes:** Index page. 1-eye-flaw remains a ruleset-split adversarial fixture.
+
+### Lopsided kos: first diagram needs threats larger than White’s corner; second is lopsided for White
+
+- **Page:** [LopsidedKos](https://senseis.xmp.net/?LopsidedKos); alias `LopsidedKo`
+- **Claim:** First diagram: if White starts at `a` and loses, she loses the lower-right corner; if Black loses, he loses the lower-edge group. White needs threats larger than her corner, at least 15; a 10-point threat is not enough. Bill: if Black is komaster, White connects with sente, local result −1. If White is komaster, miai value 12 1/3, local count −2 1/3. No-komaster method: local count −1, Black connects with sente. Second diagram: White already has the marked stone, so losing the ko loses only that edge stone; Black may lose a group worth over 20. A 10-point White threat then leaves White 4 points better than connecting at `b`. Once set up, miai value 10 1/3. Black komaster: local count −6 1/3. White komaster: play at `a` miai value 9, local count −9. No-komaster: −7 2/3. tderz: reckless White start lets Black count 43 points with one move `c`; reckless Black start lets White earn 24 with one connection.
+- **Why checkable:** Read the 15-point / 10-point comparison, the −1 / 12 1/3 / −2 1/3 counts, and the 10 1/3 / −6 1/3 / −9 / −7 2/3 counts.
+- **Notes:** Evaluation commentary. Bill: once the ko is made it is direct for both; like a 10,000-year ko / seki-like start.
+
+### Remaining unread pages after Batch 19
+
+Still available: snapback problem pages, `HanamiKo`, `RogueKo`, `FindingAKo`, `HalfPointKo` re-read. Humour was not in this batch.
+
+## High-value pages still not fully folded after Batch 19
+
+Batch 19 read MultiStageKo, DanKo, TwoStepKo, KoTypes, and LopsidedKos. Still available: `HanamiKo`, `RogueKo`, `FindingAKo`, and snapback problem pages.
+
+## Batch 19 sweep stats
+
+- Round check: `NEXT_TASKS.md` still Round 6; no Round 7 / `NEW_ASSIGNMENT`
+- HTML pages fully read: MultiStageKo, IteratedKo, DanKo, TwoStepKo, KoTypes, LopsidedKos
+- Batches 1–18 prefix sha256 before this append: `866f9558e4501f9890b6833a50190542a76db5224ef35f2f68461d7509b021b0`
+- New checkable findings this batch: 6
