@@ -105,9 +105,9 @@ def detect_seki(
 ) -> SekiReport:
     """Detect seki on a small board by searching with pass and repetition."""
     color = BLACK if to_move == "black" else WHITE
-    black_seed = black_group or _first_group_seed(board, BLACK)
-    white_seed = white_group or _first_group_seed(board, WHITE)
-    if black_seed is None or white_seed is None:
+    black_seeds = (black_group,) if black_group is not None else _essential_seeds(board, BLACK)
+    white_seeds = (white_group,) if white_group is not None else _essential_seeds(board, WHITE)
+    if not black_seeds or not white_seeds:
         return SekiReport(
             False,
             False,
@@ -117,7 +117,7 @@ def detect_seki(
             False,
         )
 
-    searcher = _BoardSearch(board, black_seed, white_seed, max_depth)
+    searcher = _BoardSearch(board, black_seeds, white_seeds, max_depth)
     black_first = searcher.evaluate(board, BLACK, 0, frozenset())
     white_first = searcher.evaluate(board, WHITE, 0, frozenset())
     naive = searcher.naive(board, color, 0, frozenset())
@@ -184,20 +184,45 @@ def _first_group_seed(board: Board, color: int) -> Point | None:
     return None
 
 
+def _shared_liberties(board: Board) -> frozenset[Point]:
+    black_libs: set[Point] = set()
+    white_libs: set[Point] = set()
+    for _group, libs in board.groups(BLACK):
+        black_libs.update(libs)
+    for _group, libs in board.groups(WHITE):
+        white_libs.update(libs)
+    return frozenset(black_libs & white_libs)
+
+
+def _essential_seeds(board: Board, color: int) -> tuple[Point, ...]:
+    """Groups that share a liberty with the opponent; else the first group."""
+    shared = _shared_liberties(board)
+    seeds: list[Point] = []
+    for group, libs in board.groups(color):
+        if shared and libs.isdisjoint(shared):
+            continue
+        seeds.append(next(iter(group)))
+    if seeds:
+        return tuple(seeds)
+    seed = _first_group_seed(board, color)
+    return (seed,) if seed is not None else ()
+
+
 class _BoardSearch:
     def __init__(
         self,
         root: Board,
-        black_seed: Point,
-        white_seed: Point,
+        black_seeds: tuple[Point, ...],
+        white_seeds: tuple[Point, ...],
         max_depth: int,
     ) -> None:
         self.root = root
-        self.black_color_seed = black_seed
-        self.white_color_seed = white_seed
+        self.black_seeds = black_seeds
+        self.white_seeds = white_seeds
         self.max_depth = max_depth
         self.saw_cycle = False
         self.memo: dict[tuple, Outcome] = {}
+        self.naive_memo: dict[tuple, Outcome] = {}
 
     def evaluate(
         self,
@@ -228,7 +253,7 @@ class _BoardSearch:
         pass_outcome = self.evaluate(board, OPPONENT[mover], passes + 1, next_path)
         best, best_rank = self._better(best, best_rank, pass_outcome, mover)
 
-        for move in board.legal_moves(mover):
+        for move in self._local_moves(board, mover):
             nxt = board.play(*move, mover)
             if nxt is None:
                 continue
@@ -253,8 +278,11 @@ class _BoardSearch:
         if key in path or depth >= self.max_depth:
             self.saw_cycle = True
             return Outcome.SEKI
-        moves = board.legal_moves(to_move)
+        if key in self.naive_memo:
+            return self.naive_memo[key]
+        moves = self._local_moves(board, to_move)
         if not moves:
+            self.naive_memo[key] = Outcome.SEKI
             return Outcome.SEKI
         outcomes = []
         next_path = path | {key}
@@ -264,18 +292,22 @@ class _BoardSearch:
                 continue
             outcomes.append(self.naive(nxt, OPPONENT[to_move], depth + 1, next_path))
         if not outcomes:
-            return Outcome.SEKI
-        if to_move == BLACK:
+            result = Outcome.SEKI
+        elif to_move == BLACK:
             if Outcome.BLACK_WIN in outcomes:
-                return Outcome.BLACK_WIN
-            if Outcome.SEKI in outcomes:
-                return Outcome.SEKI
-            return Outcome.WHITE_WIN
-        if Outcome.WHITE_WIN in outcomes:
-            return Outcome.WHITE_WIN
-        if Outcome.SEKI in outcomes:
-            return Outcome.SEKI
-        return Outcome.BLACK_WIN
+                result = Outcome.BLACK_WIN
+            elif Outcome.SEKI in outcomes:
+                result = Outcome.SEKI
+            else:
+                result = Outcome.WHITE_WIN
+        elif Outcome.WHITE_WIN in outcomes:
+            result = Outcome.WHITE_WIN
+        elif Outcome.SEKI in outcomes:
+            result = Outcome.SEKI
+        else:
+            result = Outcome.BLACK_WIN
+        self.naive_memo[key] = result
+        return result
 
     def _status(self, board: Board) -> Outcome | None:
         black_alive = self._group_alive(board, BLACK)
@@ -288,8 +320,43 @@ class _BoardSearch:
             return Outcome.WHITE_WIN
         return Outcome.BLACK_WIN
 
+    def _seeds(self, color: int) -> tuple[Point, ...]:
+        return self.black_seeds if color == BLACK else self.white_seeds
+
     def _group_alive(self, board: Board, color: int) -> bool:
-        return any(True for _group, _libs in board.groups(color))
+        return any(board.get(*seed) == color for seed in self._seeds(color))
+
+    def _essential_liberties(self, board: Board, color: int) -> frozenset[Point]:
+        libs: set[Point] = set()
+        seen_groups: set[frozenset[Point]] = set()
+        for seed in self._seeds(color):
+            if board.get(*seed) != color:
+                continue
+            group, group_libs = board.group_and_liberties(*seed)
+            if group in seen_groups:
+                continue
+            seen_groups.add(group)
+            libs.update(group_libs)
+        return frozenset(libs)
+
+    def _local_moves(self, board: Board, color: int) -> list[Point]:
+        """Liberties of the essential fighting groups only.
+
+        Full-board legal_moves explodes: empty points far from the fight
+        do not change capture status, but they make the game graph
+        exponential. Naive search without memoization on that graph is
+        what hung test_classic_two_liberty_seki_on_a_board.
+        """
+        moves: list[Point] = []
+        seen: set[Point] = set()
+        for side in (BLACK, WHITE):
+            for point in self._essential_liberties(board, side):
+                if point in seen:
+                    continue
+                seen.add(point)
+                if board.play(*point, color) is not None:
+                    moves.append(point)
+        return moves
 
     @staticmethod
     def _better(

@@ -2,13 +2,15 @@ from exact_math.board import Board
 from exact_math.seki import detect_seki
 
 
+# Two shared liberties at the centre. Filling either one lets the
+# opponent fill the other and capture, so neither side plays: seki.
 CLASSIC_SEKI = """
-.XXXX.
+XXXXXX
 XOOOOX
-XO..OX
+XX..XX
 XOOOOX
-.XXXX.
-......
+XXXXXX
+XXXXXX
 """
 
 
