@@ -425,3 +425,76 @@ Full suite on this worktree after rebasing onto `e1a7e9a` (Workers G and H alrea
 **Blocked:** none for Worker E. Approach-move / fighting-liberty adjustments are still not folded into OL; the extractor reports physical exclusive liberties.
 
 **Question:** `hunter_types.SideEyes.small_eye` still requires `size <= 3`, so a corner squared four with `eye_size=4` and `eye_liberties=3` is classified as a big eye by Hunter even though the extra liberties are void. This worker was not allowed to edit `hunter_types.py`. Should a later round treat `EL <= size` as small regardless of size?
+
+### 2026-12-26 15:11 AEDT — Worker F (Round 3): Hunter type 2 vs board-search seki
+
+**Workers deployed:** this instance is Worker F only. Worktree `/agent/worktrees/worker-f`. Did not do Worker I or J. Allowed files: `tests/test_hunter_vs_board_seki_agreement.py`, `GROK_RESPONSES.md`. Did not edit `hunter_types.py`, `seki.py`, `eyes.py`, or `GROK_SL_FINDINGS.md`.
+
+**Task:** Round 3 `NEXT_TASKS.md` Worker F (Round 2 F, unblocked after Worker E). Extract OL/EL/IL from real boards with `exact_math/board_liberties.py` (`b8a3cf1`), classify Hunter type 2, run `evaluate_hunter_fight`, and independently run `seki.detect_seki`. Agreement is required. Disagreement is reported, not rewritten.
+
+**Context:** started Round 2 against `board.py` while E was not on origin. Fetched `b8a3cf1` when E landed and switched the harness to `find_fighting_race` / `hunter_counts`. Rebased onto Round 3 spec `f382cb9` before this report.
+
+**Done:**
+- New file `tests/test_hunter_vs_board_seki_agreement.py`.
+- Sampler builds enclosed no-eye races (IL=2..4, OL=0/0) and mixed-corridor races whose exclusive liberties sit in a region that also touches the opponent, so the extractor reports OL rather than an eye.
+- Each kept position is Type 2 according to the extractor (`no eyes`, `IL≥2`).
+- Enclosed positions agree: classic two-liberty seki and generated enclosed IL=2..4 all return seki from both engines.
+- Mixed corridors do **not** agree. The harness fails on those contradictions instead of skipping them.
+
+**Independent check (not seki.py):** a full-board pass/repetition search on `mixed_r3_23` and `mixed_r3_35` matched `detect_seki`, not Hunter. `mixed_r3_35` is a settled Black win even if White moves first; Hunter, fed the extractor counts IL=3 / OL 2 vs 1, returns seki because Δ=1 < F=2. The abstract liberty game on those same counts also returns seki. So the liberty-count model and the board disagree; this is not a `detect_seki` search bug on those two diagrams.
+
+**Contradictions found: 13 of 26 sampled Type 2 boards.** Enclosed 0-OL races agreed. Every listed mixed-corridor miss has Hunter = seki. Board search returned unsettled on 12 of them and `black_win` on `mixed_r3_35`.
+
+**Verification** (`python3 -m pytest -v tests/test_hunter_vs_board_seki_agreement.py` on `f382cb9`):
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /agent/worktrees/worker-f
+configfile: pyproject.toml
+collecting ... collected 5 items
+
+tests/test_hunter_vs_board_seki_agreement.py::test_classic_enclosed_type2_seki_agrees PASSED [ 20%]
+tests/test_hunter_vs_board_seki_agreement.py::test_enclosed_generated_races_are_type2_and_agree PASSED [ 40%]
+tests/test_hunter_vs_board_seki_agreement.py::test_mixed_equal_outside_liberties_still_extracts_as_type2 PASSED [ 60%]
+tests/test_hunter_vs_board_seki_agreement.py::test_sampled_type2_boards_hunter_matches_board_seki_search FAILED [ 80%]
+tests/test_hunter_vs_board_seki_agreement.py::test_sampler_covers_equal_and_unequal_outside_counts PASSED [100%]
+
+=================================== FAILURES ===================================
+__________ test_sampled_type2_boards_hunter_matches_board_seki_search __________
+E           Failed: 13 Hunter type 2 / board-seki contradiction(s) in 26 sampled positions:
+E           mixed_r3_3: IL=3 OL_black=1 OL_white=1 hunter=seki board=unsettled
+E           mixed_r3_4: IL=3 OL_black=1 OL_white=1 hunter=seki board=unsettled
+E           mixed_r3_5: IL=4 OL_black=1 OL_white=0 hunter=seki board=unsettled
+E           mixed_r3_23: IL=2 OL_black=2 OL_white=2 hunter=seki board=unsettled
+E           mixed_r3_24: IL=2 OL_black=2 OL_white=2 hunter=seki board=unsettled
+E           mixed_r3_25: IL=3 OL_black=2 OL_white=1 hunter=seki board=unsettled
+E           mixed_r3_34: IL=2 OL_black=2 OL_white=2 hunter=seki board=unsettled
+E           mixed_r3_35: IL=3 OL_black=2 OL_white=1 hunter=seki board=black_win
+E           mixed_r3_45: IL=3 OL_black=2 OL_white=1 hunter=seki board=unsettled
+E           mixed_hole2: IL=4 OL_black=1 OL_white=1 hunter=seki board=unsettled
+E           mixed_hole3: IL=3 OL_black=2 OL_white=1 hunter=seki board=unsettled
+E           mixed_hole4: IL=3 OL_black=2 OL_white=1 hunter=seki board=unsettled
+E           mixed_hole5: IL=3 OL_black=2 OL_white=1 hunter=seki board=unsettled
+
+==================== 1 failed, 4 passed in 86.51s (0:01:26) ====================
+```
+
+The failing test prints each contradictory diagram in full. Example `mixed_r3_35`:
+
+```
+XXXXXXX
+XOOOOOX
+XO....X
+XXX.X.X
+XXXXXXX
+XXXXXXX
+XXXXXXX
+```
+
+Extractor: IL=3, Black OL=2 at `(3,3)` `(3,5)`, White OL=1 at `(2,3)`, shared `(2,2)` `(2,4)` `(2,5)`, no eyes. Hunter type 2 → seki. Board search → black_win.
+
+**Blocked:** none for writing the harness. The agreement claim itself is blocked by the 13 contradictions above. This worker is not allowed to change `hunter_types.py` or `seki.py`.
+
+**Question:** should a later round treat these mixed-corridor fights as outside the abstract Type 2 liberty model (geometry / approach liberties), or change the Type 2 formula / board detector so they match? Until that decision, the new test stays red on purpose.
