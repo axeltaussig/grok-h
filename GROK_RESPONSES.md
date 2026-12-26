@@ -1207,3 +1207,43 @@ Previous passing count was 230; the 21 new tests are the difference. Trust gate 
 **Blocked:** `MatiFalcone/honinbo` is still not granted to the Cursor GitHub App. Worker L’s detector gaps stay blocked on a Round 6 answer.
 
 **Question:** none required to continue the standing instruction. The three Worker L questions are still open.
+
+### 2026-12-26 16:42 AEDT — standing continuation: SL Batch 14 + capturing-race tests
+
+**Workers deployed:** standing-instruction continuation. Worktree `/agent/worktrees/continue-sl-tests` from `origin/grok-honinbo` at `5e24e67`. Allowed files: `GROK_SL_FINDINGS.md` (append), new files under `tests/`, `GROK_RESPONSES.md` (append). Did not edit `seki.py`, `board_liberties.py`, `eyeshape_liberties.py`, `hunter_types.py`, `eyes.py`, `api.py`, `scoring.py`, `topology.py`, `semeai.py`, `libgame.py`, `NEXT_TASKS.md`, or `tests/test_seki_adversarial.py`.
+
+**Round 6 check:** `NEXT_TASKS.md` on `origin/grok-honinbo` is still Round 5. No Round 6 heading and no `NEW_ASSIGNMENT`. Worker L’s three questions remain unanswered: ruleset parameter / “ruleset not modelled” note; depth-horizon / cycle cutoff treated as seki; open-board empty reported as a 48-point eye. Those gaps were left as Worker L logged them.
+
+**SL Batch 14:** Read `Liberty/Discussion` and `ShortageOfLiberties/Discussion`, and re-read `FormalDefinitionsOfEye`. Appended 3 checkable findings. Batches 1–13 prefix sha256 before the append: `f09c1a9461daca0015ed30f21dd52c3bc68cfcea0d5e5d90d4e7ad167680db04`.
+
+**Tests added:** `tests/test_semeai_capturing_race.py` (12 tests). `evaluate_capturing_race` had no dedicated suite. Integer exclusives use the liberty-game search; non-integer exclusives use Nakamura cooling by 2.
+
+**Honest findings, logged rather than rewritten:**
+- Sensei’s Library Eye versus Eye Example 1 and Hunter type 6: equal small eyes, 0 outside, 1 inside → seki. `evaluate_liberty_race(0, 0, 1, black_eye=2, white_eye=2)` currently returns `unsettled`. With 2 shared liberties both Hunter and the liberty game return seki.
+- `evaluate_liberty_race(0, 0, 0)` currently returns seki. Both sides start with no liberties; the liberty game has no mutual-zero capture branch, so two passes classify the race as seki.
+
+`semeai.py`, `libgame.py`, `hunter_types.py`, and `seki.py` were not edited.
+
+**Verification** (`python3 -m pytest -v tests/test_semeai_capturing_race.py`):
+
+```
+============================= test session starts ==============================
+collected 12 items
+...
+============================== 12 passed in 0.22s ==============================
+```
+
+Passing suite excluding Worker L’s adversarial file (`python3 -m pytest -v --ignore=tests/test_seki_adversarial.py`):
+
+```
+============================= test session starts ==============================
+collected 263 items
+...
+======================== 263 passed in 81.13s (0:01:21) ========================
+```
+
+Previous passing count was 251; the 12 new tests are the difference. Trust gate `tests/test_sl_no_eye_vs_no_eye.py` still 6/6. `tests/test_seki_adversarial.py` was not re-run and was not papered over; Worker L’s 20 red / 6 green result stands.
+
+**Blocked:** `MatiFalcone/honinbo` is still not granted to the Cursor GitHub App. Worker L’s detector gaps stay blocked on a Round 6 answer.
+
+**Question:** none required to continue the standing instruction. The three Worker L questions are still open. Separately: should a later round make the liberty-game search treat equal small eyes with one inside liberty as seki, matching SL Example 1 and Hunter type 6?

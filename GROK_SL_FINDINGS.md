@@ -2413,3 +2413,45 @@ Batch 13 read GlobalSeki, DotsGo, OddDotsGoOngoingGame, SecondaryLiberty, EyePot
 - Alias pages: NeutralPoint → Dame; CaptureMetricLiberty → SecondaryLiberty; UnsettledStatus → Unsettled
 - Batches 1–12 prefix sha256 before this append: `962ff961ee022b7d593ef842987f16760bc927599feb2168fb33f97dbb9483e3`
 - New checkable findings this batch: 11
+
+## Batch 14 — liberty discussion, shortage discussion, and FormalDefinitions re-read
+
+`NEXT_TASKS.md` on `origin/grok-honinbo` is still Round 5. No Round 6 heading and no `NEW_ASSIGNMENT` exist. Worker L’s seki/extractor questions remain unanswered. Batch 13 left `Liberty/Discussion`, `ShortageOfLiberties/Discussion`, and a `FormalDefinitionsOfEye` re-read. This batch reads those pages. Batches 1–13 above are unchanged. This batch adds **3** checkable findings.
+
+Pages read in full: `Liberty/Discussion`, `ShortageOfLiberties/Discussion`. Re-read: `FormalDefinitionsOfEye` (Batch 1 already folded the Landman iff and the status ladder).
+
+### Liberty/Discussion: capture-metric liberties are moves to capture; secondary liberties are not trivially computable
+
+- **Page:** [Liberty/Discussion](https://senseis.xmp.net/?Liberty/Discussion)
+- **Claim:** Charles: sense 1 is a cardinality of adjacent intersections of a chain; sense 2 is a metric in time units until capture. In some cases sense 2 is sense 1 with multiplicities, which is when secondary liberties make sense. A false-eye liberty can be −1 when the opponent forces a sente fill. HolIgor: White’s group has two liberties but three tempi to capture; White to play wins; Black to play can form three liberties but four tempi because White cannot attack from the corner. Hunter: physical liberties plus approach moves give the liberty count, which is how many moves it takes to capture. Bill: the dame count is the minimum number of moves needed to capture. Charles: secondary liberties are a working concept, not trivially computable.
+- **Why checkable:** Read the two-liberties / three-tempi sentence and Hunter’s physical-plus-approach sentence.
+- **Notes:** The board extractor counts sense 1. Hunter / approach-move arithmetic is sense 2.
+
+### ShortageOfLiberties/Discussion: short of liberties is not the same as a shortage; seki is not a shortage example
+
+- **Page:** [ShortageOfLiberties/Discussion](https://senseis.xmp.net/?ShortageOfLiberties/Discussion)
+- **Claim:** Bill: being short of liberties for a purpose is not the same as having a shortage of liberties; a shortage is a problem. Seki is not a problem per se, so listing seki as a shortage example is wrong. Saying: shortage of liberties (damezumari) is worse than constipation (funzumari). Sebastian: two meanings — tactical constraint, or fewer tactical liberties than empty points. Charles changed the bamboo-joint title to “the bamboo joint may be short of liberties.” Bill does not treat shortage of liberties as a translation of damezumari, because liberty is not a translation of dame. unkx80: Chinese 气紧 / 不入气 usually apply when the affected group currently has only two liberties.
+- **Why checkable:** Read Bill’s seki objection, the constipation saying, and the “may be short” title change.
+- **Notes:** Batch 1 defined shortage. This discussion is the naming dispute.
+
+### FormalDefinitionsOfEye re-read: Landman iff unchanged; Jasiek still wants “one-point eye” defined as a single empty intersection
+
+- **Page:** [FormalDefinitionsOfEye](https://senseis.xmp.net/?FormalDefinitionsOfEye)
+- **Claim:** Spight quotes Landman: topologically alive iff the chains surround more than one one-point eye and each chain reaches more than one of those eyes. The older “same two eyes” requirement is rejected. Jasiek: “one-point eye” should be defined as a single empty intersection; surround as adjacent to and only adjacent to. A later theorem: a group with two simple eyes cannot be captured as a whole if at least one chain reaches both eyes.
+- **Why checkable:** Read the Landman iff, Jasiek’s single-empty-intersection gloss, and the two-simple-eyes theorem.
+- **Notes:** Batch 1 already recorded the Landman iff and the status ladder. This re-read adds the Jasiek gloss and the simple-eye theorem.
+
+### Remaining unread pages after Batch 14
+
+Still available: `DotsGoOngoingGame`, `DotsGoOngoingGame2`, `FalseEye/Discussion`, `Ko`, `KoThreat`, `Liberty`, notcher solution pages named after Batch 3. Humour was not in this batch.
+
+## High-value pages still not fully folded after Batch 14
+
+Batch 14 read Liberty/Discussion and ShortageOfLiberties/Discussion and re-read FormalDefinitionsOfEye. Still available: the two balanced Dots Go ongoing games, `Ko`, `KoThreat`, `Liberty`, and the Batch 3 notcher solution remainder.
+
+## Batch 14 sweep stats
+
+- Round check: `NEXT_TASKS.md` still Round 5; no Round 6 / `NEW_ASSIGNMENT`
+- HTML pages fully read: Liberty/Discussion, ShortageOfLiberties/Discussion, FormalDefinitionsOfEye re-read
+- Batches 1–13 prefix sha256 before this append: `f09c1a9461daca0015ed30f21dd52c3bc68cfcea0d5e5d90d4e7ad167680db04`
+- New checkable findings this batch: 3
