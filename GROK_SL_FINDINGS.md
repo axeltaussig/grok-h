@@ -1622,3 +1622,107 @@ Batch 7 independently re-read the four items named after Batch 6 and folded the 
 - Under the Stones solution SGFs consulted: every diagram SGF linked from Problems 1–11 and their subpages
 - Problem 7 Attempts correction versus Batch 6: the unconditional-life claim is later retracted; the living line that remains is Black 3 at the circled point
 - New checkable findings this batch: 26
+
+## Batch 8 — UnderTheStonesProblem12 and the remaining Batch 7 thin item
+
+`NEXT_TASKS.md` on `origin/grok-honinbo` is still Round 4. No Round 5 heading and no `NEW_ASSIGNMENT` exist. The standing task for this pass is therefore the item named after Batch 7: `UnderTheStonesProblem12` and its solution. The latest remainder list names no other unread SL page. The `?` hrefs on `TableOfNotchers` and the `223WN` heading still have no surviving dump links, and live `UnderTheStonesProblem12/Attempts` returns 404. Batches 1–7 above are unchanged. This batch adds **12** checkable findings.
+
+Pages read in full: `UnderTheStonesProblem12`, `UnderTheStonesProblem12/Solution`, the three linked SGFs and diagram PNGs, `UnderTheStonesProblems` (index still ends at Problem 12), `B2Bomber` plus `/Discussion` and `/Escort` as the named source of the sacrificed shape, alias `DeadShape` → `KillingShapes`, and `Snapback` as the tactic named in the solution caption. Live SL still prints the same problem and solution text; the living B2 page title is now `ThePowerOfTheB2Bomber`.
+
+### Problem 12: Black to play; Advanced; named bomber sacrifice; Attempts page absent
+
+- **Page:** [UnderTheStonesProblem12](https://senseis.xmp.net/?UnderTheStonesProblem12)
+- **Claim:** Objective line is only **Black to play**. Difficulty **Advanced**. Keywords Life & Death, Problem. unkx80 composed it because the 2009 April’s Fool article of the week was the B2 Bomber, calls it a relatively easy under-the-stones problem, and names it **bomber sacrifice**. The dump lists `<u>Attempts</u>?` with no href, and a real Solution link. Live SL still has the Attempts `?` edit link; `UnderTheStonesProblem12/Attempts` returns **404**. The problem index lists Problems 1–12 and stops.
+- **Why checkable:** Read the objective, difficulty, name sentence, and Attempts/Solution list. Request the Attempts URL and confirm 404. Confirm the index has no Problem 13.
+- **Notes:** Batch 7 recorded that Problem 12 sat outside the 1–11 range. The printed objective does not say “kill” or “live”; the solution supplies the dead-shape result.
+
+### Starting diagram: six-stone B2 inside White, one shared liberty at `hr`
+
+- **Page:** same Problem 12 page; SGF `c8347f5fc5b85a57381de4a70d112526`
+- **Claim:** Setup SGF `PL[B]`, Black `ho io jo ko hp lp fq gq iq lq nq fr ir jr mr is js ks`, White `ip jp hq jq gr kr lr hs ls`. The sacrificed Black group is the six stones `iq ir jr is js ks`, a rotated B2 / flying-wing of two empty triangles. That group has **one** liberty, `hr`. White `hq` also has one liberty, the same point `hr`. White `gr` and `hs` each have two liberties, one of them `hr`.
+- **Why checkable:** Load the setup SGF. Count liberties of the six-stone Black group and of White `hq`. Confirm both are 1 and share `hr`.
+- **Notes:** The isolated humour-page B2 has 10 liberties. This problem’s B2 is already reduced to one liberty, which is why the snapback throw-in works.
+
+### B2 Bomber page is April’s Fool satire; the only shape fact Problem 12 uses is the six-stone wing
+
+- **Page:** [B2Bomber](https://senseis.xmp.net/?B2Bomber) (dump); live title `ThePowerOfTheB2Bomber`; discussion and escort subpages
+- **Claim:** The dump page is keyworded **Humour**. The canonical diagram is six Black stones `cc dc ec cd dd ce`. An isolated copy of that shape has **10** liberties. ekberg’s parenthetical is the geometric joke: the shape contains two empty triangles. The L&D section of the same humour page sacrifices a corner B2 and claims White dies with bent four; that sequence is a joke page, not the Problem 12 solution. Discussion: Lynx says the humour is that the shape is bad and is treated as strong. Escort: empty triangles used as “fighters.” Problem 12’s B2 list on the humour page names this problem **Bomber sacrifice**.
+- **Why checkable:** Count the six stones and ten liberties on the humour diagram. Confirm the Problem 12 six-stone set is the same shape rotated. Do not treat “10 is power”, Differential Influence, or “adds 4 to your kyus” as L&D formulas.
+- **Notes:** Live SL retitled the page; the 2009 dump still uses `B2Bomber`.
+
+### Solution diagram 1: Black 1 at `hr` captures White `hq` and leaves seven Black stones with one liberty
+
+- **Page:** [UnderTheStonesProblem12/Solution](https://senseis.xmp.net/?UnderTheStonesProblem12%2FSolution); SGF `7cb294f9d72171a67715885abb875664`
+- **Claim:** Caption: **W2 at** the white stone with a circle. SGF: circle `CR[hq]`, Black 1 `B[hr]`. Black 1 occupies the shared liberty, captures the one White stone `hq`, and joins the six-stone B2. The resulting Black group is **seven** stones `hr iq ir is jr js ks` with **one** liberty, `hq`. The solution prose: “By flying head-long into the snapback, the B2 bomber goes into stealth mode...”
+- **Why checkable:** Play `B[hr]` on the setup. Confirm capture of `hq` only, seven Black stones connected, and sole liberty `hq`.
+- **Notes:** This is the Snapback page’s defining pattern: a capture that leaves the capturing stones with one liberty, immediately retaken.
+
+### White 2 at the circled point recaptures those seven Black stones
+
+- **Page:** same solution page; Snapback definition on [Snapback](https://senseis.xmp.net/?Snapback)
+- **Claim:** White 2 plays at `hq`, the point Black 1 just vacated-by-capture / left as the only liberty. White captures **seven** Black stones: `hr iq ir is jr js ks`. Snapback page: Black can capture the circled White stone, but that leaves the marked Black stones with one liberty, so White immediately retakes them. Japanese name on that page: *utte-gaeshi*.
+- **Why checkable:** After Black 1, play White at `hq`. Count seven captured Black stones. Confirm the B2 and Black 1 are gone and White `hq` is back.
+- **Notes:** Batch 1 recorded that snapback is an odd cycle, not ko. This problem is a seven-stone instance of that tactic used as a sacrifice.
+
+### Black 3 plays under the stones at `ir`; White must connect at `hr`
+
+- **Page:** same solution page; SGF `fa3d88ee5f76ab53b48a92f52fa01f97`
+- **Claim:** Second diagram labels `iq:a`, `jr:b`, `is:c` and plays `B[ir] W[hr] B[js]`. Black 3 at `ir` is the under-the-stones play in the space freed by White’s recapture. Fwiffo: “White must connect at W4 to prevent black from pushing there.” After Black 3, White `gr` still has liberties `gs` and `hr`, and White `hq` has liberty `iq`. If White omits `hr` and Black plays `hr`, White `gr` is in **atari** with sole liberty `gs`.
+- **Why checkable:** After the seven-stone recapture, play Black `ir`. Play White `hr` and confirm the connection. Alternatively play Black `hr` and confirm `gr` has one liberty.
+- **Notes:** The second-diagram caption is the stealth-plane joke; the checkable sentence is the W4 connection requirement.
+
+### After Black 5 at `js`, `b` and `c` are miai to make a dead shape; `a` is a connection point
+
+- **Page:** same solution page
+- **Claim:** After `B[ir] W[hr] B[js]`, Fwiffo: **`b` and `c` are miai** to create a dead shape inside. White would need to connect at **`a`** because the left part of the group could be put in atari, so `a` does **not** count as part of the eye-space. Alias `DeadShape` redirects to `KillingShapes`. After Black 5, the left White group `gr hq hr hs` has liberties `gs`, `a=iq`, `c=is`. If Black plays `c`, that group’s liberties drop to `gs` and `a`. If White still does not connect at `a`, Black `a` puts the left group in atari with sole liberty `gs`.
+- **Why checkable:** Play the five-move solution. Confirm labels `a/b/c`. Play Black `c` then Black `a` with White omitting `a`, and confirm the one-liberty atari. Confirm `DeadShape` is an alias of `KillingShapes`.
+- **Notes:** The miai is Black’s: whichever of `b` or `c` White does not take, Black can take, and the remaining interior is a killing shape once `a` is treated as a connection rather than an eye.
+
+### One killing continuation: Black `b`, White `a`, Black `c`, White extends, Black `gs` ataris
+
+- **Page:** continuation of the same dead-shape claim, played on the solution board
+- **Claim:** After Black 5, the line Black `jr` (`b`), White `iq` (`a`), Black `is` (`c`) connects the left and top White stones into one group with liberties `gs`, `kp`, `kq`. If White then plays `kp`, Black `gs` puts that group in atari with sole liberty `kq`. The symmetric miai line is Black `c`, White `a`, Black `b`, which leaves the same three liberties `gs`, `kp`, `kq`.
+- **Why checkable:** Play both miai orders. After the first order, play White `kp` and Black `gs` and count one remaining liberty.
+- **Notes:** The solution page stops at the miai / dead-shape sentence and does not print this capturing continuation. The continuation is the board check of that sentence.
+
+### If White takes `b` or `c` first after Black 5, Black takes the other miai point
+
+- **Page:** same solution board
+- **Claim:** White to play after Black 5 can occupy `b=jr` or `c=is`. If White plays `b`, Black `c` leaves the left group with liberties `gs` and `a` only. If White plays `c`, Black `b` likewise leaves the left group needing the `a` connection. In both cases `a` remains the connection that Fwiffo excludes from the eye-space.
+- **Why checkable:** After Black 5, play White `jr` then Black `is`, and White `is` then Black `jr`. Count the left group’s remaining liberties.
+- **Notes:** White first at `a` connects left to top, after which Black still has the `b`/`c` miai.
+
+### Under the Stones 1–12 result taxonomy, with Problem 12 added
+
+- **Page:** synthesis of [UnderTheStonesProblems](https://senseis.xmp.net/?UnderTheStonesProblems) and the twelve solution pages
+- **Claim:** Batch 7’s 1–11 table stays: life P2 P3 P7 P11; kill P1 P8; ko P4 P6 P9 P10; P5 asks only Black to play. Problem 12 also asks only **Black to play**. Its solution is a seven-stone snapback sacrifice of the B2, an under-the-stones Black 3, forced White connection at W4, then miai `b`/`c` for a dead shape. That is a kill / dead-shape result, not a life problem and not a printed ko.
+- **Why checkable:** Read Problem 12’s objective and Fwiffo’s dead-shape sentence, then place P12 next to the Batch 7 table.
+- **Notes:** A kill-only reading of the whole series still disagrees with P2, P3, P7, and P11. P12 belongs with the kill results.
+
+### Live SL matches the dump solution; Attempts still does not exist
+
+- **Page:** live `https://senseis.xmp.net/?UnderTheStonesProblem12` and `/Solution`
+- **Claim:** Live problem text still says Black to play, Advanced, bomber sacrifice, Attempts `?`, Solution. Live solution still prints both diagram captions and Fwiffo’s W4 / miai / dead-shape / `a`-connection paragraph. Live Attempts URL returns 404. The living problem page was last edited 2019-11-18; the solution page last edited 2009-04-22. The dump SGF hashes match the live diagram hashes.
+- **Why checkable:** Fetch both live pages and the Attempts URL. Compare the Fwiffo paragraph and the two SGF hashes with the dump.
+- **Notes:** The only live naming change that affects this problem is the B2 article title `ThePowerOfTheB2Bomber`.
+
+### Remaining dump limitation: notcher `?` hrefs and Problem 12 Attempts
+
+- **Page:** [TableOfNotchers](https://senseis.xmp.net/?TableOfNotchers), [CriticalNotchers](https://senseis.xmp.net/?CriticalNotchers), Problem 12 Attempts
+- **Claim:** After Batch 7 the only named unread page was Problem 12. That page and its solution are now read. Still unavailable as pages: the four `TableOfNotchers` `?` hrefs, the `223WN` heading `?` href, and `UnderTheStonesProblem12/Attempts`. None of those three is a surviving HTML page in the 2009 dump or on the live wiki.
+- **Why checkable:** Search the dump HTML for the `?` spans. Request the live Attempts URL. Confirm Batch 8 read Problem 12 and `/Solution`.
+- **Notes:** Further SL depth would be new pages, not a remaining item on the Batch 7 list.
+
+## High-value pages still not fully folded after Batch 8
+
+Batch 8 read `UnderTheStonesProblem12` and `/Solution` in full, including SGFs, diagram PNGs, the live pages, and the B2 / snapback / dead-shape pages those texts cite. The Batch 7 remainder is closed. Still unavailable: the `?` hrefs on `TableOfNotchers` and the `223WN` heading, and `UnderTheStonesProblem12/Attempts` (dump `?`, live 404). No further Under the Stones problem page is listed on the index.
+
+## Batch 8 sweep stats
+
+- Round check: `NEXT_TASKS.md` still Round 4; no Round 5 / `NEW_ASSIGNMENT`
+- HTML pages fully read: Problem 12, Problem 12/Solution, UnderTheStonesProblems, B2Bomber, B2Bomber/Discussion, B2Bomber/Escort, DeadShape alias, Snapback
+- Problem 12 SGFs consulted: setup, solution diagram 1, solution diagram 2
+- Snapback capture counts: Black 1 takes 1 White stone; White 2 takes 7 Black stones
+- Live Attempts URL: 404
+- Batches 1–7 prefix sha256 before this append: `40786f7be1f30a35f12468b078cc7d4ba4cdb5118698b6a744f31ff2c2d36b7d`
+- New checkable findings this batch: 12

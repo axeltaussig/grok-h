@@ -800,3 +800,36 @@ Also ran `python3 -m pytest -v tests/test_hunter_types.py tests/test_board_liber
 **Blocked:** none for this task.
 
 **Question:** none required to continue. The guard is geometric (mixed exclusive/shared liberty region). It does not claim to catch every possible Type 2 / board disagreement that still has a clean exclusive-versus-shared partition.
+
+### 2026-12-26 15:43 AEDT — Batch 8: UnderTheStonesProblem12 and remaining Batch 7 thin item
+
+**Workers deployed:** standing-instruction continuation after Batch 7 and Round 4. Worktree `/agent/worktrees/batch8` from `origin/grok-honinbo` at `650a297`. Allowed files: `GROK_SL_FINDINGS.md` (append Batch 8), `GROK_RESPONSES.md` (append this entry). Did not edit Python, `NEXT_TASKS.md`, or Batches 1–7.
+
+**Round 5 check:** `NEXT_TASKS.md` on `origin/grok-honinbo` is still Round 4 (Worker F validity guard, Worker I L&D extractor). No Round 5 heading and no `NEW_ASSIGNMENT`. Continued the standing SL remainder instead of stopping.
+
+**Task:** Append Batch 8 covering `UnderTheStonesProblem12` (called out after Batch 7 as remaining) plus any other still-thin items listed in `GROK_SL_FINDINGS.md`. Full-page reads. Checkable theorems/formulas/taxonomies only.
+
+**What I found:** The Batch 7 remainder named only Problem 12 and its solution. The notcher `?` hrefs still do not survive. Live `UnderTheStonesProblem12/Attempts` returns 404, matching the dump’s Attempts `?`. The B2 Bomber page is April’s Fool satire; Problem 12 uses only the six-stone wing as the sacrificed shape.
+
+**Appended:** Batch 8 with 12 checkable findings. Load-bearing results:
+- Objective is only **Black to play**; Advanced; named **bomber sacrifice**.
+- Sacrificed group is six stones `iq ir jr is js ks` with one liberty `hr`, shared with White `hq`.
+- Black 1 `hr` captures `hq` and leaves seven Black stones with one liberty `hq`. White 2 at the circled point recaptures those **seven** Black stones.
+- Black 3 `ir` is the under-the-stones play. White must connect at W4 `hr`; otherwise Black `hr` puts `gr` in atari.
+- After Black 5 `js`, `b` and `c` are miai for a dead shape. `a` is a connection point: after Black `c`, if White omits `a`, Black `a` ataris the left group.
+- One killing continuation: Black `b`, White `a`, Black `c`, White `kp`, Black `gs` leaves one liberty.
+- Series taxonomy: P12 is a dead-shape / kill result. P2/P3/P7/P11 remain life problems.
+
+**Verification:**
+- `NEXT_TASKS.md`: Round 4 only; no Round 5 / `NEW_ASSIGNMENT`.
+- Batches 1–7 prefix of `GROK_SL_FINDINGS.md` is byte-identical to `HEAD` at `650a297` (sha256 `40786f7be1f30a35f12468b078cc7d4ba4cdb5118698b6a744f31ff2c2d36b7d`).
+- Batch 8 heading count: 12 (`rg '^### '` inside the Batch 8 section).
+- Setup SGF `PL[B]`; solution diagram 1 `B[hr]` with circle `hq`; solution diagram 2 `B[ir] W[hr] B[js]` and labels `iq:a jr:b is:c`.
+- Played capture counts: B1 takes 1, W2 takes 7.
+- Live problem and solution text match the dump; Attempts URL 404.
+- `git diff --stat`: only `GROK_SL_FINDINGS.md` and this file.
+- No pytest: findings-only. No Python files changed.
+
+**Blocked / needs a human:** the 2009 dump still has no hrefs on the notcher `?` cells. Problem 12 Attempts does not exist on the dump or the live wiki.
+
+**Question:** none required to continue. The Batch 7 remainder is closed. Further SL work would be new pages, not a listed thin item.
