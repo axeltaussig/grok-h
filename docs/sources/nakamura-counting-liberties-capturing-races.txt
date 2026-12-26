@@ -1,0 +1,358 @@
+Games of No Chance 3 MSRI Publications Volume 56, 2009
+
+## Counting liberties in Go capturing races
+
+TEIGO NAKAMURA
+
+ABSTRACT. Applications of combinatorial game theory to Go have, so far, been focused on endgames and eyespace values, but CGT can be applied to any situation that involves counting. In this paper, we will show how CGT can be used to count liberties in Go semeai (capturing races). Our method of analyzing capturing races applies when there are either no shared liberties or only simple shared liberties. It uses combinatorial game values of external liberties to give an evaluation formula for the outcome of the capturing races.
+
+1. Introduction
+
+Combinatorial game theory (CGT) [1][2] has been applied to many kinds of existing games and has produced a lot of excellent results. In the case of Go, applications have focused on endgames [3][4][6][7][10] and eyespace values [5] so far, but CGT can be applied to any situation that involves counting. In this paper, we will show another application of CGT to Go, that is, to count liberties in capturing races. A capturing race, or semeai, is a particular kind of life and death problem in which two adjacent opposing groups fight to capture each other’s group. In addition to the skills involved in openings and endgames, skills in winning capturing races are an important factor in a player’s strength at Go. In order to win a complicated capturing race, various techniques, such as counting liberties, taking away the opponent’s liberties and extending self liberties, are required in addition to wide and deep reading. Expert human play ers usually count liberties for each part of blocks involved in semeai and sum them up. A position of capturing races can also be decomposed into independent subpositions, as in the cases of endgames and eyespaces. We propose a method to analyze capturing races having no shared liberty or only simple shared liberties. The method uses combinatorial game values of
+
+177
+
+178 TEIGO NAKAMURA external liberties. We also prove an evaluation formula to find the outcome of the capturing races.
+
+2. Capturing races
+
+Terminology. Figure 1 shows an example of capturing races in Go. Both Black and White blocks of circled stones have only one eye and want to capture the opponent’s block to make the second eye. In order to describe capturing races, we use the following terminology.
+
+external liberty
+
+shared liberty eye liberty
+
+essential block Figure 1. Example of a capturing race.
+
+ESSENTIAL BLOCK: A block is a maximal connected set of stones of the same color and the adjacent empty points of a block are called liberties. If a block loses all its liberties, it is captured and removed from the board. An essential block is a block of Black or White stones which must be saved from capture. Capturing an essential block immediately decides a semeai. SAFE BLOCK: A block which is alive or assumed to be safe. Nonessential blocks surrounding an essential block are usually regarded as safe blocks. NEUTRAL BLOCK: A block other than an essential block and a safe block. Saving or capturing such blocks does not decide a semeai. LIBERTY REGION: A region which is surrounded by at least one essential block and some other essential blocks and safe blocks. Liberty regions contain only empty points and neutral blocks. A liberty region is called an external region if its boundary does not consist of essential blocks of different color. A liberty region is called an eye region if its boundary consists entirely of essential blocks of the same color. EXTERNAL LIBERTY: A liberty of an essential block in an external liberty re gion.
+
+COUNTING LIBERTIES IN GO CAPTURING RACES 179
+
+SHARED LIBERTY: A common liberty of a Black essential block and a White essential block.
+
+PLAIN LIBERTY: A liberty of an essential block that is also adjacent to an opponent’s safe block. A plain liberty can be filled without any additional approach moves by the opponent.
+
+EYE LIBERTY: A liberty in an eye liberty region. An amount of liberty count in an eye liberty region is greater than or equal to the number of eye liberties [8]. Eye liberties behave like external liberties in capturing races.
+
+ATTACKER AND DEFENDER: In an external liberty region, the player who owns the essential block is called the defender and the opponent is called the at tacker.
+
+Related research. Muller [8] gives a detailed discussion of capturing races. ¨ He classifies semeais into nine classes in terms of types of external and shared liberties and eye status. Figure 2 shows some examples of his classification.y x y xy x y xyyx y xyxxy xyyyxxx (a) class 0 yx x y y xyxy x y y xyx xx yyyy xyxxxyyy xx yyyyxxxxxxx (b) class
+
+1yxyyx y yyx yxyyx y yxyx xxyy yyx yxxxyxyyy xyyyyyxxxxxx (c) class 2 y x y a xy xyy xxy x y xyyxyy xyyxxxx (d) class 3 Figure 2. M¨uller’s semeai classes. He gives an evaluation formula for class 0 and class 1 semeais, which have exactly one essential block of each color and only plain external and shared liberties, and have no eye or only one eye in nakade shape.
+
+180 TEIGO NAKAMURA
+
+✓Formula 1: Muller’s semeai formula ¨ ✏ 
+W Advantage of external liberties for the attacker 
+(difference in the number of liberties for each player’s essential blocks) 
+SW Number of shared liberties 
+
+F D
+
+S if S D 0 or defender has an eye; S 1 if S > 0 and defender has no eye:
+
+The attacker can win the semeai if F:
+
+✒ ✑
+
+This is a really simple formula but it is enough to decide complicated semeais such as one eye versus no eye semeais and big eye versus small eye semeais. Nevertheless, it is only applicable to the restricted classes of semeais whose liberties are all plain liberties, that is, all the liberty counts are numbers. Gener ally, liberty counts are not numbers in the higher class of semeais, but are games whose values change with each player’s move.
+
+3. Analysis of capturing races using CGT
+
+Although we must take into account the territory score to analyze a Go end game using CGT, we don’t need to assign the terminal score explicitly because the score comes out of CGT itself if we forbid pass moves, which are permitted in Go, and permit a return of one prisoner to the opponent as a move instead of playing on the board. In the case of eyespace values, we have to assign the terminal score explicitly as the number of distinct eyes, but we can easily find the terminal nodes and ignore plays beyond the nodes, that is, plays to numbers, because once the defender makes a secure eye space, the attacker cannot destroy it. But in the case of capturing races, even though the number of liberties of essential blocks is taken into account, there remains a subtle problem of how to assign the terminal scores. Unlike eyespace values, no secure liberty exists in capturing races, because the attacker can always fill the defender’s liberties one by one. Even eye liberties are not secure. The attacker can fill liberties inside the eye. How to count liberties. To model capturing races, we define the game SemGo, which has the same rules as Go except for scoring. In SemGo, the terminal score is basically the number of liberties of essential blocks, but it is exactly the number of the opponent’s moves which are required to take away all the liberties. By convention, Black is Left and White is Right; Black scores are positive and White scores are negative.
+
+COUNTING LIBERTIES IN GO CAPTURING RACES 181
+
+Figure 3 shows some examples of CGT values of SemGos. In Figure 3(a), White’s essential block has three liberties, but Black cannot directly attack White’s external liberty, because if he simply fills the liberty, Black’s attacking block gets to be in atari, and White can capture Black’s five stones and White’s essential block is alive. So, Black needs to spend one move to protect at the point of his false eye prior to attacking. Generally, liberty scores in external liberty regions are greater than or equal to the number of liberties of essential blocks. In Figure 3(b), if White plays first, the score is zero, but if Black plays first, the number of liberties becomes three. In Figure 3(c), Black can connect his two stones and the score becomes four, if he plays first.xxxxxxxx<<<<<xxx<  0, Black wins. If g < 0, White wins. If g D 0, the first player wins. CASE 2: n < g < n C 1 (for an integer n): If Black plays first, he can round up g to n C 1 in keeping his turn. If White plays first, he can round down g to n in keeping his turn. Check the resulting value using the conditions of case 1. CASE 3: g <> n (g is not comparable to an integer n): If Black plays first, he can round up g to n C 1 in keeping his turn. If White plays first, he can round down g to n 1 in keeping his turn. Check the resulting value using the conditions of case 1.
+
+✒ ✑
+
+COUNTING LIBERTIES IN GO CAPTURING RACES 185
+
+4. Examples
+
+4.1. Partial board problems. Figure 7 shows some simple (!) problems of capturing races and Figure 9 shows the analyses of these problems using our method described in the previous section. The recommended winning move is and the other winning move is in Figure 9.
+
+(a) Problem 1 (b) Problem 2 (c) Problem 3 (d) Problem 4
+
+Figure 7. Semeai problems (Black plays first).
+
+186 TEIGO NAKAMURA
+
+4 0
+
+2(2)
+
+(a) Upper left subgame
+
+6
+
+4
+
+2 (2)
+
+0
+
+4(2)
+
+(b) Upper right subgame Figure 8. Game trees of the upper common parts.
+
+The positions in parts (a)–(c) of Figure 7 all have the same upper part of Black’s essential block and are decomposed into three subgames. Figure 8(a) shows the game tree of the upper left subgame of Figure 7(a)–(c). The game is f4 j 0g and after cooling by 2, the value 2 is obtained. Figure 8(b) shows the game tree of the upper right subgame. The game is f6 j f4 j 0gg and after cooling by 2, the value 4" is obtained. The integer part of each subgame’s value is shown by small Black and White dots, or markings, in Figure 9, as used in [3]. In Problem 1, the cooled value of the lower part is 7 and the total value is 2 C 4" C . 7/ D 1" . Black’s adjustment value of 1" is 0 and he can win if he plays first. The only winning move for Black is to play to . Black can get tedomari as shown in Figure 10(a). But if Black plays to " in his (a) Problem 1: total = 1" (b) Problem 2: total = 1" Figure 9. Analysis using CGT (continued on next page).
+
+COUNTING LIBERTIES IN GO CAPTURING RACES 187
+
+(c) Problem 3: total =
+
+1 
+2" (d) Problem 4: total = 
+7 
+8 
+
+Figure 9 (continued). Analysis using CGT.
+
+first move, White gets tedomari and White wins as shown in Figure 10(b). In Problem 2, the lower subgame is f 5 j 9g and the cooled value is 7 . The total value is 2 C 4" 7 D 1". Black can round up the value to 0 and win. Unlike Problem 1, Black should play to ", which is the only winning move in this problem. Figure 11(a) shows a winning sequence and Figure 11(b) shows a failure. In Problem 3, the lower subgame is f 5 j 8g and the cooled value (a) Success: Black gets tedomari (b) Failure: White gets tedomari Figure 10. Solution of Problem 1.
+
+188 TEIGO NAKAMURA (a) Success: Black gets tedomari, (b) Failure: White gets tedomari, because a and b are miai. because a and c are miai. Figure 11. Solution of Problem 2.
+
+is 6
+
+1 2. The total value is 2 C 4" 6
+
+1 
+2 D 
+1 
+2" . Since 0 > 
+
+1 
+2" > 1, 
+Black’s adjustment value is 0 and he can win the semeai. In this problem, there 
+are two winning moves for Black. Both plays to " and lead Black toward 
+a win. In Problem 4, the upper subgame is f 5 j 8g and the cooled value is 
+6 
+
+1 2. The subgame of lower left is fff8 j 5g j 3g j 1g and the cooled value is 2
+
+7 
+8. 
+The subgame of lower right is ff6 j 3g j 1g and the cooled value is 2 
+3 
+4. So the 
+total value is 6 
+1 
+2 C 2 
+7 
+8 C 2 
+3 
+4 D 
+
+7 8 and Black’s adjustment value is 0. Since all the subgames are numbers, Black’s winning move is to play to the subgame with the largest denominator.
+
+4.2. Whole board problems. Figure 12 shows two examples of whole board problems. Both problems are really complicated and may stump high-dan pro fessionals. Problem 5 can be decomposed into six subgames whose values are not integers (Figure 13(a)). Figure 14 shows the game trees and cooled values of these subgames, and Figure 13(b) illustrates the values of all subgames and the winning moves. The total score is 1" , because Black has two more liberties and White has ten more liberties outside of the above six subgames. Since 0 > 1" > 1, Black can round up the value to 0 and win the semeai if he plays first. The recommended winning move shown as in Figure 13 is to attack , but in this case, attacking # also leads Black toward a win. Figure 15(a)–(h) shows a winning sequence. Although the actual battle ends at Black’s move 11 (Figure 15(b)), a total of 49 moves is required by the end of the capturing race where the essential block is finally captured. Figure 15(i)
+
+COUNTING LIBERTIES IN GO CAPTURING RACES 189 (a) Problem 5 (b) Problem 6 Figure 12. Whole board problems.
+
+is an example of failure. If Black plays to * , Black cannot win even if Black plays both and # afterward. The position of Problem 6 is decomposed into thirteen subgames as shown in Figure 16(a). The game value and its atomic weight for each subgame is shown in Figure 16(b). The total value is 1-ish and is fuzzy with 1. Black’s adjustment value is 0 and Black can win. Black’s only winning move is to play to the subgame C. Figure 16(c) illustrates a winning sequence. The battle continues up to Black’s move 27. At this point, the number of liberties of Black’s
+
+## A B
+
+D
+
+## EC
+
+F
+
+(a) Subgames (b) Game values Figure 13. Solution of Problem 5.
+
+190 TEIGO NAKAMURA
+
+| 2 A : | B : | 2 | 2# D : |
+| --- | --- | --- | --- |
+| 2(2) | | | |
+| | | -2(2) | 2 (2) |
+| 4 | 0 | | |
+| | | 4 (2) | 0 |
+| | 0 | -4 | |
+| | | 6 | 2 |
+| | | 3 C : | |
+| | | 3(2) prune | |
+| | 5 0 (0) | 5 | 1 |
+| | 5/2 (5/2) | 0 | 0 |
+| | 5 0 | | |
+| E : | 4 | F | 6* : |
+| | -4 (2) | | 6(2) |
+| {+BIG | -4} | -6 | 8 | 4(2) |
+| | | 6 | 2(2) |
+| +BIG | -4 | | |
+| | | 4 | 0 |
+
+Figure 14. Game tree and cooled value of each subgame.
+
+COUNTING LIBERTIES IN GO CAPTURING RACES 191 essential block is 22 and the number of liberties of White’s essential block is 21, so Black wins the semeai regardless of who moves first from here. Figure 16(d) shows an interesting game tree whose cooled value has " as an infinitesimal.xxy yxxxx xxy y y yx xx xy yx xx xy y y • yxx
+
+• xx xy yy yyyyyyx xxy xyxxyx yxxxyyyxxxxxx yxxyxxyy yx yyyyxxyx xyyyxyyyxxx xyyxxxxxxxxxxy x 
+• yy yyyy xy xxxy yxxy yxxy x xy yyx xxyyxy xy x y yxy> xy xy x yyyxy xxy xyyyyy yxyyyy • xxyy y y yxy xyy xy xxyxyxxy xxyxxy x xy xyyyxyy x 
+
+xxy yxxxx xxy y y yx xx xy yx xx xy y y • yxx
+
+• xx xy yy yyyyyyx xxy xyxxyx yxxxyyyxxyxxxxx yxxyxxyy yx yyyyxxyx xyyyxyyyxxx xyyxxxxxxxxxxy x 
+• yy Byyyy xy xxxy yxxy yxxy x xy yyxGPxxy yxy xy x y yxyy xy xy x yyyxy xxy xyyyyy yxyyyyxxyy y yDyxy xyy xy xxyxxyxxy xxyxxy x xyxyyyxyy x 
+
+xxy yxxxx xxy y y yx xx xy yx xx xy y y • yxx
+
+• xx xy yy yyyyyyx xxy xyxxyx yxxxyyyxxyxxxxx yxxyxxyy yx yyyyxxyx xyyyxyyyxxx xyyxxxxxxxxxxyx 
+• yyGRyyyyy xyxxxy yxxy yxxyx xy yyxyxxyGXyxy xy x y yxyyxy xy x yyyxyxxy xyyyyy yxyyyyxxxyyGVy yyyxy xyy xyGTxxyxxyxxy xxyxxyHPxHRxx xxyyyxyy x (a) Success: 1–5 (b) Success: 6–11 (c) Success: 12–22xxy yxxxx xxy y y yx xx xy yx xx xy y y • yxx • xx xy yy yyyyyyx xxy xyxxyx yxxxyyyxxyxxxxx yxxyxxyy yx yyyyxxyx xyyyxyyyxxx xyyxxxxxxxxxxyxx 
+• yyyyyyyy xyxxxxy yxxy yxxyxx xy yyxyxxyyyxy xy x y yxyyxxy xy x yyyxyxxxy xyyyyy yxyyyyxxxyyyyHTyyyxyHXxyyx yy yxxyxxyxxyxxyy yxxHVxxyyyxyyx 
+
+xxy yxxxx xxy y y yx xx xy yx xx xy y y • yxx
+
+• xx xy yyIPyyyyyyx xxy xyxxyx IT yxxxyyyxxyxxxxxIRyxxyxxyy yx yyyyxxyx xyyyxyyyxxx xyyxxxxxxxxxxyxx 
+• yyyyyyyy xyxxxxy yxxy yxxyxx xy yyxyxxyyyxy xy x y yxyyxxy xy x yyyxyxxxy xyyyyy yxyyyyxxxyyyyyyyyxyyyyxx yy y yxxyIVyxxyy y yxxyyyyyxx 
+
+xxy yxxxx xxy y y yx xx xy yx xx xy y y • yxx
+
+• xx xy yy yyyyyyx xxy xyxxyx yxxxyyyxxyxxxxx yxxyxxyy yx yyyyxxyx xyyyxyyyxxx xyyxxxxxxxxxxyx 
+
+•yyGRyyyyy xyxxxy yxxy yxxyx xy yyxyxxyGXyxy xy x y yxyyxy xy x yyyxyxxy xyyyyy yxyyyyxxxyyGVy yyyxy xyy xyGTxxyxxyxxy xxyxxyHPxHRxx xxyyyxyy x (d) Success: 23–28 (e) Success: 29–36 (f) Success: 37–42xxy yxxxx xxy y y yx xx xy yx xx xy y y • yxx • xx xy yyyyyyyyyx xxy xyxxyxyy yxxxyyyxxyxxxxxyyxxyxxyy yxJTyyyyyxxyx xyyyxyyyxxx xyyxxxxxxxxxxyxx •yyyyyyyy xyxxxxy yxxy yxxyxx xy yyxyxxyyyxy xy x y yxyyxxy xy x yyyxyxxxy xyyyyy yxyyyyxxxyyyyyyyyxyyyyyxx yy y yxxyyÆJVyxxyy y yxxyyyÆyyxx
+
+xxy yxxxx xxy y y yx xx xy yx xx xy y y • yxx
+
+• xx xy yyyyyyyyyxxxy xyxxyxyy yx xxyyyxxyxxxxxyyx xyxxyy yxyyyyyyxxyx xyyyxyyyxxx xyyxxxxxxxxxxyxx 
+• yyyyyyyyJXxyxxxxy yxxy yxxyxx xy yyxyxxyyyxy xy x y yxyyxxy xy x yyyxyxxxy xyyyyy yxyyyyxxx yyyyyyyyxyyyyyxxyy y yxxyyÆyyxxyy y yxxyyyÆyyxx 
+
+xxy yxxxx xxy y y yx xx xy yx xx xy y y • yxx • xx xy yy yyyyyyxxxy xyxxyx yx xxyyyxx xxxx yx xyxxyy yx yyyyxxyx xyyyxyyyxxx xyyxxxxxxxxxxy x •yy >yyyy xy xxxy yxxy yxxy x xy yyxxxyyxy xy x y yxy xy xy x yyyxy xxy xyyyyy yxyyyyBxx yy y yDyxy xyy xy xxyxyxxy xxyxxy x GPxyxyyyxyy x (g) Success: 43–46 (h) Success: 47–49 (i) Failure: 1–10 Figure 15. Example sequence to win. 5. Corridors Corridors are simple positions that are precisely analyzable and hence give us good examples. In SemGo, corridors of width three exactly correspond to the corridors of width one in endgames, and corridors of width one or two have integer values. Figure 17(a) shows some examples of corridors of width three. The game tree of the corridor is shown in Figure 18 and all the corridors in
+
+192 TEIGO NAKAMURA
+
+A
+
+B
+
+C
+
+D
+
+E
+
+F
+
+G
+
+H
+
+I
+
+J
+
+K
+
+L
+
+M
+
+(a) Subgames
+
+value atomic value weight A 1
+
+3 4 0 B 2 f 3 j 0
+
+3
+
+g 3 C 3 f 1 j 0g 1 D 3" 1 E 1
+
+3 4 0 F 3 0 G 1 0 H 2
+
+1 2 0 I 4# 1 J 2 0 K 1 0 L 3 f0 j 2g 1 M 2 f0
+
+2
+
+j 3g 2
+
+Total 1 ish 1 (b) Game values (c) Sequence to win
+
+7 3
+
+5 1 ff7 j 3g ; 5 j 1g
+
+cool by 2 ÷ 3 f0; j 0g D 3"
+
+(d) Game tree of subgame D Figure 16. Analysis of Problem 6.
+
+COUNTING LIBERTIES IN GO CAPTURING RACES 193 (a) Three corridors of width three (b) Cooled value of each corridor Figure 17. Which move is the largest?
+
+0
+
+2
+
+4
+
+2n+x 2n Figure 18. Game tree of the corridor.
+
+Figure 17(a) are described using n and x: n D 3; x D 8 for the top corridor, n D 4; x D 5 for the middle, and n D 5; x D 4 for the bottom. Now we can answer the question “Which move is best: a, b, or c?” Using the cooled value of each corridor shown in Figure 17(b), we conclude b > a > c. In order to verify b > a, we use the difference game shown in Figure 19. In Figure 19(a), the right side is a mirror image of the left side except that Black’s essential block has one more liberty in the top center and White has just played at the point corresponding to b. It is obvious that Black can win the game if he plays at b in his first move and follows a symmetric strategy supposing that an essential block cannot make two eyes without capturing the opponent’s essential block. But if Black plays at a, White gets tedomari and Black loses. Figure 19(b)
+
+194 TEIGO NAKAMURA (a) Problem (Black plays first) (b) An example of losing sequence Figure 19. Difference semeai game.
+
+shows an example of a losing sequence. Whatever sequence Black plays after 
+his first move at a, White can win the difference game. 
+Figure 20 is a catalog of corridors in SemGo. 
+
+Figure 20. Catalog of corridors.
+
+COUNTING LIBERTIES IN GO CAPTURING RACES 195
+
+6. Summary and future work
+
+In this paper, we described a new genre of applications of CGT to the game of Go. We proposed a method of counting liberties in capturing races using CGT and analyzed some complicated semeai problems which seem to be hard to solve even for the most experienced players. Although we have assumed that SemGo positions have no shared liberty regions so far, we can easily extend the applicability of our method to SemGo positions with some simple shared liberties.
+
+✓Formula 2 : Extended semeai formula ✏ G W Entire semeai game with the exclusion of shared liberty regions 0
+
+W Adjustment value of Cool.G; 2/ for the attacker S W Number of shared liberties
+
+F D
+
+S if S D 0 or defender has an eye, S 1 if S > 0 and defender has no eye.
+
+The attacker can win the semeai if
+
+0
+
+F:
+
+✒ ✑
+
+Formula 2 is a straightforward improvement of Muller’s semeai formula to be ¨ applied to the higher class of semeais. In Formula 2, we use the adjustment value of the sum of external liberty regions instead of a simple number of liberties. Analyzing capturing races poses various problems. In shared liberty regions, a player can be an attacker and a defender at the same time. Properties of com plicated shape of shared liberty regions are still unknown. Kos in capturing races have different characteristics from kos in endgames and capturing races with kos are also difficult to analyze. In order to truly analyze Go positions, we have to integrate all the analyses of eyespaces, capturing races and endgames into a unified description.
+
+Acknowledgements
+
+The basic idea of this research came into my mind in the summer of 2001, when I visited Berkeley to study Combinatorial Game Theory and its application to the game of Go with Professor Berlekamp and his research group. I am very grateful to Elwyn Berlekamp, William Fraser and William Spight for their kind advice and useful suggestions. I also want to thank Rafael Caetano dos Santos for many discussions about the game of Go and valuable comments on this paper.
+
+196 TEIGO NAKAMURA
+
+References
+
+[1] John H. Conway: “On Numbers and Games”, Academic Press (1976). 
+[2] Elwyn Berlekamp, John H. Conway and Richard K. Guy: “Winning Ways for your 
+Mathematical Plays”, Academic Press, New York (1982). 
+[3] Elwyn Berlekamp and David Wolfe: “Mathematical Go: Chilling Gets the Last 
+Point”, AK Peters (1994). 
+[4] Elwyn Berlekamp: “The economist’s view of combinatorial games”, Games of No 
+Chance, Cambridge University Press, pp. 365–405 (1996). 
+[5] H. A. Landman: “Eyespace Values in Go”, Games of No Chance, Cambridge 
+University Press, pp. 227–257 (1996). 
+[6] Martin Muller, Elwyn Berlekamp and William Spight: “Generalized Th ¨ ermogra 
+phy: Algorithms, Implementation, and Application to Go Endgames”, International 
+Computer Science Institute, TR–96–030, (1996). 
+[7] Takenobu Takizawa : “Mathematical game theory and its application to Go end 
+games”, IPSJ SIG-GI 99–GI–1–6, pp. 39–46 (1999). 
+[8] Martin Muller: “Race to capture: Analyzing semeai in Go”, Game Progr ¨ amming 
+Workshop ’99 (GPW ’99), pp. 61–68 (1999). 
+[9] Teigo Nakamura, Elwyn Berlekamp: “Analysis of composite corridors”, Proceed 
+ings of CG2002 (2002). 
+[10] William L. Spight: “Evaluating kos in a neutral threat environment: preliminary 
+results”, Proceedings of CG2002 (2002). 
+[11] Teigo Nakamura: “Counting liberties in capturing races using combinatorial game 
+theory” (in Japanese), IPSJ SIG-GI 2003–GI–9–5, pp. 27–34 (2003). 
+
+TEIGO NAKAMURA KYUSHU INSTITUTE OF TECHNOLOGY, FUKUOKA, JAPAN
+
+teigo@ai.kyutech.ac.jp
+

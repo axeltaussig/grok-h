@@ -1,0 +1,9 @@
+[project]
+name = "exact-math"
+version = "0.1.0"
+description = "CPU-only eye classifier, capturing-race calculator, and seki detector"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
