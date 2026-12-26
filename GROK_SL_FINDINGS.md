@@ -673,3 +673,291 @@ Batch 3 now covers the Batch 2 thin list, including remaining notcher classes (`
 - HTML files matching `formula`: 183; `theorem`: 28; `if and only if|iff`: 58; `Benson`: 22; `jasiek`: 237; `nakade`: 158; `bent four in the corner`: 99; `unconditional`: 250; `superko`: 234; `half-eye`: 33; `seki is (not) possible`: 5
 - Text extracts this worker wrote under `/tmp/sl_mine/text/`: 348 pages
 )
+
+## Batch 4 — remaining thin items, now read in full
+
+Worker H read every remaining thin item from Worker D’s list against the CHM HTML, text extracts, SGF, and diagram PNGs. Batches 1–3, the summary table, and the Batch 3 remainder list above are unchanged. This batch adds **31** checkable findings (running new-checkable total if counted with Batch 3’s 85: **116**).
+
+Pages read in full for this batch: all 29 individual notcher solution pages (`113WS` … `322WW`), aliases `222WNNotcher` / `Notcher` / `CriticalNotcher`, `TwoSpaceNotchersNotFullyConnected`, supporting `SixDieButEightLive` / `EightOnTheSecondLine` / `FlyingSaucerShape`, `MiaiCounting`, `MiaiCountingRatioExplanation`, `MiaiValue`, `HalfPointKo`, `RealHalfPointKo`, `ValueOfAMonkeyJump`, the three miai-value catalogues (`0.00–0.99`, `1.00–1.99`, `2.00 and more`) including first diagrams of every listed value, `MiaiValuesList/Discussion` corrections, `UnderTheStonesSacrificeShapeList` plus its discussion, and `UnderTheStonesProblem8` as the cited bent-three example.
+
+### 113WS is unsettled; weaker one-space notchers are dead
+
+- **Page:** 113WS notcher — https://senseis.xmp.net/?113WSNotcher
+- **Claim:** `113WS` is a **critical notcher**. Black lives by playing the vital point `a` (the first-line point under the notch). Anything weaker is dead. The same holds if the two marked corner stones are inverted (`113SW`) or both empty (`113NN`). TableOfNotchers cell: **LD**. The page then asks which of first-line points `a`–`g` are White killer moves, and does **not** print the answer.
+- **Why checkable:** Diagram: left leg 1, right leg 3, one-space notch, left corner White, right corner Black. Play Black `a` vs White first. Repeat with corners inverted / empty. Lookup `113WS` = LD.
+- **Notes:** Matches CriticalNotchers: `113WS` or NN or SW unsettled, weaker dead. Killer-move quiz is an open reading exercise on-page.
+
+### 115NN: Black can live, White can make ko, Black has a free threat
+
+- **Page:** 115NNNotcher — https://senseis.xmp.net/?115NNNotcher
+- **Claim:** Several Black moves live (see `115NS`), but White can make **ko**. The ko sequence assumes Black cannot escape with the stone later marked `B4`. Whether `W7` can start the ko depends on the circled White stone. Even though White takes the ko first, Black has a **free ko threat**, so White must find the first threat. Table: **LK**.
+- **Why checkable:** Play the seven-move ko start; remove the circled White stone and retry `W7`; after White takes, play Black’s free threat.
+- **Notes:** Contrast `115NS` (alive, table L) and `115WS` (LK).
+
+### 115NS is alive even if White takes the vital point
+
+- **Page:** 115NSNotcher — https://senseis.xmp.net/?115NSNotcher
+- **Claim:** The `115NS` notcher is **alive**. If White takes the vital point, she still cannot reduce Black’s eyespace enough to kill. TableOfNotchers / Emeraldemon rewrite: **L**.
+- **Why checkable:** White first at the vital point, then try to shrink the eyespace; Black still makes two eyes.
+- **Notes:** Stronger than `115NN` (LK) by one solid corner.
+
+### 115WN is the six-die / eight-live frontier
+
+- **Page:** 115WN notcher — https://senseis.xmp.net/?115WNNotcher ; Six Die But Eight Live — https://senseis.xmp.net/?SixDieButEightLive
+- **Claim:** `115WN` is a **critical notcher**. Black lives by descending at `a`. This is a corollary of **six die but eight live**: six connected second-line stones die, eight live, seven are unsettled, provided the group is firmly enclosed and has no eyes; external liberties do not matter. Anything weaker than `115WN` is dead. Table: **LD**.
+- **Why checkable:** Descend at `a` and count the resulting second-line length against the 6/7/8 proverb. Weaken a leg or corner and look up D.
+- **Notes:** SixDieButEightLive aliases include EightOnTheSecondLine, used by `116NN`/`116NW`.
+
+### 115WS: Black lives, White makes ko
+
+- **Page:** 115 WSNotcher — https://senseis.xmp.net/?115WSNotcher
+- **Claim:** Page asks “Alive, unsettled (with or without ko) or dead?” and answers with two diagrams: Black plays and lives; White first makes **ko**. Table: **LK**.
+- **Why checkable:** Black first at the left first-line descent lives. White first at the same point, Black blocks, White can start ko.
+- **Notes:** Same LK class as `115NN`, different corner pattern (WS vs NN).
+
+### 116NN and 116NW live because eight on the second line live
+
+- **Page:** 116NNNotcher — https://senseis.xmp.net/?116NNNotcher ; 116 NWNotcher — https://senseis.xmp.net/?116NWNotcher
+- **Claim:** `116NN` is **alive** because eight on the second line live. `116NW` is **alive as it stands**, same proverb. CriticalNotchers: `116NW` alive, anything weaker unsettled. Table: both **L**.
+- **Why checkable:** Count second-line stones on each diagram (legs 1+6 plus the notch chain). White first cannot prevent two eyes.
+- **Notes:** `116NW` is the WN-chart cell at row 6, column 1 (flip of `161WN`).
+
+### 116WN: White at best makes ko; winning the ko leaves straight four
+
+- **Page:** 116WNNotcher — https://senseis.xmp.net/?116WNNotcher
+- **Claim:** White can at best make **ko**. If Black wins the ko, after the `a`–`b` exchange he has a **straight four** eyespace. Table: **LK**. CriticalNotchers White-sente list marks `116WN` **K**.
+- **Why checkable:** White first on the left first line; Black blocks; White plays the third-line cut. After Black wins the ko and the `a`–`b` exchange, count four empty points in a row.
+- **Notes:** Weaker than `116NW` (L) by swapping N/W on the two corners.
+
+### 116WW lives with sente; White’s natural killers are the two ends
+
+- **Page:** 116WW notcher — https://senseis.xmp.net/?116WWNotcher
+- **Claim:** `116WW` can live. Anything stronger also lives. Anything weaker is dead. Black 1 lives. White can start at many places to kill, but 1 and `a` are “natural born killers.” Another example of **six die but eight live**. Table: **LD**. CriticalNotchers Black-sente list: `116WW` **L**.
+- **Why checkable:** Black first at the left vital point lives. White first at the same point, or at `a` on the right first line, kills.
+- **Notes:** WW is the weakest corner pair; length 1+6 is exactly the eight-live threshold once Black plays.
+
+### 122WS is unsettled; empty corners stay unsettled; weaker is dead
+
+- **Page:** 122WS notcher — https://senseis.xmp.net/?122WSNotcher
+- **Claim:** Critical notcher. Black lives at vital point `a`. If the two marked notch corners are empty (`122NN`), the same holds. Anything weaker (shorter legs, a weak and an empty corner) is dead. Table: `122WS` **LD**, `122NN` **LD**.
+- **Why checkable:** Black `a` vs White first. Compare `122WN`/`122WW`, which OneSpaceNotchers lists as dead.
+- **Notes:** OneSpaceNotchers: all `122` live except `122WW` and `122WN`.
+
+### 124WS is alive; White’s vital-point attack dies by connect-and-die
+
+- **Page:** 124WS notcher — https://senseis.xmp.net/?124WSNotcher
+- **Claim:** Critical notcher. Black is **alive**. Anything weaker is unsettled. If both notch corners are empty, the shape is still alive. Proof line: White starts at vital point `a`; `B6` catches White in **connect-and-die**. The `W3`–`B4` exchange is futile. Black does **not** get shortage of liberties. Table: **L**. CriticalNotchers White-sente: `124WS` **L**.
+- **Why checkable:** Play White `a`, Black replies, through `B6`; White’s connecting stone is still in atari / cannot escape.
+- **Notes:** Flip lookup: `142WS` is the same cell (row 4, column 2 of the WS chart).
+
+### 133NN gives White sente seki; 133SS gives only gote seki
+
+- **Page:** 133 NN Notcher — https://senseis.xmp.net/?133NNNotcher ; 133SSNotcher — https://senseis.xmp.net/?133SSNotcher
+- **Claim:** `133SS` lives; vital point `a`. If White plays there, the continuation is **seki**, because the eyeshape can only be almost-filled with living shapes. `133NN` compared with `133SS`: White gets seki in **sente**. After `W5`, a White play at the `B6` point would make miai of `a` and `b` to create a cutting point in the eyespace. Table: both **L** (Black lives even if White first, via seki).
+- **Why checkable:** Play White at `a` on each diagram; on `133NN` check whether White keeps sente after the seki sequence; on `133SS` check that the almost-fill is a living shape.
+- **Notes:** Status abbreviation L here includes seki-life, not only two-eye life. L&D encoders that treat seki as unsettled will disagree with the table.
+
+### 133WS lives; White first yields gote seki; 133WN does not
+
+- **Page:** 133 WSNotcher — https://senseis.xmp.net/?133WSNotcher
+- **Claim:** Critical notcher. Lives; anything weaker is unsettled. Vital point `a`. If White plays there, Black lives with seki in **gote**. If the corner is not solid (`133WN`), that sequence fails: White can atari at `W5` and play `a` next. Table: `133WS` **L**. OneSpaceNotchers: `133WN` can live; `133WW` makes ko.
+- **Why checkable:** White `a` on `133WS` → gote seki. Repeat on `133WN` and play the atari at `W5`.
+- **Notes:** Corner solidity is load-bearing for the seki line.
+
+### 213WN is unsettled; `a` or `b` lives; a wrong follow-up starts ko
+
+- **Page:** 213WN notcher — https://senseis.xmp.net/?213WNNotcher
+- **Claim:** Unsettled **critical** notcher. Anything weaker is dead. Black `a` or `b` makes life. Playing `a`: after `B1`–`W2`–`B3`, Black can live at either circled point. Playing `b` makes two sure eyes at the circled points. After `B1`–`W2`, `B3` on the third line is a mistake: White descends, shortage of liberties, then a **ko** for the group. After White’s sagari, `a` is the only way to live **without** ko. Table: **LD**.
+- **Why checkable:** Play `a` and `b` life lines; play the mistaken third-line `B3` and the ko continuation; play White sagari then Black answers other than `a`.
+- **Notes:** Two-space analogue of the one-space critical frontier. Related reading: Beginner Exercise 280.
+
+### 214NN is alive; 214NW is ko if White starts
+
+- **Page:** 214NN notcher — https://senseis.xmp.net/?214NNNotcher ; 214NWNotcher — https://senseis.xmp.net/?214NWNotcher
+- **Claim:** `214NN` is a critical notcher: Black lives, anything weaker is unsettled. No interesting White attack to refute. Slightly weaker `214NW`: White `W1` gives **ko**; Black to play lives. Inferior Black replies die by shortage at `a`, by too-small eyespace, or by `W3`; one line is **seki**. Table: `214NN` **L**, `214NW` **LK**.
+- **Why checkable:** White first on `214NW` starts ko. Black first lives. Play each listed inferior reply.
+- **Notes:** NN vs NW is exactly the alive / ko split on the two-space list.
+
+### 214SW and 215SW kills fail when the marked chain has a liberty
+
+- **Page:** 214SWNotcher — https://senseis.xmp.net/?214SWNotcher ; 215SW Notcher — https://senseis.xmp.net/?215SWNotcher
+- **Claim:** `214SW`: if the marked chain has **no liberties**, `W1` kills the notcher. Table: **LD** (Black first lives). `215SW`: published killing sequence; if the marked Black stones have a liberty such as `a`, the **snapback** no longer works and Black is **alive**. Table still lists `215SW` as **LD**.
+- **Why checkable:** Play `W1` on `214SW` with and without liberties on the marked chain. Play Dieter’s killing sequence on `215SW`; add liberty `a` and retry the snapback.
+- **Notes:** Table cells assume the default enclosed notcher. Outside liberties override LD toward L, same pattern as `116SW` and `223WS`.
+
+### 215NW is listed alive; one engine once reported ko
+
+- **Page:** 215 NWNotcher — https://senseis.xmp.net/?215NWNotcher
+- **Claim:** Page asks status and shows Var 1 **Alive**. Text: “Apparently, Go tools finds a ko.” Bill, 24 March 2006: Go Tools Online declares Black **alive** and plays `W1` in variation 2. TableOfNotchers: `215NW` **L**. First diagram caption on the page is mislabelled `125NW`; the SGF is the two-space `215NW` shape.
+- **Why checkable:** Play Var 1 alive line; play Var 2 and compare with the table cell L. Confirm the SGF notch is two spaces, not one.
+- **Notes:** Treat the old “ko” report as a disputed engine result, not as the table status.
+
+### 222WN / TwoSpaceNotchersNotFullyConnected: live unless both ends are White
+
+- **Page:** Two Space Notchers Not Fully Connected — https://senseis.xmp.net/?TwoSpaceNotchersNotFullyConnected ; alias 222WN notcher — https://senseis.xmp.net/?222WNNotcher
+- **Claim:** So long as `a` is **not** occupied by White, Black can live if Black plays first. Vital point `b`. White placement at the first-line point fails: after Black’s reply, `a` and `b` are **miai**, two eyes. Against White’s hane, only one Black reply lives. Wrong replies: (1) descent lets White placement, exchange, connect; Black shortage, cannot form the top eye; (2) careless first-line play lets White tesuji, sente atari destroying one eye, then the other; (3) other first-line play lets White placement, sente cut aiming at three stones, then kill; (4) descent lets White hane aiming at two stones, then placement; Black tries to divide, White connects, shortage, cannot defend the second eye at `b`. If the **two squared White stones** occupy both ends, Black is **dead** even with extra outside liberties — the flying-saucer shape `222WW`. Table: `222WN` **LD**, `222WW` **D**.
+- **Why checkable:** Black first at `b` with `a` empty: miai two eyes. Play each of the four wrong lines. Occupy both ends with White and confirm death (FlyingSaucerShape attempts 1–5).
+- **Notes:** “Not fully connected” means the surrounding White chain is incomplete at `a`. Flying saucer requires: both weak spots White, both second-line ends blocked, and those blockers connected to the rest of White. Circled liberties are not critical.
+
+### 223WS is LD: White kills with 0 outside liberties, Black lives with 1
+
+- **Page:** 223WSNotcher — https://senseis.xmp.net/?223WSNotcher
+- **Claim:** **No outside liberties:** `W5` kills; Black cannot play `a` because of shortage. Another line: White almost-fills the eyeshape with a **farmer’s hat** at `a`. **With outside liberties:** if Black has one at `a`, he can play `B6` and make a second eye. TableOfNotchers: `223WS` **LD**. TwoSpaceNotchers summary “all 223 alive except 223WW” is the inconsistency Batch 3 already flagged; this solution page is the resolution: default enclosed `223WS` is LD, and one OL upgrades it to L.
+- **Why checkable:** Play the five-move kill with 0 OL; play the farmer’s-hat almost-fill; add OL at `a` and play `B6`.
+- **Notes:** Same OL-override pattern as `116SW`, `214SW`, `215SW`, `312WS`.
+
+### 311NS lives at the vital point; White at best makes sente seki; 311NN is dead
+
+- **Page:** 311NS notcher — https://senseis.xmp.net/?311NSNotcher
+- **Claim:** Critical notcher. Black lives at vital point `a`. Anything weaker is dead. White can at best make **seki in sente**. Black must patch shape at `B7`. That is why slightly weaker `311NN` is **dead**: after the same sequence White has one of two marked points to create a cutting point. Table: `311NS` **LD**, `311NN` **D**. Cited: Gokyo Shumyo Section 1 Problem 29.
+- **Why checkable:** Black `a` lives. White first: play the sente-seki sequence and `B7`. Repeat on `311NN` and take the remaining marked cut.
+- **Notes:** ThreeSpaceNotchers: `311` dead except `311NS` and `311SS`.
+
+### 312SS: vital point `a`; hane variant is still dead by a different White first move
+
+- **Page:** 312SS Notcher — https://senseis.xmp.net/?312SSNotcher
+- **Claim:** Black lives at vital point `a`; White must play there to kill. If Black expands eyespace, White builds an **eye in the stomach**; either White completes that eye, or if Black prevents it White almost-fills with **bulky five**. One hane line yields only **gote seki** and reverts to `311SS`. With an extra Black hane on the first line: the no-hane killing sequence fails (`B6` captures `W1` and makes the second eye); another line is seki with miai `a`/`b`; oshi-tsubushi stops a bulky-five kill; **but** a different White first move still kills, with `B4` and `W5` miai. Other Black replies neither save the group nor make seki. Table: `312SS` **LD**.
+- **Why checkable:** Black `a` vs White `a` on the plain shape. Add the first-line hane and play both the failed old kill and the new White kill.
+- **Notes:** Hane changes the tesuji, not the LD status, on the published lines.
+
+### 312WS is dead with 0 outside liberties and ko with 1
+
+- **Page:** 312WS Notcher — https://senseis.xmp.net/?312WSNotcher
+- **Claim:** As dead as `312WW` **if Black has no external liberties**; otherwise Black can get a **ko**. Main line: Black first invites ko, then expands; White throw-in reduces the eyespace to an almost-fill with three. Six White options are diagrammed; option 3 reduces to `222SS` with White first, killed by hane. Option 4’s kill uses `W6` only because Black has no external liberties (playing for a second eye would be self-atari). With one external liberty, that attack fails: Black can play the second-eye point safely; Black first then makes ko. `a` may be a local ko threat if escape to the centre is possible. Table: `312WS` **D** (default, no OL). CriticalNotchers Black-sente: `312WS` **K**.
+- **Why checkable:** 0 OL: play each White option through the kill. 1 OL: replay option 4; Black makes the second eye. Black first with 1 OL: ko.
+- **Notes:** Table D is the 0-OL reading. CriticalNotchers K is the Black-sente / possible-ko reading. Both are on SL; OL is the parameter.
+
+### 312WW is dead: after Black’s first move, `a` and `b` are miai to kill
+
+- **Page:** 312WWNotcher — https://senseis.xmp.net/?312WWNotcher
+- **Claim:** White can kill. After Black 1 and White 2, `a` and `b` are miai to kill. After a different Black first move and White 4, `a` and `b` are again miai to kill. Table: **D**. Diagram captions on the page say `133WW`; the SGF is the three-space `312WW` shape (legs 1 and 2, both corners White).
+- **Why checkable:** Play each Black first move; take one miai point and confirm the other still kills.
+- **Notes:** Caption mislabel is on-page; lookup by diagram, not by the `133WW` caption. `133WW` is a different (one-space, ko) notcher.
+
+### 313WN is diagram-only; table status LK
+
+- **Page:** 313WNNotcher — https://senseis.xmp.net/?313WNNotcher
+- **Claim:** The page is a single diagram and the code `313WN`, with no prose solution. TableOfNotchers: **LK**. CriticalNotchers: alive, anything weaker unsettled; White-sente list `313WN` **L**; Black-sente implied by LK (defender lives, attacker makes ko).
+- **Why checkable:** SGF: three-space notch, legs 1 and 3, left corner White, right corner empty, plus two outside White stones. Play Black first (should live) and White first (should be able to start ko).
+- **Notes:** Do not invent a prose line the page does not have. Status comes from the table and CriticalNotchers.
+
+### 322WN is LD; 322WW is the unsettled critical frontier
+
+- **Page:** 322WN notcher — https://senseis.xmp.net/?322WNNotcher ; 322WW notcher — https://senseis.xmp.net/?322WWNotcher
+- **Claim:** `322WN`: Black can live and White can kill (three diagrams, no extra prose). Table: **LD**. `322WW`: critical, **unsettled**. Reducing the notch or the tails makes it dead (`222WW` flying saucer, `312WW`). Improving a marked notch point gives `322WN`. White `W3` can lead to **ko**; if Black answers on the wrong point, `W5` kills. Another line: `a` and `b` are miai. Table: `322WW` **LD**. CriticalNotchers White-sente: `322WW` **L**.
+- **Why checkable:** Play the three `322WN` diagrams both ways. On `322WW`, Black first lives; White first kills; play the `W3` ko line and the miai line.
+- **Notes:** `322WW` is the three-space analogue of flying saucer: weakest corners, still unsettled rather than dead because the legs are 2+2.
+
+### Miai value is swing divided by local tally
+
+- **Page:** Miai counting — https://senseis.xmp.net/?MiaiCounting ; Miai counting - ratio explanation — https://senseis.xmp.net/?MiaiCountingRatioExplanation
+- **Claim:** For a position whose value does not depend on ko threats, miai value `M = C/T`. `C` = count(Black first) − count(White first). `T` = local-tally(Black first) − local-tally(White first), where local tally is Black stones played minus White stones played. Gote ⇒ `T=2`; sente ⇒ `T=1`. Double sente ⇒ `T=0`, miai value **not computable**. Worked gote: counts 3 vs 1, each play gains 1, `M=1`. A 1-point sente and a 1-point gote have the **same urgency**. Miai values add and compare directly; deiri values do not. Area (Chinese) miai counts are consistently **one higher** than territory miai counts. Pass worth 0 or less (down to −1 by territory) when unconstrained. Stable follower: smaller miai value than the original position; process stops at scorable positions.
+- **Why checkable:** Recompute the gote example: `(3−1)/2 = 1`. Convert any catalogue territory value by adding 1 for area, except seki/ko.
+- **Notes:** Alias pages `MiaiValue` / `miaivalues` redirect here. Batch 3 recorded territory-vs-area conventions; this is the formula those catalogues instantiate.
+
+### Half-point ko is miai 1/3; real half-point ko is 1/2, or 7/12 if Black is komaster
+
+- **Page:** Half-point ko — https://senseis.xmp.net/?HalfPointKo ; Real Half Point Ko — https://senseis.xmp.net/?RealHalfPointKo
+- **Claim:** Ordinary half-point / minimal ko: win vs lose differs by **1** point and **3** moves (each player wins once, then the winner takes), so miai value **1/3**. Extra ko cycles do not change that: each capture-threat-answer cycle uses equally many moves. Real half-point ko: White winning gets 3 local points, Black winning leaves White 2, difference 1 point over 2 plays ⇒ miai **1/2**. Same 1/2 with no threats or with White komaster. If **Black is komaster**, that second real-ko diagram has miai **7/12**: Black fills leaving a 1/2-point play (result −1/2) vs Black wins the ko (result +2/3); two plays differ by `1/2+2/3=7/6`, so `M=7/12`. If Black were komonster the catalogue says **0.75**.
+- **Why checkable:** Count 1 point / 3 moves on a minimal ko. On the real ko, score White-win vs Black-win. Replay the Black-komaster lines and compute ` (2/3 − (−1/2)) / 2 = 7/12 `.
+- **Notes:** Catalogue 0.33 section is the ordinary ko; 0.50 includes “real half point ko”; 0.58 includes “real half-point ko, B komaster”.
+
+### Catalogue 0.00–0.99: every listed territory miai value
+
+- **Page:** Miai Values List / 0.00 to 0.99 — https://senseis.xmp.net/?MiaiValuesList%2F000To099
+- **Claim:** Territory values, Black positive. Full index and checkable content:
+  - **−0.50 (−1/2):** take the 1/2-point button. Area miai 1/2 because `(1/2 − (−1/2))/2 = 1/2`; territory equivalent **−0.5**. Buttons are not used with territory scoring; the −0.5 is the consistency conversion (playing a dame is area 1 / territory 0; button is 0.5 less).
+  - **0.00:** territory dame / neutral point; miai pair (either first, same result); ko-threat `teire`.
+  - **0.33 (1/3):** connect ko / take ko; hidden ko (initial count 0.67; points 1 and 2 miai); make ko (initial 8.67); take ko in sente (initial 5.67); make ko (2) / (2a). Ambiguous hidden-ko position: miai 1/3, Black can take one stone and threaten sente connect without local gain; thermographic blue mast to temperature **1 2/3**.
+  - **0.50 (1/2):** take away / defend potential point; take stone (initial 1.5); take away potential territory; jump; under-the-stones sacrifice (initial −2.5; after `B3` corner worth −2; White captured 3 Black stones but Black can claim `W2`; if White komaster she can ko to protect `W2`, Black gets 3 moves elsewhere); prevent sacrifice (White gets 2 Black stones + 1 territory); real half-point ko; real half-point ko with W komaster.
+  - **0.58 (7/12):** make damezumari, then 0.33 at `a`; make territory plus, then 0.50 at `a`. Swing = 1 at the circled point + `0.50−0.33=0.17` in the corner in gote ⇒ **0.58**. Real half-point ko with B komaster; B komonster would be 0.75.
+  - **0.67 (2/3):** take away potential point and set up ko capture; defend / prevent; defend / set up; take stone to set up ko (ambiguous); make ko; take two stones; take away potential territory (i)(ii); take three stones.
+  - **0.75 (3/4):** corridor crawl, take away potential point.
+  - **0.83 (5/6):** defend and set up 0.67; take away potential point; sente take stone leaving 0.67; reverse sente save stone leaving 0.50; protect and threaten 0.67.
+  - **0.88 (7/8), 0.94 (15/16), 0.97 (31/32):** corridor crawls / one more number. Gap to 1 halves: `1−3/4=1/4`, `1−7/8=1/8`, `1−15/16=1/16`, `1−31/32=1/32`.
+- **Why checkable:** For each listed value, play the named first move on the catalogue diagram and confirm the follower’s remaining miai value where the page states one (0.58 → 0.33 or 0.50; 0.83 sente → 0.67; reverse sente → 0.50). Corridor lengths 3,4,5,6 match 0.75, 0.88, 0.94, 0.97.
+- **Notes:** First diagrams of 0.75/0.88/0.94/0.97 are one-point corridor entries of increasing depth. Under-the-stones 0.50 entry is the scoring face of the tesuji in Batch 3.
+
+### Catalogue 1.00–1.99: every listed territory miai value
+
+- **Page:** Miai Values List / 1.00 to 1.99 — https://senseis.xmp.net/?MiaiValuesList%2F100To199
+- **Claim:**
+  - **1.00:** capture and make point; capture and take away potential point; first-line hane-connect; defend two stones; capture two stones (`W2` takes back); defend one point and atari two stones; treasure at the end; threatens bigger ko; threatens to threaten bigger ko; protects; two-stage ko. Discussion: the two-stone capture some readers scored 0.92 is **1.00 and ambiguous**.
+  - **1.06 (1 1/16):** enter / protect small room. Discussion game tree: D=−0.5, C=−1.25, B=−2.125, A=−1.0625, so the mover gains **1.0625**. A reader’s 1.125 used a false 1/2-point follow-up; the follow-up is a 0.75 corridor crawl.
+  - **1.08 (1 1/12):** take away point, gain point, plus; later `B3`–`W6` is sente (1.00).
+  - **1.17 (1 1/6):** capture and take away potential territory.
+  - **1.25 (1 1/4):** crawl on 2nd line; next play worth 0.50.
+  - **1.33 (1 1/3):** take away nearly three potential points; later `B3`–`W4` ambiguous (0.67).
+  - **1.40 (1 2/5):** three-stage ko.
+  - **1.42 (1 5/12):** take stone and take away potential territory; protect; next play 1.17.
+  - **1.47 (1 15/32):** enter / protect 3-deep 2-width corridor; later `B4`–`W5` is a 1-point ambiguous exchange.
+  - **1.50 (1 1/2):** defend one stone; capture one stone; save stone (later sente); take 2 stones (later White sente 1.00 at `a`).
+  - **1.58 (1 7/12):** connect (reverse sente); taking at `a` is 0.5 worse; next play 1.42.
+  - **1.67 (1 2/3):** save stone + point, make ko; two “ko capture forces connection” diagrams; make a point and take away more than two; next play 0.33.
+  - **1.73 (1 47/64):** enter / protect 4-deep 2-width corridor; later 1-point ambiguous exchange.
+  - **1.75 (1 3/4):** defend / capture one stone; “don’t capture one stone” next play 1.50; atari 2 stones next play 1.50; protect territory and take away half point, then sente 1.00.
+  - **1.83 (1 5/6):** first-line throw-in where connection is not sente; next capture for both sides worth **4/3**.
+  - **1.92 (1 11/12):** capture three stones. Discussion: Andre’s tree value is **1 11/12**; Karl’s 1.98 = `2−1/48` is the unrounded alternative. Bill: the play is **gote**; capturing three even leaving a stone in atari is bigger than capturing that stone back.
+- **Why checkable:** Play each first-move diagram. Recompute 1.06 from the published tree (`1.0625`). Recompute 1.92 as `1+11/12`. Check 1.25 → next 0.50, 1.42 → next 1.17, 1.83 → next 4/3.
+- **Notes:** 1.47 and 1.73 are the 2-width corridor pair (depth 3 then 4). 1.00 hane-connect was added after a discussion “oversight”.
+
+### Catalogue 2.00 and more: sente follow-ups jump the value
+
+- **Page:** Miai Values List / 2.00 and more — https://senseis.xmp.net/?MiaiValuesList%2F200AndMore ; Value Of A Monkey Jump — https://senseis.xmp.net/?ValueOfAMonkeyJump
+- **Claim:**
+  - **2.00:** defend/capture two stones; take stone save stone; crawl width-two corridor (infinite White territory to the right; **ambiguous**; later ambiguous 1.00).
+  - **2.08 (2 1/12):** take away territory.
+  - **2.12 (2 1/8):** crawl on 2nd line; next play 1.25.
+  - **2.33 (2 1/3):** take small corner.
+  - **2.67 (2 2/3):** corner 1-2 connection; take a small corner (even Black komaster, `B2` is as big and sente); sente; take stone, points.
+  - **2.92 (2 11/12):** defend four.
+  - **3.00:** second-line hane **double gote** (after `B1`–`B3`, later `W6` ambiguous); defend/capture three stones; connect with sente (`B1` creates ko threats); connect with sente (ii) (`W2` tesuji); save one second-line stone; capture one stone with gote follow-up; first-line hane-connect sente for one side.
+  - **3.08 (3 1/12):** atari; later sente 1.58, still later sente 1.00.
+  - **3.17 (3 1/6):** connect.
+  - **3.33 (3 1/3):** capture/save one stone with gote follow-up in the corner; next play 1.67.
+  - **3.46 (3 11/24):** connect; Black `a` is overplay by shortage of liberties; White replies at the `B1` point.
+  - **3.50 (3 1/2):** connect one, cut off two.
+  - **4.00:** second-line hane **with sente follow-up**. If `B5`–`W8` is sente and White can block, worth **one point more** than double gote (3.00).
+  - **4.17 (4 1/6):** reply to monkey jump; continue from monkey jump (infinite White territory right).
+  - **4.42 (4 5/12):** monkey jump; prevent monkey jump (same assumption).
+  - **4.50 (4 1/2):** descent; HolIgor “requires verification.” Capture-one-stone discussion: if Black must answer `a` at `b`, value 4.5 if Black `c` later sente, **5.5** if White hane-connect at `c` later sente. Value at least 4.5.
+  - **5.00:** second-line hane with sente follow-up **for both sides**. Save one second-line stone; capture one with sente follow-up, W must avoid ko (`W4` elsewhere; assumes W cannot play the ko point).
+  - **5.42 (5 5/12):** from value of a monkey jump; `B2` tenuki; later sente 3.00. Assumes infinite White territory right and sufficiently large Black territory left.
+  - **10.00:** second-line hane with sente follow-up both sides. dnerra: if **neither** side can block the first-line hane, value is **7**; clamp may fail. Bill: if monkey jump is an 8-point sente, the descent is worth **10** (after reverse sente Black has gained 2).
+  - Footnote: crawling the second line for 3 points is **not** the catalogue value; values assume correct play. Inferior plays discussed on DoInferiorPlaysHaveValues.
+  - Monkey-jump page (Engels/Spight): if White’s hane-connect is not sente, monkey jump ≈ **4 2/3**; if sente, ≈ **6 2/3**. Bill: the starting diagram is unlikely to make the monkey jump sente in the first place.
+- **Why checkable:** Compare 3.00 double-gote hane with 4.00 one-sided-sente follow-up (+1) and 5.00 two-sided-sente follow-up (+2). Play 3.46 and try Black `a` (shortage). Score 4.50 both `c`-sente hypotheses (4.5 vs 5.5). Check 10 vs 7 vs 8 against the three blocking assumptions.
+- **Notes:** 4.50 is explicitly unverified on-page. 10.00 depends on whether the opponent can block. Do not treat proverb “monkey jump is 8 points” as a constant.
+
+### Under-the-stones sacrifice shapes: edge, corner, centre, and point-only cases
+
+- **Page:** Under The Stones Sacrifice Shape List — https://senseis.xmp.net/?UnderTheStonesSacrificeShapeList ; discussion — https://senseis.xmp.net/?UnderTheStonesSacrificeShapeList%2FDiscussion
+- **Claim:** Sacrifice shapes that lead to *ishi-no-shita*:
+  - **Edge:** bent four; stupid four (= squared four); **three plus one** — if the three marked stones are captured, the lonely stone can cause shortage of liberties, allowing under the stones (goproblems 438).
+  - **Corner:** another bent three (goproblems 2003). Bent three in the corner: Black picks up **0.5** point (point tesuji, not eye tesuji).
+  - **Centre:** bent four with a cutting point (goproblems 4907). Empty-triangle oiotoshi: captured empty triangle can give an under-the-stones-ish capture, **but** Black must remove an outside liberty after White captures. Black can still connect even if White captures the 3 stones. DrStraw: better for Black to play back into the centre of the 3 stones than to fill an outside liberty; shape effect same, White’s result worse.
+  - **Lead-in shapes:** farmer’s hat (goproblems 3360) — unkx80: that problem’s sacrifice is actually **bulky five**, a generalization of squared four. Bulky five. Bent three (rare; example Under The Stones Problem 8, “White to kill”). Bent five (goproblems 3748).
+  - **Generalization (unkx80):** sacrifice stones may be bent four or stupid four, optionally plus stones in the `x` direction or beyond.
+  - **Bill:** only non-nakade stupid-four example he knows is in the corner, and it is about **points**, not an eye. If point-only shapes count, the list is endless: bent seventeen is a **2/3-point Black sente**, or **1 2/3** if White is komaster. Charles’s snapback misread is, per Bill, a stupid-four sacrifice (circled stones), not a capturing shape. Nakade under the stones is possible but not usually called tesuji.
+  - **Discussion (Bill):** exact shape of the captured stones is not necessarily the key; a shape list can be neither comprehensive nor finite on arbitrary board size.
+- **Why checkable:** Match each named SGF to the caption (edge bent four; 2×2 squared four; three-plus-one with three squares + one stone; corner bent three; centre bent four with cut; empty triangle). Play bent-seventeen: Black 1–White 2 on the first line; second diagram continuation; score 2/3 vs 1 2/3 by komaster. On empty-triangle, omit the OL removal and confirm the tesuji fails.
+- **Notes:** Batch 3 folded the tesuji definition and Examples 1–2. This list is the shape taxonomy. Problem 8 is diagram-only on the problem page; solution lives on a subpage not required to state the bent-three existence claim.
+
+### Notcher status is a function of code, sente, and outside liberties
+
+- **Page:** synthesis of the solution pages above with TableOfNotchers / CriticalNotchers
+- **Claim:** Checkable decision procedure used by the solution pages: (1) encode `nklxx`, flipping legs if needed; (2) look up L/D/LD/LK/KD; (3) if the page or table marks OL-dependence, recompute with 0 vs ≥1 outside liberties (`116SW`, `214SW`, `215SW`, `223WS`, `312WS`); (4) critical codes are the frontier under the partial order `SS > SN=NS > SW=WS > WN=NW > WW` and longer legs/notch; (5) `nklNN` matches `nklSW`/`nklWS`, and if those two differ the result favours Black, except `511xx`. Documented SL mismatches to keep: `223WS` summary vs table (resolved by OL); `125WN` old chart LK vs current L; `215NW` engine ko vs table L; `312WW` page caption `133WW`; `215NW` page caption `125NW`; table `126WN` cell `?`; CriticalNotchers `223WN ?`; `133xx` table L includes seki-life.
+- **Why checkable:** Pick any solution-page code, look up the table, play attacker-first and defender-first, then add one OL where the solution page says OL matters.
+- **Notes:** Individual solution pages are the proof objects for the Batch 3 class rules. A classifier that ignores OL or seki-life will disagree with SL on the listed codes.
+
+## High-value pages still not fully folded after Batch 4
+
+Batch 4 folded Worker D’s remainder: individual notcher solution pages, `TwoSpaceNotchersNotFullyConnected`, the three miai-value catalogues, and `UnderTheStonesSacrificeShapeList`. Still available if a later worker continues: `MiaiValuesList/Discussion` game trees beyond the corrections cited above, `UnderTheStonesProblem1`–`11` solution subpages, `DoInferiorPlaysHaveValues`, and remaining `?` table cells (`126WN`, `223WN`, `511WW`, `511WN`).
+
+## Batch 4 sweep stats
+
+- Individual notcher solution pages in extract: 29, plus aliases `222WNNotcher`, `Notcher`, `CriticalNotcher`
+- Miai catalogue diagrams: every indexed value from −0.50 through 10.00 had its section text read; first SGF of each value rendered
+- Sacrifice-shape SGFs read: 16
+- `TwoSpaceNotchersNotFullyConnected` SGFs read: 8, including the dead two-square-marker diagram
+)

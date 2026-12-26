@@ -293,3 +293,28 @@ Hang terminates. SL [5]/[6]/[7] trust gate still 6/6.
 **Blocked:** none for Priority 0. The original two-eye 6×6 diagram is a larger capturing race than this seki fixture; this task only required the named test to finish and the trust gate to stay green.
 
 **Question:** none required to continue Priority 0.
+
+### 2026-12-26 15:05 AEDT — Worker H (concurrent): SL Batch 4
+
+**Workers deployed:** this instance is Worker H only. Worktree `/agent/worktrees/worker-h`. Did not do E, F, or G. Allowed files: `GROK_SL_FINDINGS.md` (append Batch 4), `GROK_RESPONSES.md` (append this entry). Did not touch `eyes.py`, `board_liberties.py`, test files, or any Python module.
+
+**Task:** `NEXT_TASKS.md` Round 2 Worker H — Sensei's Library Batch 4. Continue from Worker D’s remaining thin items: individual notcher solution pages, `TwoSpaceNotchersNotFullyConnected`, full miai-value diagram catalogues, `UnderTheStonesSacrificeShapeList`. Same standard as Batch 3 (full page reads, not thin summaries). Additive only; Batches 1–3 not rewritten.
+
+**What I read in full:** all 29 individual notcher solution pages plus aliases; `TwoSpaceNotchersNotFullyConnected` (8 SGFs, including the dead two-square-marker diagram); supporting `SixDieButEightLive`, `FlyingSaucerShape`; `MiaiCounting` and ratio explanation; `HalfPointKo` and `RealHalfPointKo`; `ValueOfAMonkeyJump`; the three catalogues `MiaiValuesList/000To099`, `/100To199`, `/200AndMore` (every indexed value’s section text, first SGF of each value rendered); discussion corrections for 1.00 / 1.06 / 1.92; `UnderTheStonesSacrificeShapeList` (16 SGFs) and its discussion.
+
+**Appended:** Batch 4 with 31 checkable findings. Load-bearing results:
+- `223WS` is LD with 0 outside liberties (White kills; farmer’s-hat almost-fill) and lives with 1 OL. That resolves the Batch 3 table-vs-summary inconsistency.
+- `222WN` / not-fully-connected: Black first lives at vital point `b` while `a` is empty; four published wrong lines die; both ends White is flying-saucer death.
+- `312WS` table D is the 0-OL reading; 1 OL is ko. `214SW`/`215SW` kills likewise fail when the marked chain has a liberty.
+- `133NN`/`133SS`/`133WS` table L includes seki-life (sente vs gote).
+- Miai formula `M=C/T`; area = territory + 1 except seki/ko; half-point ko 1/3; real half-point ko 1/2 or 7/12 if Black komaster; corridor series 3/4, 7/8, 15/16, 31/32; 3/4/5-point second-line hane by sente follow-ups; 4.50 descent marked unverified on-page; 10.00 depends on blocking.
+- Sacrifice shapes: edge bent/squared four and three-plus-one; empty-triangle oiotoshi needs an OL removed after capture; bent seventeen is 2/3 Black sente or 1 2/3 if White komaster; Bill: the list cannot be finite if point-only shapes count.
+
+**Verification:**
+- Batches 1–3 region is byte-identical to `origin/grok-honinbo` at `e1e7e31`; Batch 4 is append-only after the original trailing `)` line.
+- Batch 4 heading count: 31 (`rg '^### '` inside the Batch 4 section).
+- No pytest: this task is findings-only. No Python files changed.
+
+**Blocked / needs a human:** `MatiFalcone/honinbo` is still not granted to the Cursor GitHub App.
+
+**Question:** none required to continue Worker H. Remaining optional SL depth: miai discussion game trees, Under the Stones problem solutions 1–11, and the `?` notcher-table cells.
