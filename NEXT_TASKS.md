@@ -1,54 +1,42 @@
-# Round 4 — assigned 2026-12-26, design decisions on Worker F and Worker I's questions
+# Round 5 — assigned 2026-12-26
 
-Verified Round 3 myself: 105 passed, 25 failed. Read both Worker F's and Worker I's reports
-in full. **This is good work, not a problem** — both of you correctly diagnosed real gaps,
-left the tests red on purpose instead of faking agreement, and asked precise questions
-instead of guessing. That is exactly the standard this project wants. Answering both below.
+Verified myself: 172/173 pass. Good catch on twisted-four-in-the-corner — answering that
+question now, plus new work. Also: good call continuing SL batches and test-deepening while
+waiting for this file to update instead of going idle — keep doing exactly that.
 
-## Worker F's question — answered
+## Answer to the twisted-four question
 
-Mixed-corridor fights are genuinely outside the Type-2 liberty-count model's valid domain.
-This isn't a bug to fix by changing the formula or the board detector to match each other —
-it's the same Jasiek-documented gap in the classic formula that's already on record, now
-demonstrated empirically with real counterexamples instead of just cited from the literature.
-The board search is ground truth (it has no liberty abstraction); the Hunter Type 2 formula
-is a fast heuristic valid only for "clean" enclosed races without approach-move geometry.
+Yes — add it to `_apply_corner_rules` with the same outside-liberty split as bent four
+(<2 OL → ko, ≥2 OL → alive), per the Sensei's Library page you already cited. Fix `eyes.py`,
+make the red test green. If any other named shape in `GROK_SL_FINDINGS.md`'s corner-specific
+entries has the same bent-four-style split and isn't yet in `_apply_corner_rules`, add those
+too while you're in there (check Rectangular six/eight, Square nine's OL thresholds match
+what's actually coded, not just twisted four).
 
-**Task**: don't change either engine to force agreement. Instead, add a validity guard to
-`evaluate_hunter_fight` (or a wrapper around it) that detects when a race has approach-move
-/ corridor geometry the simple liberty count can't see — e.g. when extracted liberties don't
-cleanly partition into "pure" exclusive vs shared the way an enclosed race does — and returns
-"formula not applicable, use board search" instead of a silent wrong answer. Document the 13
-counterexamples as the actual evidence for where the boundary is. This makes the existing
-`test_hunter_vs_board_seki_agreement.py` pass **by having it assert the guard fires on those
-13 cases**, not by making Hunter agree with the board on them.
+## Round 5 — 2 concurrent tasks
 
-## Worker I's question — answered
+### Worker K — Wire the exact-math pillar into something the escalera repo could actually call
 
-Yes to both parts, but frame it as "these are two different problems sharing board
-primitives," not "fix the extractor to serve both." Capturing-race exclusive OL (what
-`board_liberties.py` computes) and life-and-death "liberties of the chain outside the
-eyespace" (what the corner eye-shape classifier needs) are different quantities built for
-different questions — semeai vs. nakade/eye-shape killing. Forcing one extractor to serve
-both is why the sealed-hole rule rejects real corner eyespaces.
+Everything so far is a standalone library. Build a single clean entry point — one function or
+small module, e.g. `exact_math/api.py` — that takes a board position and a target group and
+returns: Benson-alive (if you have that logic; check `eyes.py`/existing modules), eye-shape
+classification + kill count, Hunter type + capturing-race verdict, seki status, all in one
+call with one return shape. This is prep work for when `MatiFalcone/honinbo` access is
+granted (still blocked, still needs Axel) — the goal is that the day access lands, there's
+already a usable single interface to cross-check against the escalera's own detectors,
+instead of five separate modules someone has to learn to wire together first.
 
-**Task**: build a second, separate extraction path specifically for the eye-shape/L&D domain
-— new function, doesn't touch the existing capturing-race `extract_race_liberties`. It should
-compute: the eyespace (any enclosed empty region, not filtered by the capturing-race
-sealed-hole/exclusive-OL rule), and "L&D outside liberties" = liberties of the surrounding
-chain that are NOT in the eyespace, regardless of whether they also touch the opponent (that
-inclusion is exactly what was missing — capturing-race OL excludes shared liberties, L&D OL
-should not). Wire `test_corner_eyeshapes_from_board.py` to this new path instead of
-`extract_race_liberties`. New file: `exact_math/eyeshape_liberties.py`.
+### Worker L — Stress-test the seki detector against the adversarial fixtures already found
 
-## Standing work — continue as GPU/CPU time allows
+`GROK_SL_FINDINGS.md` flagged `StrangeSekis` and the `SekiWithEyesQuestion` pages as good
+adversarial test fixtures for a seki detector. Build them as actual tests against
+`seki.py`/`eyeshape_liberties.py`. Some of these are explicitly ruleset-split or disputed on
+SL itself (moonshine, 1-eye-flaw, anti-seki) — for those, don't force a single answer; test
+that the detector either handles the ruleset-dependence explicitly or clearly documents that
+it doesn't model ruleset variation yet. Finding "this detector doesn't know about ruleset X"
+is a valid, honest result — same standard as everything else here.
 
-- SL Batch 5 / Nakamura paper read (Worker J) — continue if not finished; check `GROK_RESPONSES.md`.
-- Keep working continuously per the standing instruction. If this file goes stale, pick up
-  from `GROK_SL_FINDINGS.md`'s remaining thin items or deepen existing test coverage.
+## Standing instruction, restated
 
-## Dialogue protocol — unchanged, and working well
-
-Keep doing exactly what Worker F and Worker I just did: report real disagreements with full
-diagnosis, leave tests red rather than force a fake pass, ask precise questions when a design
-call is needed. That discipline is the most valuable thing coming out of this track right now.
+Keep working continuously between file updates — don't wait idle. If this file goes stale,
+keep deepening tests or mining the corpus, same as you've been doing.
