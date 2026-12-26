@@ -3252,3 +3252,151 @@ Batch 21 read Snapback Problems 17–41, DoubleSnapback, and MoveOneSpaceFurther
 - HTML pages fully read: SnapbackProblem17–41 and surviving solution/attempts/discussion subpages; DoubleSnapback and attempts/solution subpages; MoveOneSpaceFurtherWithSnapback and Discussion
 - Batches 1–20 prefix sha256 before this append: `41a2cefc19386b5a03467dfbd59e89b403401e84faed27334f0c499a33a5e4c4`
 - New checkable findings this batch: 27
+
+
+## Batch 22 — throw-in, crane’s nest, sending two/three, and shortage exercises
+
+`NEXT_TASKS.md` on `origin/grok-honinbo` is still Round 6. No Round 7 heading and no `NEW_ASSIGNMENT` exist. Batch 21 closed the named Snapback Workshop remainder except dump-missing solution pages. This scan found remaining thin high-value pages that earlier batches only cited in passing: `ThrowIn` and its aliases, `ThrowInKo`, `ThrowInOrNot`, `ThrowInUnderThree`, `SecondLessonInThrowins`, `CranesNestTesuji`, `ConnectAndDie`, `Oiotoshi/Discussion`, `SendingTwoReturningOne`, `SendingThreeReturningOne`, the shortage-of-liberties exercises, and `CaptureThreeRecaptureOne`. Batches 1–21 above are unchanged. This batch adds **20** checkable findings.
+
+Pages read in full: `ThrowIn`, aliases `ThrowIns`, `ThrowsIn`, `HoriKomi`; `ThrowInKo`; `ThrowInOrNot`; `ThrowInUnderThree`; `SecondLessonInThrowins` plus `/Solution` and `/Attempts`; `CranesNest` (alias) and `CranesNestTesuji`; `ConnectAndDie` (alias of `Oiotoshi`); `Oiotoshi` re-read and `Oiotoshi/Discussion`; `SendingTwoReturningOne`; `SendingThreeReturningOne` plus `/Discussion`; `ShortageOfLibertiesExercises`, `ShortageOfLibertiesExercise1`, `ShortageOfLibertiesExercise2` plus `/Solution`; `CaptureThreeRecaptureOne`; `SendTwoReturnOneWatari`. Diagram SGFs were converted to ASCII and the checkable capture lines were played on `Board.play`.
+
+### Throw-in is a sacrifice at the connection point; it is not nakade
+
+- **Page:** [ThrowIn](https://senseis.xmp.net/?ThrowIn); aliases `ThrowIns`, `ThrowsIn`, `HoriKomi`
+- **Claim:** Beginner tesuji. Chinese 扑. Japanese *hōrikomi* / *uchikaki*. Korean 먹여 치기. A throw-in is a sacrifice stone played at the point where the enemy wants to connect, giving rise to a false eye, shortage of liberties, snapback, oiotoshi, or squeeze. The expression *feed* is also used. A throw-in is different from a nakade: nakade is a play inside a real eye; a throw-in makes or maintains a false eye. Paths: Tesuji, GiveMeLiberties, AspectsOfSacrifice. `ThrowIns`, `ThrowsIn`, and `HoriKomi` are alias pages of `ThrowIn`.
+- **Why checkable:** Read the nakade contrast and confirm the three alias pages.
+- **Notes:** Batch 1 cited ThrowIn only as related to Oiotoshi. Snapback already recorded that throw-in is a common way to create snapback.
+
+### Throw-in Example 1: grabbing an extra point is a mistake; the eye stays false
+
+- **Page:** [ThrowIn](https://senseis.xmp.net/?ThrowIn) Example 1; SGF `2e505216f87055573d92b13a50937c00`
+- **Claim:** White’s throw-in, trying to grab an extra point, is a mistake. Black can throw in, and the eye here is false. Even if White takes at `a`, Black does not have to respond, because the eye will never become real. Playing at the marked life point would have been life.
+- **Why checkable:** Play White at the extra point, Black’s throw-in, and White’s capture at `a`. The throw-in point is empty again and the surrounding White stones still have no real eye.
+- **Notes:** The remainder test plays that three-move line.
+
+### Throw-in Example 2: the throw-in removes the eye White could have made
+
+- **Page:** [ThrowIn](https://senseis.xmp.net/?ThrowIn) Example 2; SGF `36b1df38c3331fa980bfb24fd9189b89`
+- **Claim:** A throw-in is used to remove the eye which White could have made here. Sequence: Black throw-in, White captures, Black fills.
+- **Why checkable:** After Black 1, White 2, Black 3, the connected White group has one liberty.
+- **Notes:** The remainder test plays that sequence and checks the one-liberty group.
+
+### Throw-in Example 3: connect-and-die lets White capture the Black stones
+
+- **Page:** [ThrowIn](https://senseis.xmp.net/?ThrowIn) Example 3; SGF `0b68d848c4fd10228aa3b584b298e2d0`
+- **Claim:** The throw-in is commonly used to reduce the opponent’s liberties. In this example it allows White to capture some Black stones in a connect-and-die. Caption: Connect-and-die (B4 at W1).
+- **Why checkable:** Play White 1, Black 2, White 3, Black 4 at White 1, White connects. The connected Black group then has one liberty; White’s capture removes nine Black stones.
+- **Notes:** Immediate recapture of a single stone is not this diagram’s point. The test does not require a ko-recapture ban.
+
+### Throw-in ko: picnic versus sente; like a 10,000-year ko; sending three returning one
+
+- **Page:** [ThrowInKo](https://senseis.xmp.net/?ThrowInKo)
+- **Claim:** Beginner. In the endgame Black can start a ko here, likely profitable as a picnic ko from Black’s standpoint. Continuation: Black throw-in, White takes, Black plays again, White cannot connect and must start the ko. Black’s ko victory has a substantial follow-up at `a`. Simply filling makes the area all neutral points. Charles: like a 10,000-year ko, because whoever makes the ko, the opponent takes it first, and one player can make seki. Black can change his mind about the seki and make a ko by sacrificing three stones; see Sending Three Returning One. Bill: whether this is a picnic ko is debatable; it is a sente ko, and Black’s winning with sente gains nothing. Charles later treats sente ko as an extreme case of picnic ko. After White wins the throw-in ko, Bill asks whether the hotter follow-up makes it a picnic ko for Black, then notes Black may lose the second throw-in stone, so it may be a picnic ko for White.
+- **Why checkable:** Read the picnic / sente dispute, the 10,000-year comparison, and the sacrifice-three sentence. Play Black’s throw-in and White’s capture on the first diagram.
+- **Notes:** Terminology plus a ko start. No ko-rule test: after White takes, Black’s immediate replay on the dump diagram is suicide on this board.
+
+### Throw-in or not: difference game says the simple atari is correct
+
+- **Page:** [ThrowInOrNot](https://senseis.xmp.net/?ThrowInOrNot)
+- **Claim:** Advanced. The question arose on Oiotoshi/Discussion: should Black throw in before an atari? Difference game: Black merely plays the atari; White starts with the throw-in. Black first takes the ko; even if White wins the ko, Black wins by 1 because of White’s captured stone. White first: White’s best play wins 4 stones; Black throws in and catches up; Black can stay even by copying White’s plays. Black to play wins the difference game; White to play does not. Playing the atari without the throw-in first is correct. The only possible exceptions require a ko somewhere else. Bill Spight.
+- **Why checkable:** Read the win-by-1 sentence, the win-4-stones sentence, and the atari-without-throw-in conclusion.
+- **Notes:** Evaluation commentary. Cites copying plays / manego.
+
+### Throw-in under three is an application of oiotoshi
+
+- **Page:** [ThrowInUnderThree](https://senseis.xmp.net/?ThrowInUnderThree)
+- **Claim:** Two diagram-only examples titled “Throw in under three”. The page states that ThrowInUnderThree is an application of Oiotoshi. ThrowIn lists this page under See also.
+- **Why checkable:** Example 2: Black’s throw-in leaves the White group with one liberty; Black’s capture removes six White stones. Example 1: after the throw-in, White connecting on the side leaves that White group with one liberty.
+- **Notes:** The remainder tests play both dump diagrams.
+
+### Second lesson in throw-ins: sometimes the throw-in is wrong; peep instead
+
+- **Page:** [SecondLessonInThrowins](https://senseis.xmp.net/?SecondLessonInThrowins), `/Solution`, `/Attempts`
+- **Claim:** Black plays and White dies. Liping Huang Problem Series Volume 1, elementary problem 10. Eric Osman: the first lesson is when to play a throw-in; the second lesson is that sometimes the throw-in is wrong. After Black 1 and White 2, a throw-in at `a` fails: White then has `a` or `b`. The correct next move is a peep. Attempts: PurpleHaze’s four failed lines; a later question whether Black’s hane at `a` lets White live at `b`; unkx80 agrees.
+- **Why checkable:** Read the second-lesson sentence and the peep-instead sentence. Play the failed throw-in line and the peep line on the dump SGFs.
+- **Notes:** The remainder test plays both lines. After the failed throw-in, White still has two saving points.
+
+### Crane’s nest is the classic oiotoshi for fleeing stones; White 2 is tesuji
+
+- **Page:** [CranesNestTesuji](https://senseis.xmp.net/?CranesNestTesuji); alias [CraneSNest](https://senseis.xmp.net/?CraneSNest)
+- **Claim:** Beginner. Chinese 乌龟不出头. Japanese *tsuru no sugomori*. Used to capture fleeing stones. White to capture: Black has just played to connect three stones on the left with the centre; White 2 is tesuji. Proverbs: play on the point of symmetry; play at the centre of three stones. A four-stone variation exists. Crane’s nest is an example of oiotoshi. Gokyo Shumyo section 5 problems 25–32. `CraneSNest` is an alias. Problem 1 and 2 solutions: Black is dead; the other first points let Black escape; snapback is named on the useless lines.
+- **Why checkable:** Play Black 1 and White 2 on the dump diagram, then the printed continuation. White’s capture at the remaining liberty removes six Black stones.
+- **Notes:** Batch 1 named Crane’s Nest as the classic oiotoshi instance and did not read this page. Immediate recapture is legal; the test does not require a ko ban.
+
+### Connect and die is an alias of Oiotoshi
+
+- **Page:** [ConnectAndDie](https://senseis.xmp.net/?ConnectAndDie)
+- **Claim:** The dump page is an alias of `Oiotoshi`, on the GiveMeLiberties path between TheEmptyTriangleIsBad and Oshitsubushi.
+- **Why checkable:** Confirm the alias page type.
+- **Notes:** Batch 1 already distinguished oiotoshi from the shortage-only connect-and-die special case.
+
+### Oiotoshi discussion: premature throw-in is worse than zokusuji; simple atari is better
+
+- **Page:** [Oiotoshi/Discussion](https://senseis.xmp.net/?Oiotoshi/Discussion)
+- **Claim:** unkx80 moved a lengthy discussion from the parent page. Example 4 modified from *The Second Book of Go*: if White runs, Black ataris again and the whole group falls; White should connect. Jan’s second oiotoshi is disputed. Bill: the play is premature and requires the atari below. Alain: premature, almost nothing; White should connect at `a`. Bill’s normal play: after the atari, White’s correct response; otherwise Black can throw in. Then two points are miai; Black can count 1/3 point in the ko. Black’s fill error loses 1 point for the throw-in and does not have 1/3 in ko, giving away 1 1/3 points. Bill: the throw-in is worse than zokusuji. Bob Myers: this is no ko; Black simply ataris to the right. Bill: no case where a Black throw-in is better than the simple atari, except perhaps as a losing ko threat. See Throw In or Not.
+- **Why checkable:** Read the premature sentence, the 1/3 and 1 1/3 counts, and the simple-atari conclusion.
+- **Notes:** Batch 1 folded the Oiotoshi parent examples. This discussion was still unread.
+
+### Sending two, returning one is capture-two after self-atari; the cycle restores the board
+
+- **Page:** [SendingTwoReturningOne](https://senseis.xmp.net/?SendingTwoReturningOne)
+- **Claim:** Beginner. Special case of capture two, recapture one where one player sends two stones to be captured by putting them into self-atari before recapturing one. Corner seki diagram. Black can play the sending line. Under area scoring it costs nothing; under territory scoring Black loses a point. Without some superko rule the 4×3 game would not end. Pauli: area scoring has the problem. Territory: White would give up the board after enough prisoners, about 26. After suicide, play continues and Black is forced to pass. Charles’s dead-White example: White `a` is a threat; unkx80 says it is direct atari; Charles adds that another external liberty would threaten seki. Superko prevents indefinite repetition. See also Capture two recapture one, Sending three returning one, Send two return one watari.
+- **Why checkable:** Play Black’s self-atari, White’s capture of two, and Black’s recapture of one. The board restores. The test does not add a superko or ko ban.
+- **Notes:** `Board.play` allows the restoring recapture. That is the dump cycle, not a request to implement superko.
+
+### Sending three, returning one looks like seki; Black makes a throw-in ko
+
+- **Page:** [SendingThreeReturningOne](https://senseis.xmp.net/?SendingThreeReturningOne) and `/Discussion`
+- **Claim:** Beginner. Chinese 打三还一. Unusual situation similar to sending two, returning one. The position looks like seki, but Black can make a throw-in ko. Black first sacrifices three stones, then captures White’s stone. After White’s pass, Black throws in for a two-stage ko. White cannot prevent the ko by playing the other point, because that makes a dead shape. Repeating the cycle restores the original position if the rules allow it. Area scoring without superko, including Ing, has a problem; Ing probably classifies this as disturbing ko. Territory scoring that ends on consecutive passes could continue indefinitely if the players collude. Spight rules stop play when the same player passes a second time in the same position. Discussion: two superko positions; under area scoring Black prefers position 2, one extra point. Wilton Kee: Spight rules might be unfair; Bill: Black can choose which position play ends on.
+- **Why checkable:** Play Black’s send of three and capture of one. White’s three Black stones come off; Black’s recapture takes one White stone. Read the two-stage-ko sentence and the discussion’s one-extra-point sentence.
+- **Notes:** Distinct from Sending Three Returning Two, already folded in Batch 1 as a five-play cycle.
+
+### Shortage of liberties exercises: index plus two problems
+
+- **Page:** [ShortageOfLibertiesExercises](https://senseis.xmp.net/?ShortageOfLibertiesExercises)
+- **Claim:** Index page. Lists Shortage of liberties exercise 1, Shortage of liberties Exercise 2, and Kyu exercise 107. Referenced by ShortageOfLiberties.
+- **Why checkable:** Confirm the three listed links.
+- **Notes:** Kyu exercise 107 was not opened in this batch.
+
+### Shortage exercise 1: the alleged erratum is itself an erratum; White is in self-atari
+
+- **Page:** [ShortageOfLibertiesExercise1](https://senseis.xmp.net/?ShortageOfLibertiesExercise1)
+- **Claim:** Based on 1001 Life and Death Problems, page 169, problem 693. First posted as an alleged erratum. Black 1 is the vital point of White’s eye shape. White’s sacrifice at 4 was claimed to put Black in shortage of liberties, after which White 6 threatens two or four Black stones and two eyes. The alleged erratum is an erratum in itself: White 4 placed the entire White group in self-atari, so Black can capture the entire White group. White suffers from shortage of liberties because White cannot play the connecting point, not Black.
+- **Why checkable:** Play the dump sequence through White 6. The White group has one liberty; Black’s capture removes every White stone.
+- **Notes:** The remainder test plays that capture of the whole White group.
+
+### Shortage exercise 2: double atari at `a` is inferior; capture everything
+
+- **Page:** [ShortageOfLibertiesExercise2](https://senseis.xmp.net/?ShortageOfLibertiesExercise2) and `/Solution`
+- **Claim:** Intermediate. Capture everything. Black `a` is double atari, but Black can do better. Solution: Black gives atari and this captures three stones. If White tries to save them, Black continues. White cannot play at 6 because of shortage of liberties / auto-atari. If White plays the other point, the White group is cut off and has only one eye. White’s minimizing line, the worse-than-3 claim, the wrong-cut variation, and a further variation are also printed. Dieter.
+- **Why checkable:** On the start diagram, Black at `a` puts two White groups in atari and captures nothing immediately. After Black 1 on the solution diagram, White’s two-stone group has one liberty. After Black 3, White’s connecting play at 6 is legal on this board but leaves that group with one liberty.
+- **Notes:** The dump solution says White cannot play at 6 because of shortage. On this board the play is legal and leaves one liberty, which is the shortage fact the test records. No ko ban.
+
+### Capture three, recapture one is not a ko; unlike capture two, an eye remains possible
+
+- **Page:** [CaptureThreeRecaptureOne](https://senseis.xmp.net/?CaptureThreeRecaptureOne)
+- **Claim:** Beginner. Chinese 打三还一. Similar to capture two, recapture one. Captures three stones. Black can play immediately and recapture a stone. This is not a ko. Unlike capture two, recapture one, White can make an eye at `a`. See capture three to make an eye. See also Sending three, returning one.
+- **Why checkable:** Play White’s capture of three and Black’s immediate recapture of one. The board does not restore. Point `a` is empty after the recapture.
+- **Notes:** Immediate recapture is legal. The test does not require a ko-recapture ban. CaptureThreeToMakeAnEye remains unread.
+
+### Send two return one watari depends on who is komaster
+
+- **Page:** [SendTwoReturnOneWatari](https://senseis.xmp.net/?SendTwoReturnOneWatari)
+- **Claim:** kb: this shape is mentioned at NamelessTesuji; common with beginners. If Black fills, it depends on who is komaster. One White line fails. White tries a ko; the tesuji is named; White cannot connect because of oiotoshi. White failure: the play threatens all the side Black stones. If White is komaster, White should send two and let Black return one, then block on the side. If Black is komaster, White should play the other way. Two further failure diagrams.
+- **Why checkable:** Read the komaster split and the send-two / return-one sentence.
+- **Notes:** Ko commentary. No ko-rule test.
+
+### Remaining unread pages after Batch 22
+
+This batch folded the throw-in family named above, crane’s nest, sending two/three, the two shortage exercises, and capture three recapture one. Still thin or missing: Snapback Problem 0/23/33 solutions; DoubleSnapback Solution1–3; Problem 41 Attempts; `KyuExercise107`; `CaptureThreeToMakeAnEye`; `TripleKo`; `EternalLife`; `KoFighting`; `NakadeExample1`–`3`; `SqueezeTesuji`; `Geta` / `Net`; ladder exercise pages. Humour pages were not in this batch.
+
+## High-value pages still not fully folded after Batch 22
+
+Batch 22 read the throw-in family, crane’s nest, sending two/three returning one, shortage exercises 1–2, and capture three recapture one. Still available: `CaptureThreeToMakeAnEye`, `TripleKo`, `EternalLife`, `KoFighting`, nakade examples, `SqueezeTesuji`, `Geta`/`Net`, and ladder pages.
+
+## Batch 22 sweep stats
+
+- Round check: `NEXT_TASKS.md` still Round 6; no Round 7 / `NEW_ASSIGNMENT`
+- HTML pages fully read: ThrowIn and aliases ThrowIns / ThrowsIn / HoriKomi; ThrowInKo; ThrowInOrNot; ThrowInUnderThree; SecondLessonInThrowins and Solution / Attempts; CranesNest and CranesNestTesuji; ConnectAndDie; Oiotoshi re-read and Discussion; SendingTwoReturningOne; SendingThreeReturningOne and Discussion; ShortageOfLibertiesExercises; ShortageOfLibertiesExercise1; ShortageOfLibertiesExercise2 and Solution; CaptureThreeRecaptureOne; SendTwoReturnOneWatari
+- Batches 1–21 prefix sha256 before this append: `d09e119137c8d2980fe83c39a08dbce821add70c64aac2fe5cd317af2910b963`
+- New checkable findings this batch: 20

@@ -1527,3 +1527,25 @@ Previous passing count was 302. Adversarial timeouts and Q6 / 1-eye-flaw / anti-
 **Blocked:** `MatiFalcone/honinbo` still not granted.
 
 **Question:** none.
+
+### 2026-12-26 17:37 AEDT — Batch 22 throw-in, crane’s nest, sending two/three, shortage exercises
+
+**Workers deployed:** continued after Batch 21 `dab2c7d`. Checkout worktree from `origin/grok-honinbo`. `NEXT_TASKS.md` still Round 6. No Round 7 / `NEW_ASSIGNMENT`. Did not edit seki / eyeshape / hunter / eyes. Did not revert inconclusive-on-cutoff. Did not implement a ko-recapture ban in `board.py`. Did not paper over adversarial timeouts.
+
+**Scan.** Named Snapback Workshop remainder is closed except dump gaps: Problem 23/33 unsolved, DoubleSnapback Solution1–3 missing. Remaining thin high-value pages were the throw-in family, crane’s nest, sending two/three, shortage exercises, and capture three recapture one. Those pages had been cited in passing and were not fully folded.
+
+**SL Batch 22.** Appended 20 checkable findings from ThrowIn and aliases, ThrowInKo, ThrowInOrNot, ThrowInUnderThree, SecondLessonInThrowins plus Solution/Attempts, CranesNestTesuji, ConnectAndDie, Oiotoshi/Discussion, SendingTwoReturningOne, SendingThreeReturningOne plus Discussion, ShortageOfLibertiesExercise1–2, CaptureThreeRecaptureOne, and SendTwoReturnOneWatari.
+
+**Tests added:** `tests/test_throwin_and_related.py` (13). Throw-in Example 1 leaves the false eye after White takes at `a`. Example 2 leaves White with one liberty. Example 3 connect-and-die captures nine Black stones. Crane’s nest captures six. Throw-in under three Example 2 captures six. Sending two returning one restores the board. Capture three recapture one takes three, returns one, and does not restore. Shortage exercise 1 captures the whole White group. These tests do not require a ko-recapture ban or superko. `test_immediate_ko_recapture_is_legal_on_this_board` still documents that `Board.play` allows immediate ko recapture.
+
+**Verification** (`python3 -m pytest -q --ignore=tests/test_seki_adversarial.py`):
+
+```
+321 passed in 71.57s (0:01:11)
+```
+
+Previous passing count was 308. Adversarial timeouts and Q6 / 1-eye-flaw / anti-seki inconclusive results were left red.
+
+**Blocked:** `MatiFalcone/honinbo` still not granted.
+
+**Question:** none.
