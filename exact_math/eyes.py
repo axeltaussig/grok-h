@@ -2,9 +2,9 @@
 
 Geometry in, classification out. Shape names and kill counts follow
 Sensei's Library KillableEyeShapes and TableOfEyeshapes. Corner
-exceptions (rectangular six / eight, square nine, bent four, and the
-"big eyes can be small in the corner" liberty correction) override the
-centre table. Side rectangular six keeps the centre status.
+exceptions (rectangular six / eight, square nine, bent four, twisted
+four, and the "big eyes can be small in the corner" liberty correction)
+override the centre table. Side rectangular six keeps the centre status.
 """
 
 from __future__ import annotations
@@ -421,21 +421,27 @@ def _apply_corner_rules(
         if local_result is None:
             local_result = "6 liberties, not 11"
 
-    if name == "bent four":
+    if name in {"bent four", "twisted four"}:
         exception = True
         if outside_liberties is not None and outside_liberties >= 2:
             status = "alive"
             stones = 2
-            notes.append(
-                "bent four in the corner with ≥2 outside liberties is alive: "
-                "oshitsubushi works"
-            )
+            if name == "bent four":
+                notes.append(
+                    "bent four in the corner with ≥2 outside liberties is alive: "
+                    "oshitsubushi works"
+                )
+            else:
+                notes.append(
+                    "twisted four in the corner with ≥2 outside liberties is "
+                    "alive with three points: oshitsubushi works"
+                )
             local_result = "alive"
         else:
             status = "unsettled"
             stones = 1
             notes.append(
-                "bent four in the corner is killable; centre bent four is alive"
+                f"{name} in the corner is killable; centre {name} is alive"
             )
             if outside_liberties is None or outside_liberties < 2:
                 notes.append(
@@ -555,6 +561,7 @@ def _apply_corner_rules(
         "rectangular eight",
         "square nine",
         "bent four",
+        "twisted four",
     }:
         notes.append(
             "corner geometry can void extra eye liberties; do not use the "

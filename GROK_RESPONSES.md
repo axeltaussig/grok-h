@@ -866,3 +866,105 @@ Full suite: `1 failed, 172 passed in 69.86s`. Previous 132 still pass. Round 4 g
 **Blocked:** none for this task.
 
 **Question:** should a later round add twisted four in the corner to `_apply_corner_rules` with the same 0/1 vs ≥2 OL split as bent four? Until then the new test stays red on purpose.
+
+### 2026-12-26 16:06 AEDT — Round 5 twisted-four / corner-rules fixer
+
+**Workers deployed:** this instance is the Round 5 twisted-four / corner-rules fixer only. Worktree `/agent/worktrees/r5-twisted` from `origin/grok-honinbo` at `e99ae15`. Did not do Worker K (`api.py`) or Worker L (seki fixtures). Allowed files: `exact_math/eyes.py`, `tests/test_eyes.py`, `tests/test_eyes_documented_variants.py` (left unchanged; already had the red test), `GROK_RESPONSES.md`. Did not touch `seki.py`, `hunter_types.py`, or `board_liberties.py`.
+
+**Task:** Round 5 `NEXT_TASKS.md` answer to the twisted-four question. Add twisted four in the corner to `_apply_corner_rules` with the same outside-liberty split as bent four (`<2` OL → ko, `≥2` OL → alive), per Sensei’s Library *Twisted four in the corner*. Make the red test green. Check other named corner shapes in `GROK_SL_FINDINGS.md` for the same bent-four-style split, and check Rectangular six / eight and Square nine OL thresholds against the coded rules.
+
+**Done:**
+- `_apply_corner_rules` now treats `"twisted four"` with the same OL split as `"bent four"`: 0 or 1 outside liberty → `status="unsettled"`, `local_result="ko"`; ≥2 → `status="alive"`. Centre twisted four stays alive.
+- Added `test_twisted_four_in_the_corner_follows_bent_four_outside_liberty_split` to `tests/test_eyes.py`. The existing red test in `tests/test_eyes_documented_variants.py` is now green.
+- Checked live SL pages against the coded thresholds. No code change was needed for these:
+  - Rectangular six in the corner: 0 OL dead / 1 OL ko / ≥2 OL alive. Matches `_apply_corner_rules`. This is a three-way split, not the bent-four split (0 OL is an unconditional kill, not ko).
+  - Rectangular eight in the corner: 0 OL hyperactive / ≥1 OL alive with 7 points. Matches. Different threshold (`≥1`, not `≥2`).
+  - Square nine in the corner: 0 OL sente seki / 1 OL gote seki / ≥2 OL seki attempt fails. Matches SL sections 1–3 and the coded rules.
+- Other named corner entries do **not** have the bent-four-style `<2` ko / `≥2` alive split, so they were not added: bulky eight in the corner (vital-point ko or seki), walkie-talkie seven (`≥3` OL oshitsubushi), bulky five / square four / six-point corner (liberty-count corrections, already coded). Bent four was already in `_apply_corner_rules`.
+
+**Verification** (`python3 -m pytest -v tests/test_eyes.py tests/test_eyes_documented_variants.py tests/test_corner_eyeshapes_from_board.py`):
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /agent/worktrees/r5-twisted
+configfile: pyproject.toml
+collecting ... collected 67 items
+
+tests/test_eyes.py::test_straight_and_bent_three_are_unsettled PASSED    [  1%]
+tests/test_eyes.py::test_square_four_is_dead_pyramid_four_is_unsettled PASSED [  2%]
+tests/test_eyes.py::test_straight_four_and_bent_four_are_alive_in_the_centre PASSED [  4%]
+tests/test_eyes.py::test_bent_four_in_the_corner_is_not_centre_alive PASSED [  5%]
+tests/test_eyes.py::test_bulky_five_crossed_five_and_rabbity_six PASSED  [  7%]
+tests/test_eyes.py::test_eight_points_are_alive PASSED                   [  8%]
+tests/test_eyes.py::test_rectangular_six_centre_and_side_are_alive PASSED [ 10%]
+tests/test_eyes.py::test_rectangular_six_in_the_corner_zero_outside_liberties_is_dead PASSED [ 11%]
+tests/test_eyes.py::test_rectangular_six_in_the_corner_one_outside_liberty_is_ko PASSED [ 13%]
+tests/test_eyes.py::test_rectangular_six_in_the_corner_two_outside_liberties_is_alive PASSED [ 14%]
+tests/test_eyes.py::test_rectangular_six_in_the_corner_without_ol_is_not_centre_alive PASSED [ 16%]
+tests/test_eyes.py::test_rectangular_eight_in_the_corner_zero_ol_is_hyperactive PASSED [ 17%]
+tests/test_eyes.py::test_rectangular_eight_in_the_corner_one_ol_is_alive_with_seven_points PASSED [ 19%]
+tests/test_eyes.py::test_rectangular_eight_in_the_centre_stays_alive PASSED [ 20%]
+tests/test_eyes.py::test_square_nine_in_the_corner_zero_ol_is_sente_seki PASSED [ 22%]
+tests/test_eyes.py::test_square_nine_in_the_corner_one_ol_is_gote_seki PASSED [ 23%]
+tests/test_eyes.py::test_square_nine_in_the_corner_two_ol_seki_attempt_fails PASSED [ 25%]
+tests/test_eyes.py::test_square_nine_in_the_centre_is_alive PASSED       [ 26%]
+tests/test_eyes.py::test_square_four_in_the_corner_has_three_liberties_not_five PASSED [ 28%]
+tests/test_eyes.py::test_bulky_five_corner_orientations_match_liberty_race_counts PASSED [ 29%]
+tests/test_eyes.py::test_six_point_corner_eye_counts_six_not_eleven PASSED [ 31%]
+tests/test_eyes.py::test_bent_four_in_the_corner_with_two_outside_liberties_is_alive PASSED [ 32%]
+tests/test_eyes.py::test_twisted_four_in_the_corner_follows_bent_four_outside_liberty_split PASSED [ 34%]
+tests/test_eyes_documented_variants.py::test_one_point_and_two_point_eyes_are_dead_as_they_stand PASSED [ 35%]
+tests/test_eyes_documented_variants.py::test_living_five_point_shapes_are_alive_with_eight_liberties PASSED [ 37%]
+tests/test_eyes_documented_variants.py::test_twisted_four_in_the_centre_is_alive PASSED [ 38%]
+tests/test_eyes_documented_variants.py::test_rectangular_six_in_the_corner_three_outside_liberties_is_alive PASSED [ 40%]
+tests/test_eyes_documented_variants.py::test_rectangular_six_other_corner_embedding_still_keys_off_outside_liberties PASSED [ 41%]
+tests/test_eyes_documented_variants.py::test_rectangular_eight_two_outside_liberties_stays_alive_with_seven_points PASSED [ 43%]
+tests/test_eyes_documented_variants.py::test_rectangular_eight_on_the_side_keeps_centre_alive_status PASSED [ 44%]
+tests/test_eyes_documented_variants.py::test_square_nine_in_the_corner_without_ol_argument_uses_zero_ol_line PASSED [ 46%]
+tests/test_eyes_documented_variants.py::test_square_four_on_the_side_stays_dead_with_five_liberties PASSED [ 47%]
+tests/test_eyes_documented_variants.py::test_bent_four_in_the_corner_zero_outside_liberties_is_ko PASSED [ 49%]
+tests/test_eyes_documented_variants.py::test_infer_location_detects_the_other_three_corners PASSED [ 50%]
+tests/test_eyes_documented_variants.py::test_twisted_four_in_the_corner_follows_bent_four_outside_liberty_split PASSED [ 52%]
+tests/test_corner_eyeshapes_from_board.py::test_sl_corner_diagram_is_the_named_corner_eyespace[rectangular six in the corner, 0 OL] PASSED [ 53%]
+tests/test_corner_eyeshapes_from_board.py::test_sl_corner_diagram_is_the_named_corner_eyespace[rectangular six in the corner, 1 OL] PASSED [ 55%]
+tests/test_corner_eyeshapes_from_board.py::test_sl_corner_diagram_is_the_named_corner_eyespace[rectangular six in the corner, \u22652 OL] PASSED [ 56%]
+tests/test_corner_eyeshapes_from_board.py::test_sl_corner_diagram_is_the_named_corner_eyespace[rectangular eight in the corner, 0 OL] PASSED [ 58%]
+tests/test_corner_eyeshapes_from_board.py::test_sl_corner_diagram_is_the_named_corner_eyespace[rectangular eight in the corner, \u22651 OL] PASSED [ 59%]
+tests/test_corner_eyeshapes_from_board.py::test_sl_corner_diagram_is_the_named_corner_eyespace[square nine in the corner, 0 OL] PASSED [ 61%]
+tests/test_corner_eyeshapes_from_board.py::test_sl_corner_diagram_is_the_named_corner_eyespace[square nine in the corner, 1 OL] PASSED [ 62%]
+tests/test_corner_eyeshapes_from_board.py::test_sl_corner_diagram_is_the_named_corner_eyespace[square nine in the corner, \u22652 OL] PASSED [ 64%]
+tests/test_corner_eyeshapes_from_board.py::test_extractor_finds_the_corner_eyespace[rectangular six in the corner, 0 OL] PASSED [ 65%]
+tests/test_corner_eyeshapes_from_board.py::test_extractor_finds_the_corner_eyespace[rectangular six in the corner, 1 OL] PASSED [ 67%]
+tests/test_corner_eyeshapes_from_board.py::test_extractor_finds_the_corner_eyespace[rectangular six in the corner, \u22652 OL] PASSED [ 68%]
+tests/test_corner_eyeshapes_from_board.py::test_extractor_finds_the_corner_eyespace[rectangular eight in the corner, 0 OL] PASSED [ 70%]
+tests/test_corner_eyeshapes_from_board.py::test_extractor_finds_the_corner_eyespace[rectangular eight in the corner, \u22651 OL] PASSED [ 71%]
+tests/test_corner_eyeshapes_from_board.py::test_extractor_finds_the_corner_eyespace[square nine in the corner, 0 OL] PASSED [ 73%]
+tests/test_corner_eyeshapes_from_board.py::test_extractor_finds_the_corner_eyespace[square nine in the corner, 1 OL] PASSED [ 74%]
+tests/test_corner_eyeshapes_from_board.py::test_extractor_finds_the_corner_eyespace[square nine in the corner, \u22652 OL] PASSED [ 76%]
+tests/test_corner_eyeshapes_from_board.py::test_extracted_outside_liberties_match_sl_count[rectangular six in the corner, 0 OL] PASSED [ 77%]
+tests/test_corner_eyeshapes_from_board.py::test_extracted_outside_liberties_match_sl_count[rectangular six in the corner, 1 OL] PASSED [ 79%]
+tests/test_corner_eyeshapes_from_board.py::test_extracted_outside_liberties_match_sl_count[rectangular six in the corner, \u22652 OL] PASSED [ 80%]
+tests/test_corner_eyeshapes_from_board.py::test_extracted_outside_liberties_match_sl_count[rectangular eight in the corner, 0 OL] PASSED [ 82%]
+tests/test_corner_eyeshapes_from_board.py::test_extracted_outside_liberties_match_sl_count[rectangular eight in the corner, \u22651 OL] PASSED [ 83%]
+tests/test_corner_eyeshapes_from_board.py::test_extracted_outside_liberties_match_sl_count[square nine in the corner, 0 OL] PASSED [ 85%]
+tests/test_corner_eyeshapes_from_board.py::test_extracted_outside_liberties_match_sl_count[square nine in the corner, 1 OL] PASSED [ 86%]
+tests/test_corner_eyeshapes_from_board.py::test_extracted_outside_liberties_match_sl_count[square nine in the corner, \u22652 OL] PASSED [ 88%]
+tests/test_corner_eyeshapes_from_board.py::test_combined_pipeline_matches_sl_corner_status[rectangular six in the corner, 0 OL] PASSED [ 89%]
+tests/test_corner_eyeshapes_from_board.py::test_combined_pipeline_matches_sl_corner_status[rectangular six in the corner, 1 OL] PASSED [ 91%]
+tests/test_corner_eyeshapes_from_board.py::test_combined_pipeline_matches_sl_corner_status[rectangular six in the corner, \u22652 OL] PASSED [ 92%]
+tests/test_corner_eyeshapes_from_board.py::test_combined_pipeline_matches_sl_corner_status[rectangular eight in the corner, 0 OL] PASSED [ 94%]
+tests/test_corner_eyeshapes_from_board.py::test_combined_pipeline_matches_sl_corner_status[rectangular eight in the corner, \u22651 OL] PASSED [ 95%]
+tests/test_corner_eyeshapes_from_board.py::test_combined_pipeline_matches_sl_corner_status[square nine in the corner, 0 OL] PASSED [ 97%]
+tests/test_corner_eyeshapes_from_board.py::test_combined_pipeline_matches_sl_corner_status[square nine in the corner, 1 OL] PASSED [ 98%]
+tests/test_corner_eyeshapes_from_board.py::test_combined_pipeline_matches_sl_corner_status[square nine in the corner, \u22652 OL] PASSED [100%]
+
+============================== 67 passed in 0.44s ==============================
+```
+
+Full suite (`python3 -m pytest -v`): `174 passed in 78.84s`. Previous red twisted-four test is green. Trust gate still 6/6. Rectangular six / eight / square nine corner tests still pass.
+
+**Blocked:** none for this task.
+
+**Question:** none required to continue. Worker K and Worker L remain separate Round 5 jobs.

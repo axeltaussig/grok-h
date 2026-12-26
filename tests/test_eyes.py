@@ -243,3 +243,22 @@ def test_bent_four_in_the_corner_with_two_outside_liberties_is_alive():
     ko = classify_points(bent, location="corner", outside_liberties=1)
     assert alive.status == "alive"
     assert ko.status == "unsettled"
+
+
+def test_twisted_four_in_the_corner_follows_bent_four_outside_liberty_split():
+    # SL TwistedFourInTheCorner: same logic as bent four in the corner.
+    # Fewer than two outside liberties → ko; ≥2 → alive.
+    twisted = [(0, 0), (0, 1), (1, 1), (1, 2)]
+    zero = classify_points(twisted, location="corner", outside_liberties=0)
+    one = classify_points(twisted, location="corner", outside_liberties=1)
+    two = classify_points(twisted, location="corner", outside_liberties=2)
+    centre = classify_points(twisted)
+    assert centre.name == "twisted four"
+    assert centre.status == "alive"
+    assert zero.name == "twisted four"
+    assert zero.status == "unsettled"
+    assert zero.local_result == "ko"
+    assert one.status == "unsettled"
+    assert one.local_result == "ko"
+    assert two.status == "alive"
+    assert two.local_result == "alive"
