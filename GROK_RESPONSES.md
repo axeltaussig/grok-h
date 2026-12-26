@@ -833,3 +833,36 @@ Also ran `python3 -m pytest -v tests/test_hunter_types.py tests/test_board_liber
 **Blocked / needs a human:** the 2009 dump still has no hrefs on the notcher `?` cells. Problem 12 Attempts does not exist on the dump or the live wiki.
 
 **Question:** none required to continue. The Batch 7 remainder is closed. Further SL work would be new pages, not a listed thin item.
+
+### 2026-12-26 15:49 AEDT — deepen tests on modules that already pass
+
+**Workers deployed:** standing-instruction continuation. Worktree `/agent/worktrees/deepen-tests` from `origin/grok-honinbo` at `fa0be86`. Allowed files: new files under `tests/`, plus this append. Did not edit `exact_math/`, `NEXT_TASKS.md`, Round 4 guards, the L&D extractor, Hunter’s formula, `extract_race_liberties`, `test_hunter_vs_board_seki_agreement.py`, or `test_corner_eyeshapes_from_board.py`.
+
+**Round 5 check:** `NEXT_TASKS.md` on `origin/grok-honinbo` is still Round 4 (Worker F validity guard, Worker I L&D extractor). No Round 5 heading and no `NEW_ASSIGNMENT`. Continued by deepening tests on modules that already passed (full suite before this change: 132 passed).
+
+**What I added:**
+- `tests/test_scoring_seki_eye_variants.py`: CountingPointsInSeki 9×9 (Black two seki eyes, White one), Q3 one-eye–no-eye–one-eye, a two-point seki eye, komi, live two-eyes not dropped, no-eye seki does not trip the seki-with-eyes hypothesis, handicap / play-after-pass / unknown last move break the theorem.
+- `tests/test_topology_dragon_variants.py`: Two-Headed Dragon Example 2 (corner), Example 4 (multi-headed), colour-reversed and 180°-rotated Example 1, two ring cuts that lose Landman life.
+- `tests/test_board_liberties_corner_square_variants.py`: corner square-four EL=3 in all four corners, White’s SL “Dead, dead, dead” corner square, centre/side stay 5, preventing play in the lower-right stays 2.
+- `tests/test_eyes_documented_variants.py`: one-/two-point dead, living five-point shapes, centre twisted four, rect six OL=3 and other embeddings, rect eight OL=2 / side, square nine with OL omitted, bent four 0 OL, `infer_location` on the other corners, **twisted four in the corner**.
+- `tests/test_eyeshape_liberties_ld_path.py`: L&D extractor on rectangular six 1 OL, shared-looking liberty kept as L&D OL, sealed 1-1 hole still in the corner square eyespace.
+- `tests/test_hunter_seki_cgt_extra.py`: Type 2 IL=4 threshold vs liberty-game, two-eye life is not board seki, cooling-by-2 vs cooling-by-1 on `{8|0}`.
+
+**Honest red, left failing:** Sensei’s Library *Twisted four in the corner* says the shape follows bent four in the corner: fewer than two outside liberties → ko; ≥2 → alive. `classify_points(..., location="corner", outside_liberties=0)` currently returns `status="alive"` because `_apply_corner_rules` special-cases bent four and not twisted four. Bent four 0 OL still correctly returns ko. I did not change `eyes.py`.
+
+**Verification** (`python3 -m pytest -v` on the six new files):
+
+```
+============================= test session starts ==============================
+collected 41 items
+...
+tests/test_eyes_documented_variants.py::test_twisted_four_in_the_corner_follows_bent_four_outside_liberty_split FAILED
+...
+========================= 1 failed, 40 passed in 0.22s =========================
+```
+
+Full suite: `1 failed, 172 passed in 69.86s`. Previous 132 still pass. Round 4 guard and L&D pipeline tests unchanged and green. Trust gate still 6/6.
+
+**Blocked:** none for this task.
+
+**Question:** should a later round add twisted four in the corner to `_apply_corner_rules` with the same 0/1 vs ≥2 OL split as bent four? Until then the new test stays red on purpose.
