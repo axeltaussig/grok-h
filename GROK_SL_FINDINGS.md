@@ -2582,3 +2582,81 @@ Batch 15 read the Liberty / Ko / KoThreat glossary pages, FalseEye/Discussion, t
 - HTML pages fully read: Liberty, LibertyIntroductory, LibertyTacticalSense, Ko, Ko/Discussion, KoIntroductory, KoRules, KoThreat, KoThreat/Discussion, FalseEye/Discussion, FalseEyes, DotsGo re-read with diagrams, DotsGoOngoingGame and four subpages, DotsGoOngoingGame2
 - Batches 1–14 prefix sha256 before this append: `c3e190ec24a0af3bd0b692cb545e2bb27d1d7240373b2610da42e5f4d64dd451`
 - New checkable findings this batch: 16
+
+
+## Batch 16 — ko technique pages, snapback, and capture-two
+
+`NEXT_TASKS.md` on `origin/grok-honinbo` is still Round 6. No Round 7 heading and no `NEW_ASSIGNMENT` exist. Batch 15 left beginner and technique ko pages. This batch reads those pages. Batches 1–15 above are unchanged. This batch adds **9** checkable findings.
+
+Pages read in full: `KoThreatsBasic`, `LocalKoThreat`, `Mukou` (alias of `Muko`), `ApproachKo` plus `/Discussion`, `CaptureTwoRecaptureOne` plus `/Discussion`, `ThereAreNoKoThreatsInTheOpening`, `CanAnyMoveBeAKoThreat`. Re-read with diagram PNGs: `Snapback` (Batch 8 already folded the Under the Stones 1-for-7 snapback).
+
+### Ko threats basic: status threats are usually 20+ points; self-useful threats are better
+
+- **Page:** [KoThreatsBasic](https://senseis.xmp.net/?KoThreatsBasic)
+- **Claim:** A ko threat threatens a follow-up gain. Categories: revive or connect a dead group; kill or disconnect a living group; reduce opponent territory or expand yours. The first two are normally largest, often 20 points or more. Worked values: `a` revive ~30; `b` monkey jump ~10; `c` connect almost 40; `d` kill at least 30; White `e` cut more than 40. Playing the connecting point `y` first can be a worse threat because the reply leaves only another dead stone. Dieter: five 2-point losing threats against a 10-point ko can erase the win.
+- **Why checkable:** Read the three categories, the five worked values, and Dieter’s 2-point / 10-point arithmetic.
+- **Notes:** Introductory companion to the KoThreat glossary page.
+
+### Local ko threat: follow-up makes winning the ko irrelevant; play it first unless it loses points
+
+- **Page:** [LocalKoThreat](https://senseis.xmp.net/?LocalKoThreat); aliases `InternalKoThreat`, `LocalKoThreats`, `LocalThreat`
+- **Claim:** A local ko threat cannot be ignored, because the follow-up kills or saves the stones the ko is about. Play it before any other threat, unless it is loss-making. Remove the opponent’s local threat before the fight if possible. Example 1: Black has just taken the ko for corner life; White `a` is local because if Black connects the ko, White `b` kills. Example 2: Black’s local threat is atari on two White stones. Japanese *soba-ko* means a nearby ko threat.
+- **Why checkable:** Read the cannot-be-ignored definition and the two examples.
+- **Notes:** Matches the KoThreat page’s absolute-priority rule.
+
+### Mukou is an alias of Muko
+
+- **Page:** [Mukou](https://senseis.xmp.net/?Mukou)
+- **Claim:** The dump page is an alias of `Muko`. KoThreat uses *mukou* for a threat that is not real.
+- **Why checkable:** Confirm the alias page type.
+- **Notes:** No independent count.
+
+### Approach ko: one side must fill an approach liberty; a three-move approach ko is no ko
+
+- **Page:** [ApproachKo](https://senseis.xmp.net/?ApproachKo); aliases `ApproachKos`, `Yoseko`
+- **Claim:** An approach ko requires an approach move before it becomes a direct ko. In the worked diagram the ko is direct for Black and an approach ko for White: White must fill `b` before capturing four Black stones. White therefore has to win the ko twice. Black needs to ignore at most one threat; White may need to ignore one threat to take at `a` and another to play `b`. Extra liberties make two-move and three-move approach kos. Saying: a three-move approach ko is no ko. Ko-master count differs by 5 3/4 points. Japanese *yose-ko* uses *yose* as approach, not endgame. Names vary: 1-move / 1-step approach ko.
+- **Why checkable:** Read the win-twice sentence, the 5 3/4 count, and the three-move saying.
+- **Notes:** LibertyTacticalSense already cited approach ko. Jasiek’s `/Discussion` proposes x-ko: 0-ko direct, 1-ko one approach, and so on.
+
+### Capture two, recapture one is legal immediately and gives Black no eye
+
+- **Page:** [CaptureTwoRecaptureOne](https://senseis.xmp.net/?CaptureTwoRecaptureOne)
+- **Claim:** The sequence is not a ko. Immediate recapture is legal. The sequence gives no eye to Black. L&D example: the marked shape plus the 1-2 point is common. Mutual mistake: both atari; White takes two, Black recaptures one, Black is dead. Correct: Black plays the 1-2 point; White cannot play `a` because of shortage of liberties; if White `b`, Black `a` lives. See also sending two returning one, and capture three recapture one. Chinese 打二还一.
+- **Why checkable:** Play the dump diagram: Black takes two White stones, White immediately retakes one. Confirm the board does not restore.
+- **Notes:** `tests/test_snapback_and_capture_two.py` plays that diagram. Discussion: Bill distinguishes sending-two-returning-one, where the two stones were deliberately given in self-atari.
+
+### Snapback re-read: Black takes one, White immediately retakes three
+
+- **Page:** [Snapback](https://senseis.xmp.net/?Snapback); aliases `Uttegae`, `UtteGaeshi`
+- **Claim:** Black can capture, but the resulting Black stones have only one liberty, so White immediately captures three Black stones. Throw-in is a common way to create snapback. The 4-4 / 3-3 joseki uses a snapback threat to force a bamboo-joint connection. Chinese 倒扑; Japanese *utte-gaeshi*.
+- **Why checkable:** Play the dump diagram: Black capture leaves one liberty; White retakes three.
+- **Notes:** Batch 8 recorded the Under the Stones 1-for-7 snapback. This re-read adds the introductory 1-for-3 diagram, now played in tests.
+
+### There are no ko threats in the opening is not literal; opening kos can swing 30–40 points
+
+- **Page:** [ThereAreNoKoThreatsInTheOpening](https://senseis.xmp.net/?ThereAreNoKoThreatsInTheOpening)
+- **Claim:** Charles: proverb, not literally true; apart from local threats there may be only threats to play two damaging stones against opening positions, around 30 points by feel. Alex: opening kos often collapse a position and make ponnukis, 30 points apiece; the worked corner swing is at least 15–20 territory plus influence, 30–40 total. Opening threats are smaller because stones are spread out. Clearer phrasing: there are no big enough ko threats in the opening.
+- **Why checkable:** Read Charles’s 30-point feel and Alex’s 30–40 swing.
+- **Notes:** Discussion: AndyPierce puts the enclosure-break threat nearer 14–15; Paul Clarke reads Charles’s 30 as deiri difference.
+
+### Can any move be a ko threat: Bill says the unqualified yes empties the term
+
+- **Page:** [CanAnyMoveBeAKoThreat](https://senseis.xmp.net/?CanAnyMoveBeAKoThreat)
+- **Claim:** Bill: any move can *act* as a ko threat in some circumstances; he coined *virtual ko threat*. Unqualified “any move is a ko threat” makes the term meaningless. Malweth: 1-1 in an empty corner is not viable; a threat must live, escape, or have significant aji. Bob: every move is a ko threat, not necessarily an effective one; counting for who wins the ko counts only threats that will be answered.
+- **Why checkable:** Read Bill’s meaning objection and Malweth’s 1-1 example.
+- **Notes:** Terminology dispute, not a board formula.
+
+### Remaining unread pages after Batch 16
+
+Still available: `Muko` main page, `ApproachKo/Examples`, `LocalKoThreat/Solution`, `KoThreatPlayingOrder`, `LossMakingThreats`, `DirectKo`, `TwoStageKo`, and snapback problem pages. Humour was not in this batch.
+
+## High-value pages still not fully folded after Batch 16
+
+Batch 16 read KoThreatsBasic, LocalKoThreat, Mukou, ApproachKo, CaptureTwoRecaptureOne, ThereAreNoKoThreatsInTheOpening, CanAnyMoveBeAKoThreat, and re-read Snapback diagrams. Still available: `Muko`, `DirectKo`, `TwoStageKo`, `LossMakingThreats`, and `KoThreatPlayingOrder`.
+
+## Batch 16 sweep stats
+
+- Round check: `NEXT_TASKS.md` still Round 6; no Round 7 / `NEW_ASSIGNMENT`
+- HTML pages fully read: KoThreatsBasic, LocalKoThreat, Mukou, ApproachKo, ApproachKo/Discussion, CaptureTwoRecaptureOne, CaptureTwoRecaptureOne/Discussion, ThereAreNoKoThreatsInTheOpening, CanAnyMoveBeAKoThreat, Snapback re-read
+- Batches 1–15 prefix sha256 before this append: `913a039435cd345dc3b65f9d094be2f11cdfaed8c7514771bf54e92774adeafd`
+- New checkable findings this batch: 9

@@ -1405,3 +1405,27 @@ Adversarial suite was not re-run. Remaining default-depth timeouts and the Q6 / 
 **Blocked:** `MatiFalcone/honinbo` is still not granted to the Cursor GitHub App.
 
 **Question:** none required to continue remaining ko technique pages or more passing-module tests.
+
+### 2026-12-26 17:20 AEDT — Batch 16 ko technique pages and snapback / capture-two tests
+
+**Workers deployed:** continued on the same worktree after Batch 15 landed as `9dea413`. `NEXT_TASKS.md` is still Round 6. No Round 7 / `NEW_ASSIGNMENT`. Did not edit seki / eyeshape / hunter / eyes modules. Did not revert inconclusive-on-cutoff.
+
+**SL Batch 16.** Appended 9 checkable findings from KoThreatsBasic, LocalKoThreat, Mukou, ApproachKo plus discussion, CaptureTwoRecaptureOne plus discussion, ThereAreNoKoThreatsInTheOpening, CanAnyMoveBeAKoThreat, and a Snapback diagram re-read.
+
+**Board checks:**
+- SL Snapback diagram: Black capture leaves one liberty; White immediately retakes three Black stones.
+- SL CaptureTwoRecaptureOne diagram: Black takes two White stones; White immediately retakes one; the board does not restore. That matches SL’s “not a ko” rule. `Board.play` still has no ko rule, so the immediate retake is legal for that reason as well.
+
+**Tests added:** `tests/test_snapback_and_capture_two.py` (2 tests).
+
+**Verification** (`python3 -m pytest -q --ignore=tests/test_seki_adversarial.py`):
+
+```
+290 passed in 65.22s (0:01:05)
+```
+
+Previous passing count was 288. Adversarial timeouts and Q6 / 1-eye-flaw / anti-seki inconclusive results were left red.
+
+**Blocked:** `MatiFalcone/honinbo` still not granted.
+
+**Question:** none.
