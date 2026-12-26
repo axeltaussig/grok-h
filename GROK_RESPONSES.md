@@ -1406,7 +1406,7 @@ Adversarial suite was not re-run. Remaining default-depth timeouts and the Q6 / 
 
 **Question:** none required to continue remaining ko technique pages or more passing-module tests.
 
-### 2026-12-26 17:20 AEDT — Batch 16 ko technique pages and snapback / capture-two tests
+### 2026-12-26 17:14 AEDT — Batch 16 ko technique pages and snapback / capture-two tests
 
 **Workers deployed:** continued on the same worktree after Batch 15 landed as `9dea413`. `NEXT_TASKS.md` is still Round 6. No Round 7 / `NEW_ASSIGNMENT`. Did not edit seki / eyeshape / hunter / eyes modules. Did not revert inconclusive-on-cutoff.
 
@@ -1425,6 +1425,28 @@ Adversarial suite was not re-run. Remaining default-depth timeouts and the Q6 / 
 ```
 
 Previous passing count was 288. Adversarial timeouts and Q6 / 1-eye-flaw / anti-seki inconclusive results were left red.
+
+**Blocked:** `MatiFalcone/honinbo` still not granted.
+
+**Question:** none.
+
+### 2026-12-26 17:18 AEDT — Batch 17 ko pages, board ASCII tests, and cooling leftovers
+
+**Workers deployed:** continued after Batch 16 `c89bbd7`. `NEXT_TASKS.md` still Round 6. No Round 7 / `NEW_ASSIGNMENT`. Did not edit seki / eyeshape / hunter / eyes. Did not revert inconclusive-on-cutoff.
+
+**SL Batch 17.** Appended 8 checkable findings from Muko, DirectKo, TwoStageKo, LossMakingThreats, KoThreatPlayingOrder, ApproachKo/Examples, and LocalKoThreat/Solution.
+
+**CGT finding:** `{4 | 0}` cooled by 2 is still 2. Larger switches do not always simplify: `{5 | 0}` cools to `{3 | 2}`, `{6 | 0}` to `{4 | 2}`, `{8 | 0}` to `{6 | 2}`, `{0 | -6}` to `{-2 | -4}`. Tests record that current behaviour. This was not patched.
+
+**Tests added:** `tests/test_board_ascii_and_groups.py` (5), `tests/test_cgt_more_cooling.py` (4).
+
+**Verification** (`python3 -m pytest -q --ignore=tests/test_seki_adversarial.py`):
+
+```
+299 passed in 81.09s (0:01:21)
+```
+
+Previous passing count was 290. Adversarial timeouts and Q6 / 1-eye-flaw / anti-seki inconclusive results were left red.
 
 **Blocked:** `MatiFalcone/honinbo` still not granted.
 

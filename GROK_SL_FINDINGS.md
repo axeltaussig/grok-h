@@ -2660,3 +2660,74 @@ Batch 16 read KoThreatsBasic, LocalKoThreat, Mukou, ApproachKo, CaptureTwoRecapt
 - HTML pages fully read: KoThreatsBasic, LocalKoThreat, Mukou, ApproachKo, ApproachKo/Discussion, CaptureTwoRecaptureOne, CaptureTwoRecaptureOne/Discussion, ThereAreNoKoThreatsInTheOpening, CanAnyMoveBeAKoThreat, Snapback re-read
 - Batches 1–15 prefix sha256 before this append: `913a039435cd345dc3b65f9d094be2f11cdfaed8c7514771bf54e92774adeafd`
 - New checkable findings this batch: 9
+
+
+## Batch 17 — Muko, direct ko, two-stage ko, and threat order
+
+`NEXT_TASKS.md` on `origin/grok-honinbo` is still Round 6. No Round 7 heading and no `NEW_ASSIGNMENT` exist. Batch 16 left `Muko`, `DirectKo`, `TwoStageKo`, `LossMakingThreats`, and `KoThreatPlayingOrder`. This batch reads those pages plus two short subpages. Batches 1–16 above are unchanged. This batch adds **8** checkable findings.
+
+Pages read in full: `Muko`, `DirectKo`, `TwoStageKo`, `LossMakingThreats`, `KoThreatPlayingOrder`, `ApproachKo/Examples`, `LocalKoThreat/Solution`.
+
+### Muko is a false ko threat; aliases FalseKoThreat and Mukou
+
+- **Page:** [Muko](https://senseis.xmp.net/?Muko); aliases `FalseKoThreat`, `Mukou`
+- **Claim:** Muko (無劫 / 無コウ, literally non-threat) is a false ko threat. Worked diagram: the marked play is muko. If White plays `a` after Black fills the ko, Black can play `b`, White `c`, then Black `d`. Chinese 瞎劫.
+- **Why checkable:** Read the non-threat definition and the `a`–`d` continuation.
+- **Notes:** Batch 16 recorded Mukou as an alias page. This is the main page.
+
+### Direct ko can be resolved in one move after ignoring a threat
+
+- **Page:** [DirectKo](https://senseis.xmp.net/?DirectKo); alias `HonKo`
+- **Claim:** A direct ko can be resolved in one move after ignoring the enemy ko threat, unlike approach ko, multi-stage ko, or double ko. Japanese *hon-ko* means real ko. The last approach move of an approach ko can be described as making a direct / real ko. Chinese 紧劫 / 紧气劫.
+- **Why checkable:** Read the one-move resolution sentence and the contrast with approach / multi-stage / double ko.
+- **Notes:** Glossary distinction used by ApproachKo.
+
+### Two-stage ko: taking the ko produces another ko mouth
+
+- **Page:** [TwoStageKo](https://senseis.xmp.net/?TwoStageKo); aliases `2StageKo`, `NidanKo`
+- **Claim:** In a two-stage ko, taking the ko produces another ko mouth, which must be taken before winning the ko. Chinese 两手劫; Japanese *nidan-ko*.
+- **Why checkable:** Read the second-ko-mouth sentence.
+- **Notes:** Diagram-led; the definition is the checkable part.
+
+### Loss-making threats: deeper threats risk loss; local threats can lose 2/3 point
+
+- **Page:** [LossMakingThreats](https://senseis.xmp.net/?LossMakingThreats); aliases `LosingKoThreat`, `LosingKoThreats`, `LossMakingThreat`
+- **Claim:** Playing a threat only because it is sente is a novice mistake. Weaker players often play loss-making ko threats until the points lost outweigh the ko. Choice diagram: `c` is usually worst (looks like a failed invasion); the kikashi-like outside threat is best taste. Summary: threats that come in deeper risk loss; threats from outside risk little. Example 2: even a local threat can lose 2/3 point on average if Black later wins the ko, so White should play it only if it is crucial. Chinese 损劫; Japanese *sonko*.
+- **Why checkable:** Read the deeper/outside summary and the 2/3-point local-threat sentence.
+- **Notes:** Matches LocalKoThreat’s exception for loss-making threats.
+
+### Ko threat playing order: primary / secondary / tertiary; save large threats for hotter stages
+
+- **Page:** [KoThreatPlayingOrder](https://senseis.xmp.net/?KoThreatPlayingOrder)
+- **Claim:** Anonymous: play a threat larger than the ko, smallest such first, save the biggest; example ko 17, threats 18 then 25 then 27. HolIgor: that last statement is not absolute. Bill: primary threats must be answered; secondary are costly to ignore; tertiary prevent loss if ignored; miai pairs can be virtual threats. Remove double threats before first capturing the ko. Play losing threats as late as possible. Play threats with larger reverse sente early. On approach / hyperactive kos, save large threats for later hotter stages. If the opponent has N local threats, keep your N largest threats in reserve. Charles: local threats behave like threats of value about 250, but unlike high-value threats they should be finished before the ko is over. Simon Goss diagram: reverse sente of `b` is 0, of `a` is 1. Imagist: answering a 9-point threat against a 10-point ko can still be right if larger threats remain for a later ko. Bill: if the threat’s answer/complete difference is 9 and the ko difference is 10, each threat play gains 4.5 and each ko play gains 3 1/3, so the threat is larger than the ko.
+- **Why checkable:** Read Bill’s primary/secondary/tertiary list, the N-local-threat reserve rule, and the 4.5 vs 3 1/3 arithmetic.
+- **Notes:** Order rules, not a board formula.
+
+### ApproachKo examples page is a 2007 game citation only
+
+- **Page:** [ApproachKo/Examples](https://senseis.xmp.net/?ApproachKo/Examples)
+- **Claim:** The dump page cites Liu Xingzhi vs Wen Yao, 6 December 2007, and the Chinese headline about move 73. No diagram count and no liberty formula.
+- **Why checkable:** Read the citation line.
+- **Notes:** Not a worked approach-ko diagram in this dump.
+
+### LocalKoThreat solution: White wins the semeai by 2, or by 1 liberty if Black avoids a bad exchange
+
+- **Page:** [LocalKoThreat/Solution](https://senseis.xmp.net/?LocalKoThreat/Solution)
+- **Claim:** tderz: in one line White wins the semeai by 2 moves and the ko at `x` remains aji. A bad exchange loses one liberty. After stretch and atari, `a` and `b` are miai; liberties are 4 to 4 with White to move; White wins by one liberty if Black did not make the bad exchange.
+- **Why checkable:** Read the win-by-2 sentence, the 4-to-4 liberty count, and the win-by-one-liberty sentence.
+- **Notes:** Game commentary attached to LocalKoThreat Example 3.
+
+### Remaining unread pages after Batch 17
+
+Still available: `DirectKo/Discussion`, `TwoStageKo/Discussion`, `TwoStageKoExamples`, `LossMakingThreat` alias page, snapback problem pages, and `ThreeStageKo`. Humour was not in this batch.
+
+## High-value pages still not fully folded after Batch 17
+
+Batch 17 read Muko, DirectKo, TwoStageKo, LossMakingThreats, KoThreatPlayingOrder, ApproachKo/Examples, and LocalKoThreat/Solution. Still available: `ThreeStageKo`, `TwoStageKoExamples`, and the DirectKo / TwoStageKo discussion pages.
+
+## Batch 17 sweep stats
+
+- Round check: `NEXT_TASKS.md` still Round 6; no Round 7 / `NEW_ASSIGNMENT`
+- HTML pages fully read: Muko, DirectKo, TwoStageKo, LossMakingThreats, KoThreatPlayingOrder, ApproachKo/Examples, LocalKoThreat/Solution
+- Batches 1–16 prefix sha256 before this append: `937134173caf457eee8826cea459db5bfc6b58c4328d5687c14a63aa5ec01eca`
+- New checkable findings this batch: 8
