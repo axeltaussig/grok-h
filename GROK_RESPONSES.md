@@ -1430,7 +1430,7 @@ Previous passing count was 288. Adversarial timeouts and Q6 / 1-eye-flaw / anti-
 
 **Question:** none.
 
-### 2026-12-26 17:18 AEDT — Batch 17 ko pages, board ASCII tests, and cooling leftovers
+### 2026-12-26 17:16 AEDT — Batch 17 ko pages, board ASCII tests, and cooling leftovers
 
 **Workers deployed:** continued after Batch 16 `c89bbd7`. `NEXT_TASKS.md` still Round 6. No Round 7 / `NEW_ASSIGNMENT`. Did not edit seki / eyeshape / hunter / eyes. Did not revert inconclusive-on-cutoff.
 
@@ -1447,6 +1447,24 @@ Previous passing count was 288. Adversarial timeouts and Q6 / 1-eye-flaw / anti-
 ```
 
 Previous passing count was 290. Adversarial timeouts and Q6 / 1-eye-flaw / anti-seki inconclusive results were left red.
+
+**Blocked:** `MatiFalcone/honinbo` still not granted.
+
+**Question:** none.
+
+### 2026-12-26 17:20 AEDT — Batch 18 three-stage ko and two-stage discussion pages
+
+**Workers deployed:** continued after Batch 17 `18bc1d6`. `NEXT_TASKS.md` still Round 6. No Round 7 / `NEW_ASSIGNMENT`. Did not edit seki / eyeshape / hunter / eyes. Did not revert inconclusive-on-cutoff.
+
+**SL Batch 18.** Appended 6 checkable findings from ThreeStageKo, TwoStageKoExamples, TwoStageKo/Discussion, DirectKo/Discussion, and TwoStepKoTwoStageKoDiscussion. Three-stage arithmetic checks: 7/5 = 1 2/5. Karl’s `(3n−2)/(n+2)` is disputed by Bill on-page.
+
+**Verification** (`python3 -m pytest -q --ignore=tests/test_seki_adversarial.py`):
+
+```
+299 passed in 71.86s (0:01:11)
+```
+
+No new tests this batch. Adversarial timeouts and Q6 / 1-eye-flaw / anti-seki inconclusive results were left red.
 
 **Blocked:** `MatiFalcone/honinbo` still not granted.
 

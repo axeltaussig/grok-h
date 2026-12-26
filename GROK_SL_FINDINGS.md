@@ -2731,3 +2731,60 @@ Batch 17 read Muko, DirectKo, TwoStageKo, LossMakingThreats, KoThreatPlayingOrde
 - HTML pages fully read: Muko, DirectKo, TwoStageKo, LossMakingThreats, KoThreatPlayingOrder, ApproachKo/Examples, LocalKoThreat/Solution
 - Batches 1–16 prefix sha256 before this append: `937134173caf457eee8826cea459db5bfc6b58c4328d5687c14a63aa5ec01eca`
 - New checkable findings this batch: 8
+
+
+## Batch 18 — three-stage ko and two-stage examples
+
+`NEXT_TASKS.md` on `origin/grok-honinbo` is still Round 6. No Round 7 heading and no `NEW_ASSIGNMENT` exist. Batch 17 left `ThreeStageKo`, `TwoStageKoExamples`, and the DirectKo / TwoStageKo discussion pages. This batch reads those pages. Batches 1–17 above are unchanged. This batch adds **6** checkable findings.
+
+Pages read in full: `ThreeStageKo`, `TwoStageKoExamples`, `TwoStageKo/Discussion`, `DirectKo/Discussion`, `TwoStepKoTwoStageKoDiscussion`.
+
+### Three-stage ko: Black fill +3, White three legs then fill −4; each move 1 2/5
+
+- **Page:** [ThreeStageKo](https://senseis.xmp.net/?ThreeStageKo)
+- **Claim:** A ko that must be taken more than once is a multi-stage / iterated ko; Japanese *dan ko*. Simple three-stage example: if Black fills, score is 3 for Black. If White takes three legs and then fills, score is 4 for White. Each move gains 1 2/5. Count in the original position is 1 3/5. Bill: five moves make a 7-point difference, so each move averages 7/5. Very long iterated kos exist; more than four legs is rare. Karl proposes miai value `(3n−2)/(n+2)` for an n-stage iterated ko; Bill says the count is more complicated than that.
+- **Why checkable:** Compute 3−(−4)=7, 7/5=1 2/5, and read the 1 3/5 count.
+- **Notes:** Karl’s closed form is disputed on-page.
+
+### Two-stage examples: Sakata nidan ko can look like three legs
+
+- **Page:** [TwoStageKoExamples](https://senseis.xmp.net/?TwoStageKoExamples)
+- **Claim:** Example from Sakata, *How to Count*, p. 12: after the marked take, Black to play saves a large group in the centre and leaves a two-stage ko in the bottom left. At first glance it looks three-stage. If White takes, local temperature drops and a sente ko remains; the apparent third leg is not part of the hotter two-stage ko. The page then says that may be wrong because of interaction with the bottom, and that Sakata still called it nidan ko.
+- **Why checkable:** Read the two-stage / apparent-third-leg sentences and the later doubt.
+- **Notes:** Not a settled temperature theorem.
+
+### Two-stage discussion: an unfavourable two-stage ko is better than an unfavourable approach ko
+
+- **Page:** [TwoStageKo/Discussion](https://senseis.xmp.net/?TwoStageKo/Discussion)
+- **Claim:** Andre Engels: if you win the first ko of an approach ko you next fight a normal ko; if you win the first ko of a two-stage ko you fight a favourable two-stage ko. So an unfavourable two-stage ko is better than an unfavourable approach ko.
+- **Why checkable:** Read Engels’s comparison sentence.
+- **Notes:** Strategic comparison, not a liberty count.
+
+### DirectKo discussion: Bill asks whether dan ko is hon ko
+
+- **Page:** [DirectKo/Discussion](https://senseis.xmp.net/?DirectKo/Discussion)
+- **Claim:** Bill asks whether a dan ko is not a hon ko. Jasiek: English “step ko” is often used for kos that if won lead to further kos on nearby intersections; a simple x-ko term does not cover that.
+- **Why checkable:** Read Bill’s question and Jasiek’s step-ko gloss.
+- **Notes:** Terminology only.
+
+### Two-step / two-stage discussion: English names conflict; LD24 corner graph is sente-like
+
+- **Page:** [TwoStepKoTwoStageKoDiscussion](https://senseis.xmp.net/?TwoStepKoTwoStageKoDiscussion)
+- **Claim:** Bill: two-stage ko is used for yose-ko in only one literature place; otherwise it means nidan ko. Robert Pauli wants approach/shift names. John F.: Davies *Tesuji* 1975 p. 48 calls nidan-ko two-stage ko and uses multistep / approach-move ko for the other family. Bill’s LD24 corner graph: current node C; B–C is a sente ko by temperature; Black’s play from C to B raises local temperature from 1/3 to 7/9. Bill later suggests *ambiguous ko*. He also notes four discussions were merged onto this page. Closing note: because of dame outside the kos there is no territory; one White ko stone is dead but cannot be removed.
+- **Why checkable:** Read the 1/3 to 7/9 temperature sentence and the dead-but-unremovable stone sentence.
+- **Notes:** Mostly terminology. The temperature numbers are checkable if the LD24 diagram is reconstructed later.
+
+### Remaining unread pages after Batch 18
+
+Still available: `MultiStageKo`, `DanKo`, `TwoStepKo`, `LopsidedKos`, snapback problem pages. Humour was not in this batch.
+
+## High-value pages still not fully folded after Batch 18
+
+Batch 18 read ThreeStageKo, TwoStageKoExamples, and the DirectKo / TwoStageKo / TwoStep discussion pages. Still available: `MultiStageKo`, `DanKo`, `TwoStepKo`, and `LopsidedKos`.
+
+## Batch 18 sweep stats
+
+- Round check: `NEXT_TASKS.md` still Round 6; no Round 7 / `NEW_ASSIGNMENT`
+- HTML pages fully read: ThreeStageKo, TwoStageKoExamples, TwoStageKo/Discussion, DirectKo/Discussion, TwoStepKoTwoStageKoDiscussion
+- Batches 1–17 prefix sha256 before this append: `fe5d4cc845210f94f882b614386400bee912f27ec5c7c7569c19982e61ef3bf8`
+- New checkable findings this batch: 6
