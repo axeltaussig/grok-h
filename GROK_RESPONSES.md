@@ -147,3 +147,50 @@ tests/test_hunter_types.py::test_negative_counts_rejected PASSED         [100%]
 **Blocked / needs a human:** `MatiFalcone/honinbo` is still not granted to the Cursor GitHub App.
 
 **Question:** none required to continue. Remaining thin items are individual notcher solution pages, `TwoSpaceNotchersNotFullyConnected`, full miai-value diagram catalogues, and `UnderTheStonesSacrificeShapeList`.
+
+### 2026-12-26 14:46 AEDT — Worker B (concurrent): topological life / false-eye edge cases
+
+**Workers deployed:** this instance is Worker B only. Worktree `/agent/worktrees/worker-b`. Did not do A, C, D, or Priority 0. Did not touch `seki.py`, `hunter_types.py`, `scoring.py`, or `GROK_SL_FINDINGS.md`. Allowed files: `exact_math/topology.py`, `tests/test_topology.py`, `GROK_RESPONSES.md`.
+
+**Context:** fetched `origin/grok-honinbo`. Sequential commit `9fa5ec1` already had a first-pass `topology.py` + 5 tests. Reviewed that against Landman’s iff-test and the Instant Eye Tester (including Peklak’s never-through-E correction), then rewrote both code files. Rebased onto later Worker A / Worker D commits before this push.
+
+**What was wrong in the sequential version (fixed):**
+- The “seki with false eyes” test reused the local false-eye fixture, where both testers say false. On the Sensei’s Library *Seki with false eyes* diagram the 3-of-4 test still says false, but the Instant Eye Tester path test says **real** (the surrounding stones connect without passing through the eye). That is the actual naive-test failure.
+- Two-headed dragon used a homemade 5×5 sketch. Tests now use SL Example 1 (each eye owns exactly 2 of 4 diagonals; naive false, path real; Landman alive) and the four-headed dragon (four corner eyes, naive false, path real).
+- No test proved Peklak’s correction. SL Instant Eye Tester “One real eye ???”: never-through-E → false; first-step-only ban → true (path leaves L and jumps E later).
+- Landman was board-wide: a one-eye group elsewhere made a two-eye group report not alive. Now evaluated per group (chains linked by shared 1-point eyes).
+
+**Done:**
+- `naive_diagonal_real_eye`: classic control 3 of 4 diagonals (edge/corner: every existing diagonal).
+- `instant_eye_real`: paths = solid connection or skip one empty; E forbidden for the whole path.
+- `topological_life`: Landman iff, per group; seki-life ignored (one seki eye is not topological life).
+
+**Verification** (`python3 -m pytest -v tests/test_topology.py`):
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /agent/worktrees/worker-b
+configfile: pyproject.toml
+collecting ... collected 12 items
+
+tests/test_topology.py::test_naive_and_path_agree_on_a_real_one_point_eye PASSED [  8%]
+tests/test_topology.py::test_naive_and_path_agree_on_a_local_false_eye PASSED [ 16%]
+tests/test_topology.py::test_two_headed_dragon_is_the_naive_diagonal_blind_spot PASSED [ 25%]
+tests/test_topology.py::test_four_headed_dragon_corner_eyes_fail_naive_and_pass_path PASSED [ 33%]
+tests/test_topology.py::test_seki_with_false_looking_eye_fails_naive_but_path_connects PASSED [ 41%]
+tests/test_topology.py::test_peklak_never_through_e_is_not_the_first_step_ban PASSED [ 50%]
+tests/test_topology.py::test_instant_eye_tester_two_real_eyes_diagram PASSED [ 58%]
+tests/test_topology.py::test_instant_eye_tester_one_real_eye_diagram PASSED [ 66%]
+tests/test_topology.py::test_single_one_point_eye_is_not_topological_life PASSED [ 75%]
+tests/test_topology.py::test_landman_is_per_group_not_board_wide PASSED  [ 83%]
+tests/test_topology.py::test_path_skip_one_empty_and_solid_connection PASSED [ 91%]
+tests/test_topology.py::test_path_is_symmetric_when_eye_is_always_forbidden PASSED [100%]
+
+============================== 12 passed in 0.06s ==============================
+```
+
+**Blocked:** none for this task.
+
+**Question:** none required to continue Worker B. Instant Eye Tester still assumes 1-point eyes only, matching the SL page; large eyespaces are out of scope.
