@@ -1158,3 +1158,266 @@ Batch 4 closed the Round 2 remainder. Batch 5 closed the Nakamura paper. Still a
 - SL capturing-race pages re-read for cross-check: 7
 - Formula 1 / Formula 2 agreement with SL `Δ ≥ F`: yes on the win test; no on the seki clause
 )
+
+## Batch 6 — Nakamura book pp. 181–184 recovered; remaining thin SL pages folded
+
+Worker J’s Batch 5 already read Nakamura’s PDF, but the standing task for this pass is an independent recovery of book pp. 181–184 and a fold of the Batch 5 remainder list. The PDF `/tmp/nakamura_paper/23nakamura.pdf` (20 pages, book pp. 177–196) was re-read for book pp. 181–184 (PDF pages 5–8) from `pdftotext -layout` and 200 dpi page renders. The remainder items were then read in the SL dump: `MiaiValuesList/Discussion`, `DoInferiorPlaysHaveValues`, the `?` cells on `TableOfNotchers` / `CriticalNotchers`, and `UnderTheStonesProblem1`–`11` with their solution subpages. Müller’s *Race to capture* (GPW ’99) was fetched from the Internet Archive because the Alberta URL now returns 404. Batches 1–5 above are unchanged.
+
+### Independent recovery of Nakamura book pp. 181–184
+
+- **Page:** Nakamura 2009, book pp. 181–184 = PDF pp. 5–8 of `/tmp/nakamura_paper/23nakamura.pdf`
+- **Claim:** The PDF contains the four book pages the repo extract dropped. Book p. 181 starts with the running header `COUNTING LIBERTIES IN GO CAPTURING RACES 181` and, after Figure 3, continues: “In order to obtain CGT expressions, we have to prune the useless moves explicitly in contrast to endgames and eyespace values.”
+- **Why checkable:** Confirm the PDF has 20 pages. `pdftotext -f 5 -l 5 -layout` starts with that header and contains the pruning sentence. The repo extract still jumps from the Figure 3(a)–(c) paragraph into the garbled Case 1 fragment `0, Black wins. If g < 0, White wins.`
+- **Notes:** Worker J’s Batch 5 already recorded the missing CGT core. This batch re-reads the same four pages from the page renders and records the diagram-level values that the extract cannot show.
+
+### Figure 3 diagrams: −4, {3 | 0}, and {4 | 0}
+
+- **Page:** Nakamura 2009, book p. 181, Figure 3(a)–(c)
+- **Claim:** Figure 3(a) is labelled **−4**. White’s essential block has three liberties; Black cannot fill White’s external liberty immediately, because that play puts Black’s attacking block in atari, White captures Black’s five stones, and White lives. Black must first protect the false-eye point. External-liberty scores are therefore ≥ the number of liberties of the essential block. Figure 3(b) is labelled **`{3 | 0}`**: White first → score 0; Black first → 3 liberties. Figure 3(c) is labelled **`{4 | 0}`**: Black first can connect two stones and the score becomes 4.
+- **Why checkable:** On the p. 181 render, read the three captions under Figure 3. Play 3(a) and count that capture needs 4 Black moves, not 3.
+- **Notes:** The Figure 3 prose is already in the repo extract. The three diagram labels are only on the PDF page.
+
+### Figure 4: one dame is `*`; Black’s one-liberty block prunes to 1; White’s to −1
+
+- **Page:** Nakamura 2009, book pp. 181–182, Figure 4(a)–(e)
+- **Claim:** Figure 4(a) has exactly one dame; the ordinary CGT value is `{0 | 0} = *`. Figure 4(b) is Black’s essential block with one liberty; Black’s option of reducing his own liberty is pruned. Figure 4(c), labelled “Ditto, pruned,” assigns **1** to the root. Figure 4(d)/(e) is White’s essential block; the pruned value is **−1**.
+- **Why checkable:** On the p. 182 render, confirm the five captions and the three root values `*`, `1`, and `−1`.
+- **Notes:** This is the printed instance of the reverse-CGT terminal rule. Batch 5 already recorded the same replacements from these pages.
+
+### Terminal-score sidebar: leaves are 0; temperature ≤ 1 prunes the defender
+
+- **Page:** Nakamura 2009, book p. 182, boxed “Process for Assigning Terminal Score”
+- **Claim:** (i) Play out all legal moves for both players until the essential block has no liberty. At present it does not matter whether the move is good or bad. **All the leaf nodes are zero.** In practice, count the number of liberties when they become plain liberties. (ii) From bottom to top: if the temperature of a node is **less than or equal to one**, prune the defender’s branch. If the resulting node is `{ | n}`, replace it by **`n+1`**; if `{-n | }`, replace it by **`-n-1`**. This replacement is **exactly contrary to conventional CGT**.
+- **Why checkable:** On the p. 182 render, read the two numbered steps and the two replacement arrows. Confirm the leaves are 0, not the later terminal integers.
+- **Notes:** The integers appear only after the bottom-to-top prune/replace pass. The first step leaves every leaf at 0.
+
+### Figure 5: three one-liberty positions all score 1
+
+- **Page:** Nakamura 2009, book p. 183, Figure 5
+- **Claim:** A number in parentheses is the temperature of the node. All three positions in Figure 5 have the same score of **1**, even if Black poses a threat to gain liberties at the bottom position. Top row: board with one Black stone and one liberty; unpruned tree `0(0)` with children 0 and 0; pruned value 1. Middle row: Black stone with a second-line neighbour; unpruned root `0(0)` whose left child is another `0(0)` with children 0 and 0; pruned value 1. Bottom row: two Black stones; unpruned root `0(0)` whose left child is `2(2)` with children **4** and **0**; pruned value 1.
+- **Why checkable:** On the p. 183 render, confirm the three pruned roots are all 1, and that only the bottom unpruned tree contains `2(2)` with children 4 and 0.
+- **Notes:** Figure 5 is on p. 183, not p. 182. The `2(2)` node is a child that pruning discards, after which the root is still 1.
+
+### Figure 6 is on p. 184: three −2 leaves plus −BIG
+
+- **Page:** Nakamura 2009, book p. 184, Figure 6, “The game tree of Figure 3(a).”
+- **Claim:** The root is **−4**. Black’s left branch is **−3** and ends at one **−2** board. White’s right branch is pruned (dotted) and the remaining leaves are **−2**, **−2**, and **−BIG**. The leaf multiset is therefore `−2, −2, −2, −BIG`. Batch 5 recorded the tree as ending at `−4 / −3 / −2 / −2 / −BIG`, which lists two −2 leaves. The page render shows three.
+- **Why checkable:** Open the p. 184 render and count the −2 captions under Figure 6. Confirm there are three, not two. Confirm Figure 6 is on p. 184, not p. 183.
+- **Notes:** −4 and −3 are internal node values, not leaves. This is a findings correction only.
+
+### SemGo winner, 1-ish incentive, and cooling by 2
+
+- **Page:** Nakamura 2009, book pp. 183–184, “Evaluation method”
+- **Claim:** The winner is the player who fills all the liberties of all of the opponent’s essential blocks in all summands. Suicidal moves are forbidden except for the last winning move. In endgames and eyespaces the smallest incentive is 0-ish and cooling by 1 (chilling) is the main tool. In SemGo the smallest incentive is **1-ish**, because the attacker always has a move to fill the opponent’s liberties one by one. Cooling by 1 makes SemGo 0-ish; another cooling by 1 gives the winner. Cooling by 2 is the most important technique for SemGo. The evaluation procedure assumes each summand is an external liberty region and that no shared liberty region exists. The value rounded up and down in Cases 2 and 3 is called the **adjustment value**.
+- **Why checkable:** The 1-ish sentence is the last line of p. 183. The cooling-by-2 sentence and the adjustment-value definition are the first paragraphs of p. 184, under Figure 6.
+- **Notes:** Batch 5 already stated the 1-ish / cooling-by-2 result. The page split matters because the repo extract drops both halves.
+
+### Evaluation Cases 1–3 on book p. 184
+
+- **Page:** Nakamura 2009, book p. 184, boxed “Evaluation Method of SemGo”
+- **Claim:** Let `G` be SemGo and `g` the game of `G` cooled by 2. Case 1, `g` an integer: `g > 0` Black wins; `g < 0` White wins; `g = 0` the first player wins. Case 2, `n < g < n+1` for integer `n`: Black first rounds `g` up to `n+1` and keeps the turn; White first rounds `g` down to `n` and keeps the turn; then apply Case 1. Case 3, `g <> n` (`g` not comparable to integer `n`): Black first rounds up to `n+1`; White first rounds down to **`n−1`**; then apply Case 1.
+- **Why checkable:** On the p. 184 render, confirm Case 3 White-first rounds down to `n − 1`. Both the repo extract and `pdftotext` of the PDF write that fragment as `n 1`, with the minus sign lost in the text layer.
+- **Notes:** Book p. 195 Formula 2 uses the attacker’s adjustment value of `Cool(G, 2)` instead of a simple liberty count. The printed `F` definition is unchanged.
+
+### Repo extract still omits the CGT core of pp. 181–184
+
+- **Page:** `docs/sources/nakamura-counting-liberties-capturing-races.txt` versus PDF pp. 5–8
+- **Claim:** The checked-in extract still lacks the pruning sentence, Figure 4, the terminal-score sidebar, Figure 5, Figure 6, the 1-ish / cooling-by-2 argument, and a clean Cases 1–3 block. Later extract hits for `cooling by 2`, `1-ish`, `adjustment value`, and `prune` belong to the examples section and the conclusion, not to pp. 181–184.
+- **Why checkable:** `rg -n 'temperature of a node|smallest incentive is 1-ish|Ditto, pruned|Process for Assigning' docs/sources/nakamura-counting-liberties-capturing-races.txt` returns no match. The same strings appear in `pdftotext -f 5 -l 8` of the PDF.
+- **Notes:** Allowed files for this worker exclude `docs/sources/`, so the extract was not patched.
+
+### MiaiValuesList/Discussion: button consistency, 6 / 7 / 6.5
+
+- **Page:** [MiaiValuesList/Discussion](https://senseis.xmp.net/?MiaiValuesList%2FDiscussion), opening button thread
+- **Claim:** Under area scoring a Japanese dame is worth 1; under territory scoring it is worth 0. Taking the button under area scoring is worth 0.5, so for consistency taking the button under territory scoring is worth **−0.5**. Worked example: Black plays the last dame, White takes the button, then two passes. Territory difference 6 in Black’s favour; area difference 7; after White takes the button the area difference before komi is **6.5**. If White loses 0.5 for taking the button under territory scoring, the territory difference before komi is also 6.5.
+- **Why checkable:** Read Bill’s two replies in the `-0.5` section and confirm the 6 / 7 / 6.5 arithmetic.
+- **Notes:** This is a scoring-convention check, not a hunter classification.
+
+### Two-stone capture is 1.00 and ambiguous; three-stone capture is 1.92 gote
+
+- **Page:** same discussion page, sections `1.00 or 0.92 ?` and `1.00`
+- **Claim:** Bill: capturing two stones “is a 1 point move, and it is ambiguous.” Capturing three stones “is gote. Capturing 3 stones, even when leaving a stone in atari, is bigger than capturing that stone back.” Calvin asked that a first-line double-gote hane be added to the 1.00 list; Bill: “Oversight corrected.”
+- **Why checkable:** The two-stone diagram is Black 1 capturing two White stones on the first line. The three-stone diagram is Black 1 capturing three White stones. Confirm Bill’s “ambiguous” and “gote” sentences.
+- **Notes:** Karl later computed 1.04 for the two-stone capture; the list entry under discussion remains 1.00 / ambiguous.
+
+### Capture that also removes a potential point: miai value −1, or 0-point sente
+
+- **Page:** same discussion page, “Capture and take away potential point”
+- **Claim:** After Black 1 captures, White `a` is a zero-point move if Black would otherwise connect. Bill: the marked points are miai, so the position can be given miai value **−1** (the same as a pair of dame), or treated as a **0 point sente for White**.
+- **Why checkable:** Confirm both bookkeeping sentences. The diagrams show Black 1 capturing, White 1 atari, and the two miai pairs.
+- **Notes:** Calvin had asked whether the position belonged in the 0.0 section.
+
+### The 1.06 crawl tree: D = −0.5, C = −1.25, B = −2.125, A = −1.0625
+
+- **Page:** same discussion page, section `1.06`
+- **Claim:** A visitor proposed 1.125. Bill’s tree is A over 0 and B; B over C and −3; C over D and −2; D over 0 and −1. “D is worth −0.5. C is worth −1.25. B is worth −2.125. A is worth −1.0625, and so the player who moves from A gains 1.0625.” The later note says Black’s leftover move is a corridor crawl worth 0.75, not a half-point move.
+- **Why checkable:** Recompute the four means from the printed leaves. Confirm A = −1.0625, which rounds to the 1.06 list entry.
+- **Notes:** The visitor’s 1.125 used a half-point leftover that Bill replaced with 0.75.
+
+### The 1.92 three-stone tree: Andre 1 11/12, Karl 2 − 1/48, general n − 13/12 + 2^(−n−1)
+
+- **Page:** same discussion page, section `1.92`
+- **Claim:** Andre’s local counts are 1 11/12 and 3 5/6; “the 1 11/12 is not the 1 11/12 in this diagram, but the difference between the 1 11/12 and the 3 5/6,” which rounds to 1.92. Karl computed 1.98 = 2 − 1/48 for three stones and 1.04 for two stones. Karl’s general values: 1/3 for one stone (simple ko), 25/24 for two stones, 2 − 1/48 for three stones, and `(n − 13/12 + 2^(−n−1))` for `n ≥ 3`. Bill: the 5 case has no further move; the 2 case is a ko threat.
+- **Why checkable:** Confirm Andre’s difference sentence, Karl’s 2 − 1/48, and the general formula. For `n = 3` the formula is `3 − 13/12 + 1/16 = 47/48 = 2 − 1/48`.
+- **Notes:** The list heading 1.92 is Andre’s two-decimal rounding of 1 11/12. Karl’s unrounded value is 1.9791….
+
+### Averaging and clipping: A = max(F, min(E, (D+E+F+G)/4))
+
+- **Page:** same discussion page, Andre / Karl / Bill averaging thread
+- **Claim:** Andre: in general the parent of `(A+B)/2` and `C` is `0.5 C + 0.25 (A+B)`, unless A is much larger than B, in which case the value is B (the lowest of the two). Bill’s four-leaf tree has D ≥ E ≥ F ≥ G and E ≥ A ≥ F. Karl restates the evaluation as `max(F, min(E, (D+E+F+G)/4))`. Bill: “Right, Karl,” subject to the restraints.
+- **Why checkable:** Confirm both displayed rules and Bill’s acceptance.
+- **Notes:** The clip stops a single extreme leaf from dominating the mean.
+
+### Count tree {1 | 0} versus chilled number {0 | 1}
+
+- **Page:** same discussion page, “Half point” tree
+- **Claim:** The regular count tree of the half-point position is `0.5` over `1` and `0`, written `{1 | 0}`. In chilled Go the same number is `{0 | 1}`. Bill: `{1 | 0}` and `{0 | 1}` are two different games. The second is the number 0.5. The first has mean 0.5 but is not a number. Trees follow Black = Left, White = Right.
+- **Why checkable:** Confirm both tree writings and Bill’s “two different games” sentence.
+- **Notes:** Mixing the count tree with the chilled tree is the error this section is correcting.
+
+### A 2/3-point sente: followers 2 19/24, 1 5/12, 1 1/6; reply while ambient temperature < 1 1/6
+
+- **Page:** same discussion page, “Gains 5/12 ?” / “Sente”
+- **Claim:** Robert first valued the play at 5/12. Bill: it is a **2/3 point sente**. Printed follower values: W1 = 2/3, B2 = 2 19/24, W3 = 1 5/12, B4 = 1 1/6. W3 is not sente; B4 only has to be hotter than W1. As long as White starts at an ambient temperature **less than 1 1/6**, Black should reply. Between that temperature and 2/3, White has the privilege of playing with sente in the original position. Final local temperature is 1/3.
+- **Why checkable:** Confirm the four follower values and the 1 1/6 threshold. The sente diagrams show White 1 / Black 2, then Black 4 / White 3.
+- **Notes:** Robert’s later trees recover 2/3 by cutting the branches whose temperature rises.
+
+### Bill’s pruning method: erase inconsistent means from the top, then rebuild upward
+
+- **Page:** same discussion page, worked tree after Robert’s top-down cuts
+- **Claim:** Bill starts from a gote-filled tree whose root is 1.3125 (1.3125) over 2.625 (1.375) and 0. He erases inconsistent means and temperatures from the top downward, rebuilds a consistent subtree, and simplifies to root **1.5 (1.5)** over **3 (1)** and **0**, with leaves **4** and **2**. Top-down cutting can require a backtrack when temperature drops; Bill finds it easier to erase first.
+- **Why checkable:** Follow the printed trees from 1.3125 (1.3125) to the simplified 1.5 (1.5) / 3 (1) / 0 / 4 / 2.
+- **Notes:** Values percolate up from the leaves. A parent mean must stay between its grandchildren.
+
+### Abe Dramatic Moments 3 − 1/12; temperature may rise until a stable follower
+
+- **Page:** same discussion page, Robert Pauli / Bill on Abe p. 68
+- **Claim:** Abe’s position is worth `2 + 11/12 = 3 − 1/12`. Robert’s naive tree shows temperature rising from 2/3 to 1. Method of multiples on eight copies, Black starting: `4×4 + 4×0 + 2×3 − 2×1 + 2 1/3 + 1 = 23 1/3 = 8 × (3 − 1/12)`. Bill: stop at a stable follower; the temperature rise is temporary. In sente it lasts until the final reply; in a reversal, until the final gote. A common reversal is the hanetsugi. Earlier on the same page Robert used `4 × 3 > 4 + 4 + 1 + 0` to check a sente follow-up.
+- **Why checkable:** Confirm the `3 − 1/12` identification, the eight-copy sum, and the hanetsugi sentence. The diagrams show an enclosed White group with point `a`, then White 1 / Black 2 inside.
+- **Notes:** The temporary rise is not a counter-example to chilling; the tree is cut at the stable follower.
+
+### DoInferiorPlaysHaveValues: Bill assigns the crawl no miai value; monkey jump is 4.42
+
+- **Page:** [DoInferiorPlaysHaveValues](https://senseis.xmp.net/?DoInferiorPlaysHaveValues)
+- **Claim:** The second-line crawl was presented as a 3-point play. Bill: it is not correct play; the monkey jump is. Values assume correct play by both sides. “Miai value, no.” If the crawl’s miai value were 3, the preventing play would also be 3, but the monkey jump is **4.42**. Charles attributed 3.71 to the crawl. Bill: “I do not attribute any miai value to the crawl.”
+- **Why checkable:** Confirm the 4.42 monkey-jump value and Bill’s refusal to assign the crawl a miai value.
+- **Notes:** The page opens by saying an inferior gote is worth whatever it gains. The worked crawl is later treated as a losing sente, not as a list entry.
+
+### Losing sente: 3-point or 1.42-point; comparison s <?> 2.92; tenuki is better still
+
+- **Page:** same page, “Losing sente”
+- **Claim:** After the crawl exchange Black has lost 1.42 on average: the crawl gained 3, the monkey jump would have taken 4.42. Bill first calls it a 3-point losing sente, then wonders whether it should be measured as a 1.42-point losing sente. Comparison using the value of sente `s`: `s − 1.42 <?> 4.42 − s`, which reduces to **`s <?> 2.92`**. The losing sente is better when `s > 2.92`. Tenuki is even better, gaining 2.92. Tenuki versus monkey jump: `s <?> 4.42 − s`, which reduces to **`s <?> 2.21`**. Compare the value of sente with half the miai value of a play.
+- **Why checkable:** Confirm both reductions and the tenuki sentence.
+- **Notes:** A losing sente can still be correct on a whole board. The page does not give the crawl a context-free miai value.
+
+### TableOfNotchers `?` cells: 125WN is underlined L; 215WW is underlined LD; 511WW `?LD`; 511WN `?L`
+
+- **Page:** [TableOfNotchers](https://senseis.xmp.net/?TableOfNotchers), [CriticalNotchers](https://senseis.xmp.net/?CriticalNotchers)
+- **Claim:** The Batch 5 remainder named `126WN`. The 1abWN table, row 2 column 5, is `<u>L</u>` plus a `?` span. That cell is **125WN**. The page prose says the old chart gave 125WN as LK and the current chart gives L. The dump’s `?` span has no surviving href. The 2abWW table, row 1 column 5, is underlined **LD** plus `?`; that cell is **215WW**. The later preformatted list prints `215WW LD` with no `?`. The 511 block prints `<u>511WW</u>? LD` and `<u>511WN</u>? L`. 223WN is `L` in the 222WN–223WN pre list, with no `?`.
+- **Why checkable:** In `tableofnotchers.html`, confirm 1abWN row 2 column 5, 2abWW row 1 column 5, the 511 pre block, and `223WN L`.
+- **Notes:** 126WN is not a queried cell. CriticalNotchers’ White-sente list still prints `125WN K`, which disagrees with the table’s L.
+
+### CriticalNotchers still heads 223WN with `?` / Alive; the White-sente list already says 223WN L
+
+- **Page:** [CriticalNotchers](https://senseis.xmp.net/?CriticalNotchers)
+- **Claim:** The critical two-space list prints `<u>223WN notcher</u>?: Alive. Anything weaker is unsettled.` The White-sente critical list later prints `223WN L` with no `?`. TableOfNotchers also prints `223WN L`. The remaining `?` on 223WN is therefore a heading annotation, not a table status.
+- **Why checkable:** Compare the 223WN heading, the White-sente list, and the table cell.
+- **Notes:** The same page still lists `125WN K` under White sente, against the table’s L.
+
+### Under the Stones Problem 1: Black to kill; first-line sequence, then the inside play
+
+- **Page:** [UnderTheStonesProblem1](https://senseis.xmp.net/?UnderTheStonesProblem1) and `/Solution`
+- **Claim:** Problem 1 is Black to kill. JamesA’s solution diagram plays Black 1 on the first line, White 2, Black 3–6. Part 2 is Black 1 inside the White shape. The problem page itself prints only the starting diagram and a Solution link.
+- **Why checkable:** Confirm the objective “Black to kill” and the two solution diagrams.
+- **Notes:** The solution page does not print a Failure caption. The killing line is the numbered first-line sequence.
+
+### Under the Stones Problem 2: Black to live; corner sequence; wrong point leaves no room for the throw-in
+
+- **Page:** [UnderTheStonesProblem2](https://senseis.xmp.net/?UnderTheStonesProblem2) and `/Solution`
+- **Claim:** Problem 2 is **Black to live**. JamesA’s first diagram is the corner sequence 1–8, with Black 1 on the first line and White 2 at the 1-1 point. Part 2 is Black 1 on the second line. A Failure diagram is printed. Dieter: Black 1 at the marked White stone is key to the under-the-stones tesuji; if Black plays the other point, Black has insufficient room for throwing in the recapturing stone.
+- **Why checkable:** Confirm “Black to live”, the Failure diagram, and Dieter’s room-for-throw-in sentence.
+- **Notes:** The printed failure is the wrong key point.
+
+### Under the Stones Problem 3: Black to live; JamesA’s line fails; Dieter’s two points may be inverted
+
+- **Page:** [UnderTheStonesProblem3](https://senseis.xmp.net/?UnderTheStonesProblem3) and `/Solution`
+- **Claim:** Problem 3 is Black to live, from a Go Seigen book. JamesA’s “Does this work?” line is followed by a Failure diagram: “W2 puts Black on the spot,” with points `a` and `b` marked. Dieter’s Var 1 notes `W4` at the circled point and `B5` at the squared point. “The order of B1 and B3 can be inverted.”
+- **Why checkable:** Confirm the Failure caption, the `a`/`b` failure diagram, and Dieter’s B1/B3 invertibility note.
+- **Notes:** The objective is life.
+
+### Under the Stones Problem 4: Black to play; the result is ko
+
+- **Page:** [UnderTheStonesProblem4](https://senseis.xmp.net/?UnderTheStonesProblem4) and `/Solution`
+- **Claim:** Problem 4 is Black to play. The solution opens “This is a ko.” After the ko-starting sequence, if a ko threat is answered, Black cannot kill by playing under the stones. Continuations 1 and 2 are printed. White is alive because of a second eye at `a`. Later diagrams cover a ko-threat reply and two reply variations; one variation makes `f` and `b` miai for White’s second eye.
+- **Why checkable:** Confirm the Ko caption, both continuations, and the second-eye-at-`a` sentence.
+- **Notes:** The printed result is a ko.
+
+### Under the Stones Problem 5: Black to play; Gokyo Seimyo; 11 at a; a and b miai
+
+- **Page:** [UnderTheStonesProblem5](https://senseis.xmp.net/?UnderTheStonesProblem5) and `/Solution`
+- **Claim:** Problem 5 is Black to play and appeared in the Gokyo Seimyo. The solution prints Diagrams 1–5, with Diagram 1 labelled “11 at a”, then Error / ko, then two Life? diagrams. unkx80: Black can play the two named points; then `a` and `b` are miai.
+- **Why checkable:** Confirm Diagram 1 runs through move 11 at `a`, and confirm the miai reply to the Life? question.
+- **Notes:** The page does not name the shape “bulky five.” The printed captions are Solution / Error / ko / Life?.
+
+### Under the Stones Problem 6: Black to play; result is ko, White taking first
+
+- **Page:** [UnderTheStonesProblem6](https://senseis.xmp.net/?UnderTheStonesProblem6) and `/Solution`
+- **Claim:** Problem 6 is Black to play; “What is the result?” Black 1 and Black 3 set up the under-the-stones tesuji. The throw-in at White 4 is also a tesuji and circumvents under the stones. “The solution is a ko, with White taking the ko first.” If White 4 descends, Black continues with the original plan; that variation is the standard under-the-stones end. Failure: if Black proceeds with the tesuji after that descent is omitted, White lives because Black cannot approach at `a`.
+- **Why checkable:** Confirm the ko / White-takes-first sentence, the throw-in diagram, and the Failure approach-at-`a` sentence.
+- **Notes:** The printed result is ko, with White taking the ko first.
+
+### Under the Stones Problem 7: Black to move and live; ko is not good enough
+
+- **Page:** [UnderTheStonesProblem7](https://senseis.xmp.net/?UnderTheStonesProblem7), `/Solution`, `/Attempts`
+- **Claim:** Problem 7 is Black to move and live. The setter: ko is not good enough. Solution Black 1 is the centre point under the Black chain. Easier part: after Black 3, `a` and `b` are miai. Harder part: if White 4 takes the other reply, Black 5 and Black 7 lead to the classical under-the-stones position; at the end `a` and the marked point are miai for life. Attempts record a ko line that costs Black four extra stones, and a later unconditional-life correction.
+- **Why checkable:** Confirm “Black to move and live”, “ko is not good enough”, Black 1 in the solution diagram, and the two miai endings.
+- **Notes:** The setter requires unconditional life.
+
+### Under the Stones Problem 8: White to kill; main line ataris seven Black stones
+
+- **Page:** [UnderTheStonesProblem8](https://senseis.xmp.net/?UnderTheStonesProblem8) and `/Solution`
+- **Claim:** Problem 8 is **White to kill**. The first main-line diagram is White 1 through White 7. The next diagram is White 1 atari: “W1 ataris seven black stones, capturing it.” A variation diagram is printed without commentary. Attempts: unkx80 did not refute Bill’s try, but found a more direct line.
+- **Why checkable:** Confirm “White to kill”, the seven-stone atari sentence, and the two main-line diagrams.
+- **Notes:** The printed objective is White to kill.
+
+### Under the Stones Problem 9: White to play; ten White stones captured; ko for life for Black
+
+- **Page:** [UnderTheStonesProblem9](https://senseis.xmp.net/?UnderTheStonesProblem9), `/Hint`, `/Solution`
+- **Claim:** Problem 9 is White to play, classical title 十王走马势. Hint: the 十 is both the number of Black stones and a hint; the under-the-stones listing is the other hint. Solution: White 1 jumps in. If Black connects, White connects and Black dies with a bent four in the corner. Black therefore cuts; White cuts; shortage of liberties forces Black to capture before atari; White 6 captures four Black stones. White continues donating stones; the last blow is a throw-in. The ending is a ko for life for Black. Ten White stones were captured in the main line.
+- **Why checkable:** Confirm White 1, the bent-four-if-connect branch, “W6 captures four Black stones,” the ten-stone count, and “ko for life for Black.”
+- **Notes:** The B2 bomber problem is Problem 12.
+
+### Under the Stones Problem 10: Black to play; comb is already alive; result is ko for life for White
+
+- **Page:** [UnderTheStonesProblem10](https://senseis.xmp.net/?UnderTheStonesProblem10) and `/Solution`
+- **Claim:** Problem 10 is Black to play. The comb formation is already alive, so the first move is obvious; the remaining question is the end result. Solution diagrams show Black 1 / White 2, then the continuation through Black 5. “The next move to spot is Black 3. This results in a ko for life for White. Apart from the solution sequence, all other Black moves don’t work at all.”
+- **Why checkable:** Confirm the comb sentence, Black 3, and “ko for life for White.”
+- **Notes:** The printed result is a ko for White’s life.
+
+### Under the Stones Problem 11: Black to play and live; recapture on the left eye and the right eye
+
+- **Page:** [UnderTheStonesProblem11](https://senseis.xmp.net/?UnderTheStonesProblem11), `/Solution`, `/Attempts`
+- **Claim:** Problem 11 is Black to play and live, Xuanxuan Qijing problem 260. Solution: Black 1 threatens an eye, White 2, Black 3 secures the eyes on both sides. Left eye: Black 4 recaptures at the marked point. Right eye: Black 4 recaptures at the other marked point. Failure: trying to secure the right eye directly with Black 1 or `a` lets White destroy the left eye. Attempts: another first move also works; if White tries to destroy the left eye, Black makes two eyes on the right.
+- **Why checkable:** Confirm “Black to play and live”, the B1–W2–B3 solution, both B4 recapture diagrams, and the direct-right-eye failure.
+- **Notes:** The first move chooses how the two eyes are secured.
+
+### Müller 1999 is on the Internet Archive; Alberta URL is 404; nine classes and Δ ≥ F
+
+- **Page:** Martin Müller, *Race to capture: Analyzing semeai in Go*, GPW ’99, 8 pages, dated September 10, 1999. Archive PDF `https://web.archive.org/web/20231117195829/http://webdocs.cs.ualberta.ca/~mmueller/ps/gpw99.pdf` returns 200. Live `https://sites.ualberta.ca/~mmueller/ps/gpw99.pdf` returns 404; `http://webdocs.cs.ualberta.ca/~mmueller/ps/gpw99.pdf` redirects there and also ends at 404.
+- **Claim:** Classes 0–8: 0 plain external/plain shared liberties, no eyes; 1 one essential block each, maybe one plain eye, opponent nonessential block in a nakade shape; 2 class 1 but eyes include unsettled nakade; 3 non-plain eyes and/or external liberties equivalent to a plain eye/liberty region; 4 general eyes and/or liberty regions; 5 additional unsafe blocks in liberty regions; 6 more than one essential block per player, forming a chain; 7 general semeai in a completely surrounded local game; 8 local area not completely surrounded by safe stones. Table 1 liberties for eye size 0–7: 0, 1, 2, 3, 5, 8, 12, 17. Liberty count `L = external + eye`. Shared liberties `S`. If both have an eye, `F = S`; if the defender has no eye, `F = S − 1`. Formula: attacker succeeds if **`Δ ≥ F`**. Figure 8 example: `L_B = 7`, `L_W = 11`, `S = 2`, White is attacker, `Δ = 4`, `F = 2`. `WinnerScore(player) = shared + ext(opp) + 2 × stones(opp) − DefensiveMoves(player)`. Figure 15: Black can make seki while White can live with 9 points against Black’s 5; game value `38 |∗| −4 | −45∗`, a 4-point double-sente. Snapback / oiotoshi / ishino-shita can make a first capture fail to secure the stones.
+- **Why checkable:** Fetch the archive PDF, confirm 8 pages, the nine class names, Table 1, `Δ ≥ F`, and Figure 15’s `38 |∗| −4 | −45∗`. Confirm both live Alberta URLs return 404. Confirm `docs/sources/` still has no Müller file.
+- **Notes:** Allowed files exclude `docs/sources/`, so the PDF was read and not added. Nakamura Formula 2 uses the attacker’s adjustment value of `Cool(G, 2)` instead of a simple liberty count; `F` stays.
+
+## High-value pages still not fully folded after Batch 6
+
+Batch 6 recovered Nakamura book pp. 181–184 from the PDF page renders and folded the Batch 5 remainder: `MiaiValuesList/Discussion`, `DoInferiorPlaysHaveValues`, `UnderTheStonesProblem1`–`11` solutions, the remaining `?` table cells, and Müller 1999. Still available: `UnderTheStonesProblem12` and its solution (B2 bomber / “bomber sacrifice”; outside the listed 1–11 range), plus the Problem 7/8/9/11 Attempts pages beyond the solution lines cited above. The `?` hrefs on `TableOfNotchers` did not survive the 2009 dump.
+
+## Batch 6 sweep stats
+
+- Nakamura PDF pages re-read for the dropped core: 4 (book pp. 181–184, PDF pp. 5–8), full-page renders plus layout text
+- Repo extract still missing those four pages’ CGT core: yes
+- SL pages fully read this batch: `MiaiValuesList/Discussion`, `DoInferiorPlaysHaveValues`, `TableOfNotchers`, `CriticalNotchers`, `UnderTheStonesProblem1`–`11` and their solution subpages
+- Müller 1999 pages read from archive renders: 8
+- Figure 6 leaf-count correction versus Batch 5: three −2 leaves, not two
+- `?` cell correction versus the Batch 5 remainder list: the queried 12-point WN cell is 125WN, not 126WN
+- Under the Stones objectives corrected versus a kill-only reading: Problems 2, 3, 7, 11 are life problems; Problem 8 is White to kill; Problem 9 is White to play

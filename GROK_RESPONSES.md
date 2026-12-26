@@ -616,3 +616,33 @@ OL=4 EL=0 eye_size=0 physical=4 outside_points=[(0, 1), (1, 1), (2, 0), (2, 1)] 
 **Blocked / needs a human:** `MatiFalcone/honinbo` is still not granted to the Cursor GitHub App. Müller’s *Race to capture* paper is cited by Nakamura and SL but is not in `docs/sources/`.
 
 **Question:** none required to continue Worker J. Optional later depth: Müller 1999 nine-class paper, if a copy can be placed in `docs/sources/`; leftover SL items listed at the end of Batch 5.
+
+### 2026-12-26 15:25 AEDT — Batch 6: Nakamura pp. 181–184 recovered; thin SL pages folded
+
+**Workers deployed:** standing-instruction continuation after Round 3 F/I/J. Worktree `/agent/worktrees/batch6`. Did not redo F/I/J. Allowed files: `GROK_SL_FINDINGS.md` (append Batch 6), `GROK_RESPONSES.md` (append this entry). Did not edit `hunter_types.py`, `seki.py`, `eyes.py`, `board_liberties.py`, `docs/sources/`, `NEXT_TASKS.md`, or earlier batches.
+
+**Round 4 check:** `NEXT_TASKS.md` on `origin/grok-honinbo` still lists only Round 3 Workers F, I, and J. No Round 4 assignment exists, so this pass continued research rather than inventing a new round.
+
+**Task:** Recover Nakamura book pp. 181–184 if a PDF exists, append Batch 6 with checkable findings, and fold remaining thin pages from Batch 5’s “High-value pages indexed but not fully folded yet” list.
+
+**Nakamura recovery:** Found `/tmp/nakamura_paper/23nakamura.pdf` (20 pages, book pp. 177–196). Book pp. 181–184 are PDF pp. 5–8. Read those four pages from 200 dpi renders and `pdftotext -layout`. The repo extract still jumps from the Figure 3 paragraph into a garbled Case 1 fragment. Recovered from the renders: Figure 3 labels `−4`, `{3|0}`, `{4|0}`; Figure 4 values `*`, `1`, `−1`; terminal-score sidebar (leaves 0; temperature ≤ 1 prunes the defender; `{ | n} → n+1`, `{-n | } → -n-1`); Figure 5 on p. 183 (three one-liberty positions all score 1); Figure 6 on p. 184 (leaf multiset `−2, −2, −2, −BIG`); 1-ish incentive and cooling by 2; Cases 1–3, with Case 3 White-first rounding down to `n−1`. Both the repo extract and `pdftotext` drop the minus in that `n−1`.
+
+**Thin SL pages folded:** `MiaiValuesList/Discussion` (button 6/7/6.5, 1.00 vs 1.92, −1 capture, 1.06 tree, 1.92 tree, averaging/clipping, `{1|0}` vs `{0|1}`, 2/3 sente, Bill’s top-down erase, Abe `3 − 1/12`); `DoInferiorPlaysHaveValues` (crawl has no miai value; monkey jump 4.42; losing-sente threshold `s <?> 2.92`); `TableOfNotchers` / `CriticalNotchers` `?` cells (queried 12-point WN cell is **125WN**, not 126WN; 215WW `LD?`; 511WW `?LD`; 511WN `?L`; 223WN table is `L` while the critical heading still has `?`); `UnderTheStonesProblem1`–`11` and solution subpages. Objectives: P1 Black to kill; P2/P3 Black to live; P4/P6 ko; P5 Black to play; P7 Black to move and live; P8 White to kill; P9 White to play; P10 Black to play; P11 Black to play and live.
+
+**Müller 1999:** Live Alberta URLs return 404. Archive PDF returned 200. Read all 8 page renders. Nine classes, Table 1, `Δ ≥ F`, Figure 8 example, WinnerScore, Figure 15 `38 |∗| −4 | −45∗`. PDF not added to `docs/sources/` (allowed files exclude that directory).
+
+**Appended:** Batch 6 with 35 checkable findings. Batches 1–5 left byte-identical.
+
+**Verification:**
+- `NEXT_TASKS.md`: Round 3 only; no Round 4 heading.
+- Nakamura PDF page count 20; p. 181 header and pruning sentence present; extract `rg` for `temperature of a node|smallest incentive is 1-ish|Ditto, pruned|Process for Assigning` returns no match.
+- Figure 6 render: three `−2` leaves plus `−BIG`; `−4` and `−3` are internal nodes.
+- `tableofnotchers.html` 1abWN row 2 column 5 is `<u>L</u>` plus `?` (125WN).
+- Under the Stones problem pages print the objectives listed above.
+- Müller archive PDF: 8 pages; live URLs 404.
+- `git diff --stat`: only `GROK_SL_FINDINGS.md` and this file.
+- No pytest: findings-only. No Python files changed.
+
+**Blocked / needs a human:** Müller 1999 is still absent from `docs/sources/`. The 2009 SL dump dropped the `?` hrefs on `TableOfNotchers`.
+
+**Question:** none required to continue. Optional later depth: `UnderTheStonesProblem12` and its solution; remaining Attempts pages for Problems 7/8/9/11.
