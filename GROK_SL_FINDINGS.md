@@ -2455,3 +2455,130 @@ Batch 14 read Liberty/Discussion and ShortageOfLiberties/Discussion and re-read 
 - HTML pages fully read: Liberty/Discussion, ShortageOfLiberties/Discussion, FormalDefinitionsOfEye re-read
 - Batches 1–13 prefix sha256 before this append: `f09c1a9461daca0015ed30f21dd52c3bc68cfcea0d5e5d90d4e7ad167680db04`
 - New checkable findings this batch: 3
+
+
+## Batch 15 — remaining glossary pages, Dots Go games, and diagram checks
+
+`NEXT_TASKS.md` on `origin/grok-honinbo` is Round 6. Round 6 Priority 0a/0b/0c already landed (`d35bebd` / `f7f382e`). No Round 7 heading and no `NEW_ASSIGNMENT` exist. Batch 14 left `DotsGoOngoingGame`, `DotsGoOngoingGame2`, `FalseEye/Discussion`, `Ko`, `KoThreat`, `Liberty`, and the Batch 3 notcher solution remainder. This batch reads those pages, the Dots Go ongoing-game subpages, and the Liberty / Ko supporting pages those glossary entries point at. Batches 1–14 above are unchanged. This batch adds **16** checkable findings.
+
+Pages read in full: `Liberty`, `LibertyIntroductory`, `LibertyTacticalSense`, `Ko`, `Ko/Discussion`, `KoIntroductory`, `KoRules`, `KoThreat`, `KoThreat/Discussion`, `FalseEye/Discussion`, `FalseEyes` (alias), `DotsGoOngoingGame`, `DotsGoOngoingGame2`, `DotsGoOngoingGame/Move83Discussion`, `DotsGoOngoingGame/Move93Discussion`, `DotsGoOngoingGame/Move94NetVariation`, `DotsGoOngoingGame/GameLosingMove`. Re-read with diagram PNGs: `DotsGo`. Notcher solution remainder: Batch 4 already read all 29 individual solution pages (`113WS` … `322WW`) plus `TwoSpaceNotchersNotFullyConnected`; this pass confirms those stems are already folded.
+
+### Liberty: two senses — adjacent empty, and plays required to capture
+
+- **Page:** [Liberty](https://senseis.xmp.net/?Liberty); aliases `Breath`, `BreathingSpace`, `Breaths`, `Liberties`
+- **Claim:** Sense 1 is an empty point adjacent to a stone or chain; in a legal position each chain has at least one such liberty; Japanese *dame*. Sense 2 is a play required to capture; that is the sense in which liberty count measures time to capture. Chinese 气 is as ambiguous as English *liberty*.
+- **Why checkable:** Read the two numbered senses and the four aliases.
+- **Notes:** `Board.group_and_liberties` counts sense 1. Batch 14 folded Liberty/Discussion.
+
+### Liberty introductory: corner 2, edge 3, centre 4; diagonal contact is not a liberty
+
+- **Page:** [LibertyIntroductory](https://senseis.xmp.net/?LibertyIntroductory)
+- **Claim:** A liberty is an empty north/south/east/west point. Diagrams: 2, 3, and 4 liberties. Diagonal adjacency does not give a liberty. One liberty is atari; the stone stays on the board until that last liberty is filled. Zero liberties is capture. A six-liberty chain and a nine-liberty chain are shown. Japanese *dame*; also *freedom* or *breathing space*.
+- **Why checkable:** Place one stone in the corner, on the edge, and in the centre of an empty board. Add a diagonal enemy stone and confirm the liberty count is unchanged.
+- **Notes:** Covered by `tests/test_board_liberty_capture_ko.py`.
+
+### Liberty tactical sense: dame count is a lower bound; seki has shared dame and no capturing move
+
+- **Page:** [LibertyTacticalSense](https://senseis.xmp.net/?LibertyTacticalSense)
+- **Claim:** The opponent must make at least as many moves to capture as the chain has dame. Example 1: 3 vs 3, first player wins. Example 2: both chains look like 2 dame but each needs 3 plays because of an approach / secondary liberty; filling dame first is auto-atari. Big-eye example: Black appears to have 4 liberties but actually has 5, same as White; first player wins. Moves to capture are normally one more than moves to atari, except mutual atari, seki, and approach ko. In the seki diagram the chains share two dame and there are **no** moves to capture; whoever approaches puts himself in atari.
+- **Why checkable:** Read the “at least as many moves” sentence, the 3 vs 3 / approach examples, and the seki “no moves to capture” sentence.
+- **Notes:** Matches the seki-with-pass model: both sides have fills, those fills lose.
+
+### Ko: one-stone capture-recapture; capture two recapture one is not ko
+
+- **Page:** [Ko](https://senseis.xmp.net/?Ko)
+- **Claim:** Without a ko rule, Black captures at `a` and White immediately recaptures at `b`, repeating forever. Ko rule: after a ko take, the opponent may not recapture immediately; a play elsewhere is a ko threat. Kos occur in the centre, on the side, and in the corner. A capture-and-recapture is ko only when **one stone is captured and one stone is recaptured**. Capture two, recapture one is not ko and is not forbidden. Superko forbids any repetition of a previous situation. The Ing ko rule is complicated. Pass is allowed as the “elsewhere” play only at the end of the game.
+- **Why checkable:** Play the one-stone cycle and the capture-two recapture-one cycle. Confirm the page’s one-stone restriction.
+- **Notes:** `Board.play` currently allows immediate ko recapture. That is recorded in tests as current behaviour, not as an implemented ko rule.
+
+### Ko discussion: Bill rejects a minimal side diagram that White can spoil by oiotoshi
+
+- **Page:** [Ko/Discussion](https://senseis.xmp.net/?Ko/Discussion)
+- **Claim:** Dieter: SL ko pages repeat themselves. Ben: beginners need a 9×9 step-by-step example. term100 asks why a side ko diagram was removed. Bill: that diagram is not a good ko example, because if Black captures, White prevents Black from winning the ko by oiotoshi. Adding stones can clarify; a minimal but wrong diagram does beginners a disservice.
+- **Why checkable:** Read Bill’s oiotoshi objection to the side diagram.
+- **Notes:** The main Ko page still prints side and corner diagrams.
+
+### Ko introductory: the capturing stone ends in atari
+
+- **Page:** [KoIntroductory](https://senseis.xmp.net/?KoIntroductory)
+- **Claim:** A ko is a position where a single stone in atari can be captured, but the capturing stone will end in atari as well. Without the ko rule the four-diagram cycle repeats forever. After Black captures, White is prohibited from recapturing on the immediately following turn. The same prohibition applies when White takes first. Marked “works in progress”; the impact-of-a-ko section is empty.
+- **Why checkable:** Read the atari-after-capture sentence and the four-diagram cycle.
+- **Notes:** Same rule as the main Ko page, shorter.
+
+### Ko rules: basic ko, positional vs situational superko, Ing fighting vs disturbing
+
+- **Page:** [KoRules](https://senseis.xmp.net/?KoRules)
+- **Claim:** Basic ko: if the opponent just caught a single stone, it is not allowed to immediately recapture only the stone just played. Triple ko is the famous longer loop. Superko forbids repeating a previous situation: positional superko bans repeating a board position; situational superko bans repeating a board position with the same player to move. Ing forbids the second repeated move of the loop and distinguishes disturbing kos from fighting kos. For ordinary ko all these rules agree. Andre Engels: in many thousands of games he never had a more complicated ko variant; the closest was a triple ko in another game at a small tournament.
+- **Why checkable:** Read the PSK / SSK distinction and the Ing fighting/disturbing sentence.
+- **Notes:** `detect_seki` still documents that it does not model superko.
+
+### Ko threat: answer-or-resolve sequence; play the smallest effective threat if you will win
+
+- **Page:** [KoThreat](https://senseis.xmp.net/?KoThreat); aliases `Kodate`, `KoThreats`
+- **Claim:** A ko threat is a move with a big follow-up, played after the opponent takes the ko. If the opponent answers, you may retake. If the opponent resolves the ko, you follow through and get compensation. Basic sequence: take, threat, answer, retake, … until someone ignores a threat, resolves the ko, and the other player follows up. Size is the potential gain if the threat is ignored. A threat smaller than the ko is sometimes called “not a ko threat.” Before the fight, count threats, create yours, remove the opponent’s, especially local and double threats. During the fight: if you have threats big enough that the opponent should answer, play the smallest one; otherwise play the biggest. Avoid loss-making threats. A threat that is not real is *mukou*. Local threats have absolute priority. Aliases treat *kouzai* / *koudate* as singular or plural.
+- **Why checkable:** Read the  (3n)/(3n+1) sequence and the smallest-effective / biggest-remaining rules.
+- **Notes:** Batch 12 folded UnremovableKoThreat. This is the main glossary page.
+
+### KoThreat discussion: largest-play-aside-from-the-ko is disputed; profit if ignored matters
+
+- **Page:** [KoThreat/Discussion](https://senseis.xmp.net/?KoThreat/Discussion)
+- **Claim:** tderz: a ko threat implies sente only because the opponent loses a move to resolve the ko; the same move need not be sente without the ko. Bill: a ko threat must produce a play that is the largest on the board aside from the ko; later he drops the sente wording. The right beginner question is whether the threat gains something if ignored. tderz: the follow-up is usually, not always, the largest play; local threats can be worth 0 or 1 point and still matter; loss-making threats can be correct in an all-dominating ko. Worked late-yose example: ko value 10, ahead by 3 if the ko is won; answering a 3-point threat can be wrong. Bill’s static counts: value V, number of own threats > V, same for the opponent.
+- **Why checkable:** Read Bill’s largest-play sentence, tderz’s “usually” amendment, and the 3-point-threat lesson.
+- **Notes:** Strategy dispute, not a liberty formula.
+
+### FalseEye discussion: filling a false eye is not oiotoshi if the stones are already dead
+
+- **Page:** [FalseEye/Discussion](https://senseis.xmp.net/?FalseEye/Discussion)
+- **Claim:** Proto: filling the false eye at `a` would be oiotoshi. Bill: no. Robert Pauli: only if the play at `b` is urgent. Bill: oiotoshi is related to connect-and-die. In the original diagram the Black stones are already dead, so connecting does not kill them. In the second diagram the stones are alive and may be captured if Black connects them; that connecting play is oiotoshi.
+- **Why checkable:** Read Bill’s “already dead / cannot die” sentence and the second-diagram connect-and-die sentence.
+- **Notes:** Batch 13 folded the FalseEye glossary page. `FalseEyes` is an alias of `FalseEye`.
+
+### Dots Go diagram re-read: 13×13 setup; centre 6 liberties confirmed; attack 3+2 not reproduced
+
+- **Page:** [DotsGo](https://senseis.xmp.net/?DotsGo)
+- **Claim:** Batch 13 recorded the text counts. The 2009 diagrams are a 13×13 balanced setup: empty when `(row+col)` is even, White on even rows, Black on odd rows; 85 empty, 42 stones each. A centre play connects to two setup stones and has 6 liberties, matching the page. Labelled counts also match: corner `a` gives 2 to both; Black `b` 3, White `b` 4; White `c` 3, Black `c` 4; either player 5 at `d`; Black `e` 6, White `e` 5; `f` is the reverse. White’s reply to a centre play does **not** reproduce “reduced the liberties for both stones to 3+2”: both groups keep 5 liberties and share 2.
+- **Why checkable:** Build the 13×13 setup, play the centre, count liberties, then play White on a marked liberty and recount.
+- **Notes:** `tests/test_dotsgo_setup_liberties.py` records the matching counts and the 5+5 attack result.
+
+### Dots Go Ongoing Game: Chinese rules; Black 187 vs White 174; territory 41 vs 28
+
+- **Page:** [DotsGoOngoingGame](https://senseis.xmp.net/?DotsGoOngoingGame)
+- **Claim:** Balanced setup; Chinese rules. End position moves 151–157: Black 187 zi, White 174 zi. The page says ignoring komi Black wins by 6.5 zi, or 13 moku. 187−174=13, and 187+174=361, so the area margin is 13; the printed 6.5 does not match “ignoring komi.” Prisoners: one each. MrTenuki: territory scoring would be White 28 moku, Black 41 moku. Bill guesses komi 3.5. blubb: initially empty points form a 10×10 rhombus of 181 points, similar to 13×14=182. Alex: 19×19 Dots Go is more like 13×13 regular Go. Warfreak2: a ko is impossible except maybe complicated under-the-stones play. unkx80: many territory-making moves are on the second line.
+- **Why checkable:** Read 187 / 174, 28 / 41, the 181 empty-point count, and the one-prisoner sentence.
+- **Notes:** 19×19 with empty on even `(row+col)` has 10²+9²=181 empty points, matching blubb.
+
+### Dots Go ongoing-game subpages: move 83 enables a later kill; move 94 does not save three stones; White 100 is the last losing move
+
+- **Page:** [Move83Discussion](https://senseis.xmp.net/?DotsGoOngoingGame/Move83Discussion), [Move93Discussion](https://senseis.xmp.net/?DotsGoOngoingGame/Move93Discussion), [Move94NetVariation](https://senseis.xmp.net/?DotsGoOngoingGame/Move94NetVariation), [GameLosingMove](https://senseis.xmp.net/?DotsGoOngoingGame/GameLosingMove)
+- **Claim:** unkx80: without the move-83 shape, the later kill of the whole Black group is impossible; if Black eyes the top, the same connection lets White destroy the bottom eye. Move 93 discussion: Bill’s reverse sente is 5 points by territory and 6 by area; White’s local count otherwise is 3 territory + 4 side − 1 stone in jeopardy = 8 if the reverse sente is played. Move 94: the ladder is broken, but after the continuation Black has 2 liberties and White has more than 2 on each side, so the three stones are not saved. Bill: White 100 was the last losing move; `a` instead holds Black’s left-half group to one eye and wins the semeai. unkx80: if Black 99 is correct, White should not play at `b`, because Black can then exchange 5 Black stones for 7 White stones.
+- **Why checkable:** Read the move-83 enabling sentence, Bill’s 5 / 6 point count, the 2-liberty continuation, and the White 100 / 5-for-7 sentences.
+- **Notes:** Game commentary, not a seki theorem. The Move93 URL stem in the dump is `dotsgoongoinggame-move93discussion`.
+
+### Dots Go Ongoing Game 2 stops after three moves
+
+- **Page:** [DotsGoOngoingGame2](https://senseis.xmp.net/?DotsGoOngoingGame2)
+- **Claim:** Tas proposes a second game so they can apply what the first game taught. Only moves 1–3 are recorded: Tas, ThorAvaTahr (“I haven't learnt yet”), Tas. No score, no seki claim, no liberty count.
+- **Why checkable:** Read the three-move stub.
+- **Notes:** Not a finished game record.
+
+### Notcher solution remainder was already folded in Batch 4
+
+- **Page:** individual notcher solution pages listed in Batch 4
+- **Claim:** The dump contains 29 individual solution pages from `113WSNotcher` through `322WWNotcher`, plus aliases `222WNNotcher`, `Notcher`, and `CriticalNotcher`. Batch 4 read those pages in full. Later remainder lists that still name “notcher solution pages” are stale.
+- **Why checkable:** Compare the dump stems with the Batch 4 page list.
+- **Notes:** No new notcher status is added here.
+
+### Remaining unread pages after Batch 15
+
+This batch folded the Batch 14 remainder except humour. Still available if a later pass wants more ko technique rather than glossary: `KoThreatsBasic`, `LocalKoThreat`, `Mukou`, `ApproachKo`, `Snapback`, `CaptureTwoRecaptureOne` if a dump stem exists, and `ThereAreNoKoThreatsInTheOpening`. Humour was not in this batch.
+
+## High-value pages still not fully folded after Batch 15
+
+Batch 15 read the Liberty / Ko / KoThreat glossary pages, FalseEye/Discussion, the two balanced Dots Go ongoing games, and re-checked the DotsGo diagrams. The Batch 3 notcher solution remainder was already folded in Batch 4. Still available: beginner and technique ko pages such as `KoThreatsBasic`, `LocalKoThreat`, `Mukou`, and `ApproachKo`.
+
+## Batch 15 sweep stats
+
+- Round check: `NEXT_TASKS.md` is Round 6; 0a/0b/0c already landed; no Round 7 / `NEW_ASSIGNMENT`
+- HTML pages fully read: Liberty, LibertyIntroductory, LibertyTacticalSense, Ko, Ko/Discussion, KoIntroductory, KoRules, KoThreat, KoThreat/Discussion, FalseEye/Discussion, FalseEyes, DotsGo re-read with diagrams, DotsGoOngoingGame and four subpages, DotsGoOngoingGame2
+- Batches 1–14 prefix sha256 before this append: `c3e190ec24a0af3bd0b692cb545e2bb27d1d7240373b2610da42e5f4d64dd451`
+- New checkable findings this batch: 16

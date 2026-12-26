@@ -1376,3 +1376,32 @@ Trust gate `tests/test_sl_no_eye_vs_no_eye.py` still 6/6. Classic board seki sti
 **Blocked:** `MatiFalcone/honinbo` is still not granted to the Cursor GitHub App. Hard 13×13 / large StrangeSekis boards still do not finish at default depth 16 inside 25s.
 
 **Question:** should a later round let the ruleset-split tests (1-eye-flaw, anti-seki, StrangeSekis 4c, moonshine) accept inconclusive as a finished ruleset-agnostic report? Those tests currently require one of seki / unsettled / black_win / white_win. Q6 should stay red until the search can prove seki without a cutoff.
+
+### 2026-12-26 17:12 AEDT — Batch 15 SL remainder and board / Dots Go / libgame tests
+
+**Workers deployed:** this instance continued after Round 6 0a/0b/0c. Checkout worktree from `origin/grok-honinbo` at `d35bebd`. `NEXT_TASKS.md` is still Round 6. No Round 7 heading and no `NEW_ASSIGNMENT`. Did not edit `seki.py`, `eyeshape_liberties.py`, `hunter_types.py`, or `eyes.py`. Did not revert inconclusive-on-cutoff. Did not treat cutoff as seki.
+
+**SL Batch 15.** Appended 16 checkable findings. Pages read: Liberty, LibertyIntroductory, LibertyTacticalSense, Ko, Ko/Discussion, KoIntroductory, KoRules, KoThreat, KoThreat/Discussion, FalseEye/Discussion, FalseEyes alias, DotsGoOngoingGame and four subpages, DotsGoOngoingGame2. DotsGo re-read against the 2009 diagram PNGs. Batch 3 notcher remainder was already folded in Batch 4.
+
+**Honest diagram checks:**
+- DotsGo 13×13 setup matches the labelled a–f liberty counts and the centre 6-liberty claim.
+- DotsGo “White’s attack reduces both stones to 3+2” does **not** reproduce. After Black centre and White on a marked liberty, both groups have 5 liberties and share 2.
+- DotsGoOngoingGame prints Black 187 zi, White 174 zi, then “ignoring komi, Black wins by 6.5 zi, or 13 moku.” 187−174=13, so the area margin is 13; the printed 6.5 does not match “ignoring komi.” Territory 41 vs 28 also differs by 13.
+
+**Board / ko finding:** `Board.play` does not implement the ko rule. Immediate recapture of a one-stone ko is legal and restores the board. Capture-two-recapture-one is also legal, which matches SL’s “not ko” rule. Tests record that current behaviour; they do not add a ko rule.
+
+**Tests added:** `tests/test_board_liberty_capture_ko.py`, `tests/test_dotsgo_setup_liberties.py`, `tests/test_libgame_pass_and_shared_fill.py` (21 tests).
+
+**Verification** (`python3 -m pytest -q --ignore=tests/test_seki_adversarial.py`):
+
+```
+288 passed in 69.92s (0:01:09)
+```
+
+Previous passing count excluding adversarial was 267. The 21 new tests are the difference. Trust gate `tests/test_sl_no_eye_vs_no_eye.py` still 6/6.
+
+Adversarial suite was not re-run. Remaining default-depth timeouts and the Q6 / 1-eye-flaw / anti-seki inconclusive results from 0a were left red. Cutoff is still inconclusive, not seki.
+
+**Blocked:** `MatiFalcone/honinbo` is still not granted to the Cursor GitHub App.
+
+**Question:** none required to continue remaining ko technique pages or more passing-module tests.
