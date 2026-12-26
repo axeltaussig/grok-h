@@ -5,11 +5,17 @@ equivalence of territory and area scoring*:
 
 - Typical **area** scoring counts eye points in seki (and the opponent's
   stone-point). Typical **territory** scoring does not.
+- Independently alive eyes still count under both rulesets. Only eyes
+  that belong to groups living in seki are split by the ruleset flag.
 - Equivalence theorem, three hypotheses: no handicap, no play after the
   opponent passed, **no sekis with eyes**. Then:
     White last move  ⇒  territory score = area score
     Black last move  ⇒  territory = area − 1
   (Black better under area, White under territory.)
+
+This module scores a settled board. Dead stones are assumed already
+removed. Identifying which empty points are seki eyes is life-and-death
+status and is supplied by the caller as `seki_eyes`.
 """
 
 from __future__ import annotations
@@ -34,6 +40,7 @@ class ScoreReport:
     white_territory: int
     black_seki_eyes: int
     white_seki_eyes: int
+    dame: int
     komi: float
     last_move: SideName | None
     notes: tuple[str, ...]
@@ -59,37 +66,50 @@ def count_stones(board: Board) -> tuple[int, int]:
     return black, white
 
 
+def _owner(colors: set[int]) -> int | None:
+    owned = colors - {EMPTY}
+    if owned == {BLACK}:
+        return BLACK
+    if owned == {WHITE}:
+        return WHITE
+    return None
+
+
 def territory_regions(
     board: Board,
     *,
     seki_eyes: Iterable[Point] = (),
-) -> tuple[int, int, int, int]:
-    """Owner-surrounded empty regions.
+) -> tuple[int, int, int, int, int]:
+    """Owner-surrounded empty regions, plus dame.
 
-    `seki_eyes` are 1-point (or larger) eyes belonging to groups in seki.
-    They are tallied separately so territory scoring can drop them while
-    area scoring still counts them.
+    `seki_eyes` are empty points of groups living in seki. They are
+    tallied separately so territory scoring can drop them while area
+    scoring still counts them. Dame (empty regions touching both colours,
+    or neither) never score under either ruleset.
     """
     seki = frozenset(seki_eyes)
     seen: set[Point] = set()
-    black_t = white_t = black_seki = white_seki = 0
+    black_t = white_t = black_seki = white_seki = dame = 0
     for point in board.points():
         if board.get(*point) != EMPTY or point in seen:
             continue
         region = empty_region(board, point)
         seen.update(region)
-        colors = surrounding_colors(board, region) - {EMPTY}
-        if colors == {BLACK}:
-            if region & seki:
+        owner = _owner(surrounding_colors(board, region))
+        if owner is None:
+            dame += len(region)
+            continue
+        is_seki_eye = bool(region & seki)
+        if owner == BLACK:
+            if is_seki_eye:
                 black_seki += len(region)
             else:
                 black_t += len(region)
-        elif colors == {WHITE}:
-            if region & seki:
-                white_seki += len(region)
-            else:
-                white_t += len(region)
-    return black_t, white_t, black_seki, white_seki
+        elif is_seki_eye:
+            white_seki += len(region)
+        else:
+            white_t += len(region)
+    return black_t, white_t, black_seki, white_seki, dame
 
 
 def score_board(
@@ -103,16 +123,20 @@ def score_board(
     black_prisoners: int = 0,
     white_prisoners: int = 0,
 ) -> ScoreReport:
+    if ruleset not in ("area", "territory"):
+        raise ValueError(f"unknown ruleset {ruleset!r}")
     black_stones, white_stones = count_stones(board)
-    black_t, white_t, black_seki, white_seki = territory_regions(
+    black_t, white_t, black_seki, white_seki, dame = territory_regions(
         board, seki_eyes=seki_eyes
     )
     notes: list[str] = []
     if ruleset == "area":
         # Area: stones + surrounded empty, including seki eyes.
+        # Prisoners do not add: captured stones are already off the board.
         black = black_stones + black_t + black_seki
         white = white_stones + white_t + white_seki + komi
         notes.append("area scoring counts seki eye points")
+        notes.append("area scoring counts living stones, including seki stones")
     else:
         # Territory: surrounded empty + prisoners; seki eyes are dame.
         # SL proof notation: territory result = Be+Wc-We-Bc.
@@ -135,6 +159,7 @@ def score_board(
         white_territory=white_t,
         black_seki_eyes=black_seki,
         white_seki_eyes=white_seki,
+        dame=dame,
         komi=komi,
         last_move=last_move,
         notes=tuple(notes),

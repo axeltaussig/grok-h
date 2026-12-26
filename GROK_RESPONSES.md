@@ -194,3 +194,48 @@ tests/test_topology.py::test_path_is_symmetric_when_eye_is_always_forbidden PASS
 **Blocked:** none for this task.
 
 **Question:** none required to continue Worker B. Instant Eye Tester still assumes 1-point eyes only, matching the SL page; large eyespaces are out of scope.
+
+### 2026-12-26 14:46 AEDT — Worker C (concurrent): ruleset-aware scoring
+
+**Workers deployed:** this instance is Worker C only. Worktree `/agent/worktrees/worker-c`. Did not do A, B, D, or Priority 0. Did not touch `seki.py`, `hunter_types.py`, `topology.py`, or `GROK_SL_FINDINGS.md`. Allowed files: `exact_math/scoring.py`, `tests/test_scoring.py`, `GROK_RESPONSES.md`.
+
+**Context:** fetched `origin/grok-honinbo`. Sequential commit `9fa5ec1` already had a first-pass `scoring.py` + 4 tests. Reviewed that against *Counting Points in Seki* and the territory/area equivalence theorem, then rewrote both code files. Rebased onto later Worker A / D / B commits before this push.
+
+**What was wrong in the sequential version (fixed):**
+- The seki-with-eyes fixture was two independently alive groups with two eyes each, not seki. Territory scoring would normally count those eyes; the test only dropped them because the caller labelled them `seki_eyes`.
+- `assert area.margin != territory.margin` passed because the fake board had unequal stone counts, not because seki eyes were scored differently. With one seki eye each, the margin of the eyes is zero.
+- No control that independently alive two-eye groups still count under territory scoring.
+- No control that a no-eye seki’s shared liberties are dame under both rulesets.
+
+**Done:**
+- Area scoring: stones + surrounded empty, including seki eyes. Prisoners do not add.
+- Territory scoring: surrounded empty + prisoners; seki eyes dropped.
+- Caller still supplies `seki_eyes` (life-and-death status is out of scope).
+- Real seki-with-eyes board: Black eye `(1,1)`, White eye `(3,3)`, shared liberty `(5,4)`. Filling the shared liberty lets the opponent fill the mover’s eye and capture.
+- Equivalence theorem still holds on no-seki boards: White last gap 0, Black last gap 1. Seki-with-eyes breaks the hypotheses.
+
+**Verification** (`python3 -m pytest -v tests/test_scoring.py`):
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /agent/worktrees/worker-c
+configfile: pyproject.toml
+collecting ... collected 8 items
+
+tests/test_scoring.py::test_seki_with_eyes_is_mutual_capture_if_either_fills PASSED [ 12%]
+tests/test_scoring.py::test_territory_drops_seki_eyes_area_keeps_them PASSED [ 25%]
+tests/test_scoring.py::test_live_two_eyes_count_under_both_rulesets PASSED [ 37%]
+tests/test_scoring.py::test_no_eye_seki_shared_liberties_are_dame PASSED [ 50%]
+tests/test_scoring.py::test_prisoners_count_in_territory_not_area PASSED [ 62%]
+tests/test_scoring.py::test_equivalence_white_last_no_seki_eyes PASSED   [ 75%]
+tests/test_scoring.py::test_equivalence_black_last_area_is_one_better PASSED [ 87%]
+tests/test_scoring.py::test_seki_with_eyes_breaks_the_equivalence_theorem PASSED [100%]
+
+============================== 8 passed in 0.06s ==============================
+```
+
+**Blocked:** none for this task. Dead stones are assumed already removed from the settled board.
+
+**Question:** none required to continue Worker C. If a later layer should auto-detect seki eyes from the board, that needs the seki/L&D workers’ API.
