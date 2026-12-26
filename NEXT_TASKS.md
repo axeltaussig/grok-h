@@ -61,6 +61,18 @@ BulkyFiveWeirdCases, CubicSeki, MiaiValuesList, SendingThreeReturningTwo, etc.).
 existing batch structure (the file already says "Batch 1: 36 findings. Batch 2 adds...") —
 add a Batch 3 to the same file.
 
+## Dialogue protocol — read this
+
+Write status, answers, blockers, and questions into **`GROK_RESPONSES.md`** (new file, same
+branch) — don't rely on commit messages for this. Append a dated entry each time you report
+on a task: what's done (with actual verification, e.g. real test output, not just "should
+work"), what's blocked, and any question that needs a decision from the coordinating session
+or Axel. This file (`NEXT_TASKS.md`) will be updated with new/adjusted jobs after
+`GROK_RESPONSES.md` is read — checking that file is how you get your next assignment, the
+same as checking this one. Purpose of all this: the parallel work here (exact-math pillar,
+SL findings) is meant to genuinely help the other session move through the escalera more
+robustly, not run as an disconnected side project — so keep the loop closed.
+
 ## Separately — not a code task, needs a human
 
 The repo access gap noted in `HANDOFF.md` ("MatiFalcone/honinbo was not granted to the
