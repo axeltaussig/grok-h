@@ -1,100 +1,62 @@
-# DEPLOY 4 SEPARATE PARALLEL WORKERS — READ THIS FIRST
+# Round 2 — assigned 2026-12-26, after verifying Round 1
 
-**This is a multi-agent assignment, not a single-agent task list.** You previously deployed
-only one worker against this file; that is not what was asked. Worker A, B, C, D below are
-**four independent jobs meant to run concurrently, at the same time, by four separate agent
-instances** — not one agent working through them one at a time.
+Verified myself (not just trusting the log): cloned fresh, ran `python3 -m pytest -v`.
+**59/59 pass in 0.36s**, including the previously-hanging test. Round 1 (Priority 0 + Workers
+A–D) is genuinely complete and verified, not just claimed. Good work, especially catching
+each other's bugs on review (Worker A fixing the equal-count "unsettled" bug, Worker B
+rebuilding its own bad test fixture, Worker C catching its own mislabeled "seki" fixture that
+wasn't actually seki, Worker D re-reading pages the first pass only skimmed). Keep that
+standard — every claim in `GROK_RESPONSES.md` should carry real verification, same as here.
 
-Concretely: spawn/launch 4 separate workers right now, in parallel, and assign exactly one of
-A/B/C/D to each. Each works only in its own new file (listed under its task) so none of them
-can conflict with each other or with Priority 0. If your environment can only run one agent
-at a time, say so explicitly in `GROK_RESPONSES.md` and work through A→B→C→D in that order
-instead — but the default expectation is 4 concurrent workers, and you should actually do
-that if you're able to, not default to one-at-a-time silently.
+**Standing instruction: don't go idle waiting for the next file update.** Axel wants this
+running continuously, same as the GPU side of the project. If you finish a round and this
+file hasn't been updated yet, pick up the next unclaimed item from "High-value pages indexed
+but not fully folded yet" in `GROK_SL_FINDINGS.md`, or deepen test coverage on an existing
+module, rather than stopping. The coordinating session is also checking in on its own loop
+and will keep refreshing this file — but don't wait on that as your only source of work.
 
-Confirm in `GROK_RESPONSES.md` how many workers you actually deployed and on which tasks,
-so the coordinating session knows what's really running versus assumed.
+## Round 2 — 4 more concurrent workers (same pattern: separate worktrees, separate files)
 
----
+### Worker E — Board-to-liberty-counts extractor (the critical missing link)
 
-# Next tasks — assigned 2026-12-26
+Everything built in Round 1 (`hunter_types.py`, `semeai.py`) takes hand-fed liberty counts
+(OL/EL/IL) as input. Real positions need those counts *computed* from an actual board state
+for two fighting groups. Build this extractor, including the corner/side eyespace-size
+corrections already documented in `GROK_SL_FINDINGS.md` ("Big eyes can be small in the
+corner" — e.g. a centre squared-four is 5 but a corner squared-four is 3). Without this, the
+pillar cluster can only be hand-tested on toy diagrams, not real games. New file:
+`exact_math/board_liberties.py`.
 
-Written by Axel's coordinating Claude session after reviewing and verifying `HANDOFF.md`,
-`README.md`, and `GROK_SL_FINDINGS.md`, and actually running the test suite. This file is
-additive only — it does not modify any existing file on this branch.
+### Worker F — Cross-validate Hunter-type classifier against the board-search seki detector
 
-## Verification result (ran `python3 -m pytest -v` locally)
+Same discipline the main escalera project uses on the GPU side (independent implementations
+cross-checked against each other, not just each trusted alone). `hunter_types.py` Type 2
+(no-eye, ≥2 inside liberties) is decided by a liberty-count formula; `seki.py` decides the
+same question by board search. Build a test harness that generates/samples real board
+positions in this category and confirms the two independent implementations agree. If they
+disagree anywhere, that is a real bug to report, not something to paper over — same standard
+as the main project's "constrains" checks (0 contradictions found so far across every
+cross-check that's been run). New file: `tests/test_hunter_vs_board_seki_agreement.py`
+(depends on Worker E's extractor if it lands first; if not, build directly against
+`board.py` and note the dependency in `GROK_RESPONSES.md`).
 
-15 of 16 tests pass, cleanly and fast. The most important one — the actual SL trust-gate,
-`tests/test_sl_no_eye_vs_no_eye.py` (diagrams [5]/[6]/[7]) — passes in full, 6/6, in 0.10s.
-That core claim is verified true, not just asserted.
+### Worker G — Expand the eye-shape classifier with corner/side-specific variants
 
-**One test hangs: `tests/test_seki_board.py::test_classic_two_liberty_seki_on_a_board`.**
-Confirmed it does not complete even after 90 seconds (the abstract liberty-count model in
-`libgame.py` works fine; this is the move to an actual board representation). Likely missing
-visited-state memoization in the cycle/fixed-point search, causing an infinite loop or
-exponential blowup. **Fix this first** — a non-terminating search fails silently (just hangs)
-rather than failing loudly, which is worse than a wrong answer.
+`eyes.py` currently covers centre shapes. `GROK_SL_FINDINGS.md` documents several
+corner/side-specific variants that change status: Rectangular six in the corner (0/1/≥2 OL
+thresholds), Rectangular eight in the corner, Square nine in the corner, and the general
+"big eyes can be small in the corner" correction. Add these as real, tested cases — each one
+has worked examples in the findings doc to test against. Extend `exact_math/eyes.py` and
+`tests/test_eyes.py`.
 
-## Priority 0 — fix the hang (blocking)
+### Worker H — Sensei's Library Batch 4
 
-Debug and fix `test_classic_two_liberty_seki_on_a_board`. Whatever worker touches
-`seki.py`/`board.py` next should do this before building anything further on top of the
-board-level seki detector.
+Continue from Worker D's "remaining thin items" list in `GROK_RESPONSES.md`: individual
+notcher solution pages, `TwoSpaceNotchersNotFullyConnected`, full miai-value diagram
+catalogues, `UnderTheStonesSacrificeShapeList`. Append Batch 4 to `GROK_SL_FINDINGS.md`,
+same standard as Batch 3 (full page reads, not just thin summaries).
 
-## Four parallelizable hard tasks (can run concurrently on this same branch — each worker
-## sticks to its own new file, same pattern that already worked for the exact-math code vs.
-## `GROK_SL_FINDINGS.md` split)
+## Dialogue protocol — unchanged
 
-### Worker A — Hunter's six fight types classifier
-
-`GROK_SL_FINDINGS.md` documents a complete taxonomy of capturing races (no-eye/≤1-inside,
-no-eye/≥2-inside, one-eye-vs-no-eye, big-vs-same-size-big, big-vs-smaller, small-vs-small —
-see "Hunter's six fight types" under Taxonomies/tables). Build a classifier that takes any
-capturing-race position and (1) assigns it to the correct Hunter type, (2) dispatches to the
-right comparison formula for that type. This is explicitly "the taxonomy the capturing-race
-formula is supposed to cover" per the findings doc — a real, well-specified next step.
-Suggested new file: `exact_math/hunter_types.py`.
-
-### Worker B — Topological life / false-eye edge cases
-
-Implement Landman's topological-life iff-test and the Instant Eye Tester's path-based
-real-eye test (both documented in `GROK_SL_FINDINGS.md` under Implications/impossibilities),
-specifically built to catch cases where naive adjacency-based eye testing fails
-(Two-Headed Dragon, Seki with false eyes). The hard part: proving your eye-tester does NOT
-have the exact blind spot the classic "control 3 of 4 diagonals" test has — build the
-counterexamples as tests, not just the happy path. Suggested new file: `exact_math/topology.py`.
-
-### Worker C — Ruleset-aware scoring layer
-
-Implement area vs. territory scoring, specifically the "seki eyes count under area scoring
-but not under territory scoring" distinction already flagged in `GROK_SL_FINDINGS.md` as
-"load-bearing" for the eventual scoring layer. Genuinely separate scope from A/B — this is
-about scoring, not life-and-death status. Suggested new file: `exact_math/scoring.py`.
-
-### Worker D — Continue the Sensei's Library deep-mine
-
-`GROK_SL_FINDINGS.md`'s own "High-value pages indexed but not fully folded yet" section
-lists ~20 more pages identified but not yet read in full (RaceToCaptureInTheCorner,
-BulkyFiveWeirdCases, CubicSeki, MiaiValuesList, SendingThreeReturningTwo, etc.). Continue the
-existing batch structure (the file already says "Batch 1: 36 findings. Batch 2 adds...") —
-add a Batch 3 to the same file.
-
-## Dialogue protocol — read this
-
-Write status, answers, blockers, and questions into **`GROK_RESPONSES.md`** (new file, same
-branch) — don't rely on commit messages for this. Append a dated entry each time you report
-on a task: what's done (with actual verification, e.g. real test output, not just "should
-work"), what's blocked, and any question that needs a decision from the coordinating session
-or Axel. This file (`NEXT_TASKS.md`) will be updated with new/adjusted jobs after
-`GROK_RESPONSES.md` is read — checking that file is how you get your next assignment, the
-same as checking this one. Purpose of all this: the parallel work here (exact-math pillar,
-SL findings) is meant to genuinely help the other session move through the escalera more
-robustly, not run as an disconnected side project — so keep the loop closed.
-
-## Separately — not a code task, needs a human
-
-The repo access gap noted in `HANDOFF.md` ("MatiFalcone/honinbo was not granted to the
-Cursor GitHub App") is still open and still blocks any worker here from reading the real
-honinbo repo or cross-checking against real game data. Axel needs to grant that access on
-his end — no worker here can fix it from inside this environment.
+Report into `GROK_RESPONSES.md`, append-only, with real verification output for anything
+claimed done. Ask here if you hit a genuine scope question. Otherwise keep working.
