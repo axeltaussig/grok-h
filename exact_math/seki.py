@@ -4,13 +4,21 @@ Seki is a strategic cycle / fixed point: both sides want the other to
 move first. Modelling it as "no good move exists" is wrong, and plain
 minimax without pass gets it wrong because the player to move is forced
 into a losing fill. This detector searches the local game graph with
-pass allowed, detects repeated positions, and treats a pass-pass rest
-point with both groups alive as seki.
+pass allowed, treats a pass-pass rest point with both groups alive as
+seki, and returns an explicit inconclusive / search_incomplete status
+when a depth, time, or cycle cutoff stops the search before that rest
+point is proved.
+
+Ruleset: this module does not model ruleset variation (Japanese 1989 /
+AGA / Tromp-Taylor / Ing / superko). Status is computed under a single
+ruleset-agnostic model.
 """
 
 from __future__ import annotations
 
+import time
 from dataclasses import dataclass
+from enum import Enum
 
 from exact_math.board import BLACK, OPPONENT, WHITE, Board, Point, neighbors
 from exact_math.libgame import (
@@ -19,19 +27,53 @@ from exact_math.libgame import (
     evaluate_forced,
     naive_no_pass_outcome,
     state_with_to_move,
-    terminal_outcome,
 )
+
+
+class SekiOutcome(str, Enum):
+    """Board-search status, including an incomplete-search verdict.
+
+    ``inconclusive`` / ``search_incomplete`` is distinct from seki,
+    unsettled, black_win, and white_win. Hitting a depth, time, or cycle
+    cutoff must never be reported as seki.
+    """
+
+    BLACK_WIN = "black_win"
+    WHITE_WIN = "white_win"
+    SEKI = "seki"
+    UNSETTLED = "unsettled"
+    INCONCLUSIVE = "inconclusive"
+    SEARCH_INCOMPLETE = "search_incomplete"
+
+
+INCONCLUSIVE = SekiOutcome.INCONCLUSIVE
+SEARCH_INCOMPLETE = SekiOutcome.SEARCH_INCOMPLETE
+
+
+def _is_incomplete(outcome: object) -> bool:
+    value = getattr(outcome, "value", outcome)
+    return value in {INCONCLUSIVE.value, SEARCH_INCOMPLETE.value}
 
 
 @dataclass(frozen=True)
 class SekiReport:
+    """Result of a seki check.
+
+    Does not model ruleset variation (Japanese 1989 / AGA / Tromp-Taylor /
+    Ing / superko). Status is computed under a single ruleset-agnostic
+    model. A depth, time, or cycle cutoff sets ``outcome`` to
+    ``inconclusive`` and ``search_incomplete`` to True; that verdict is
+    not seki.
+    """
+
     is_seki: bool
     unsettled: bool
-    outcome: Outcome
+    outcome: Outcome | SekiOutcome
     reason: str
     cycle_detected: bool
     fixed_point: bool
-    naive_minimax: Outcome | None = None
+    naive_minimax: Outcome | SekiOutcome | None = None
+    search_incomplete: bool = False
 
 
 def detect_seki_from_liberties(state: LibState) -> SekiReport:
@@ -102,8 +144,20 @@ def detect_seki(
     white_group: Point | None = None,
     to_move: str = "black",
     max_depth: int = 16,
+    max_seconds: float | None = None,
 ) -> SekiReport:
-    """Detect seki on a small board by searching with pass and repetition."""
+    """Detect seki on a small board by searching with pass and repetition.
+
+    Does not model ruleset variation (Japanese 1989 / AGA / Tromp-Taylor /
+    Ing / superko). Status is computed under a single ruleset-agnostic
+    model.
+
+    If the search hits its depth horizon, optional time limit, or a
+    cycle cutoff before a pass-pass rest point is proved, the report is
+    inconclusive / search_incomplete. That status is distinct from seki,
+    unsettled, black_win, and white_win. A cutoff is never reported as
+    seki.
+    """
     color = BLACK if to_move == "black" else WHITE
     black_seeds = (black_group,) if black_group is not None else _essential_seeds(board, BLACK)
     white_seeds = (white_group,) if white_group is not None else _essential_seeds(board, WHITE)
@@ -117,11 +171,27 @@ def detect_seki(
             False,
         )
 
-    searcher = _BoardSearch(board, black_seeds, white_seeds, max_depth)
+    searcher = _BoardSearch(
+        board, black_seeds, white_seeds, max_depth, max_seconds=max_seconds
+    )
     black_first = searcher.evaluate(board, BLACK, 0, frozenset())
     white_first = searcher.evaluate(board, WHITE, 0, frozenset())
     naive = searcher.naive(board, color, 0, frozenset())
 
+    if _is_incomplete(black_first) or _is_incomplete(white_first):
+        return SekiReport(
+            False,
+            False,
+            INCONCLUSIVE,
+            (
+                "search_incomplete: depth, time, or cycle cutoff reached "
+                "before a resolved seki, unsettled, or win verdict"
+            ),
+            searcher.saw_cycle,
+            False,
+            naive,
+            search_incomplete=True,
+        )
     if black_first == Outcome.BLACK_WIN and white_first == Outcome.WHITE_WIN:
         return SekiReport(
             False,
@@ -231,14 +301,29 @@ class _BoardSearch:
         black_seeds: tuple[Point, ...],
         white_seeds: tuple[Point, ...],
         max_depth: int,
+        max_seconds: float | None = None,
     ) -> None:
         self.root = root
         self.black_seeds = black_seeds
         self.white_seeds = white_seeds
         self.max_depth = max_depth
+        self.max_seconds = max_seconds
+        self.deadline = (
+            None if max_seconds is None else time.monotonic() + max_seconds
+        )
         self.saw_cycle = False
-        self.memo: dict[tuple, Outcome] = {}
-        self.naive_memo: dict[tuple, Outcome] = {}
+        self.saw_incomplete = False
+        self.memo: dict[tuple, Outcome | SekiOutcome] = {}
+        self.naive_memo: dict[tuple, Outcome | SekiOutcome] = {}
+
+    def _time_up(self) -> bool:
+        return self.deadline is not None and time.monotonic() >= self.deadline
+
+    def _cutoff(self, *, cycle: bool = False) -> SekiOutcome:
+        if cycle:
+            self.saw_cycle = True
+        self.saw_incomplete = True
+        return INCONCLUSIVE
 
     def evaluate(
         self,
@@ -246,7 +331,7 @@ class _BoardSearch:
         to_move: int,
         passes: int,
         path: frozenset[tuple],
-    ) -> Outcome:
+    ) -> Outcome | SekiOutcome:
         status = self._status(board)
         if status is not None:
             return status
@@ -256,16 +341,18 @@ class _BoardSearch:
         key = (board.key(), to_move, passes, remaining)
         path_key = (board.key(), to_move, passes)
         if path_key in path:
-            self.saw_cycle = True
-            return Outcome.SEKI
+            return self._cutoff(cycle=True)
         if key in self.memo:
             return self.memo[key]
-        if remaining <= 0:
-            self.memo[key] = Outcome.SEKI
-            return Outcome.SEKI
+        if remaining <= 0 or self._time_up():
+            cutoff = self._cutoff()
+            self.memo[key] = cutoff
+            return cutoff
 
         mover = to_move
-        best = Outcome.WHITE_WIN if mover == BLACK else Outcome.BLACK_WIN
+        best: Outcome | SekiOutcome = (
+            Outcome.WHITE_WIN if mover == BLACK else Outcome.BLACK_WIN
+        )
         best_rank = -1
         next_path = path | {path_key}
 
@@ -278,7 +365,7 @@ class _BoardSearch:
                 continue
             outcome = self.evaluate(nxt, OPPONENT[mover], 0, next_path)
             best, best_rank = self._better(best, best_rank, outcome, mover)
-            if best_rank == 2:
+            if best_rank == 3:
                 break
         self.memo[key] = best
         return best
@@ -289,16 +376,20 @@ class _BoardSearch:
         to_move: int,
         depth: int,
         path: frozenset[tuple],
-    ) -> Outcome:
+    ) -> Outcome | SekiOutcome:
         status = self._status(board)
         if status is not None:
             return status
         key = (board.key(), to_move, depth)
         path_key = (board.key(), to_move)
-        if path_key in path or depth >= self.max_depth:
-            self.saw_cycle = True
-            self.naive_memo[key] = Outcome.SEKI
-            return Outcome.SEKI
+        if path_key in path:
+            cutoff = self._cutoff(cycle=True)
+            self.naive_memo[key] = cutoff
+            return cutoff
+        if depth >= self.max_depth or self._time_up():
+            cutoff = self._cutoff()
+            self.naive_memo[key] = cutoff
+            return cutoff
         if key in self.naive_memo:
             return self.naive_memo[key]
         moves = self._local_moves(board, to_move)
@@ -313,16 +404,20 @@ class _BoardSearch:
                 continue
             outcomes.append(self.naive(nxt, OPPONENT[to_move], depth + 1, next_path))
         if not outcomes:
-            result = Outcome.SEKI
+            result: Outcome | SekiOutcome = Outcome.SEKI
         elif to_move == BLACK:
             if Outcome.BLACK_WIN in outcomes:
                 result = Outcome.BLACK_WIN
+            elif any(_is_incomplete(item) for item in outcomes):
+                result = INCONCLUSIVE
             elif Outcome.SEKI in outcomes:
                 result = Outcome.SEKI
             else:
                 result = Outcome.WHITE_WIN
         elif Outcome.WHITE_WIN in outcomes:
             result = Outcome.WHITE_WIN
+        elif any(_is_incomplete(item) for item in outcomes):
+            result = INCONCLUSIVE
         elif Outcome.SEKI in outcomes:
             result = Outcome.SEKI
         else:
@@ -391,18 +486,23 @@ class _BoardSearch:
 
     @staticmethod
     def _better(
-        best: Outcome,
+        best: Outcome | SekiOutcome,
         best_rank: int,
-        candidate: Outcome,
+        candidate: Outcome | SekiOutcome,
         mover: int,
-    ) -> tuple[Outcome, int]:
+    ) -> tuple[Outcome | SekiOutcome, int]:
         rank = 1
-        if candidate == Outcome.SEKI or candidate == Outcome.UNSETTLED:
+        if _is_incomplete(candidate):
+            # Unresolved fights rank above pass-pass seki. Otherwise a
+            # depth/cycle cutoff on the killing line is hidden by two
+            # passes and reported as seki. A cutoff is never seki.
+            rank = 2
+        elif candidate == Outcome.SEKI or candidate == Outcome.UNSETTLED:
             rank = 1
         elif mover == BLACK:
-            rank = 2 if candidate == Outcome.BLACK_WIN else 0
+            rank = 3 if candidate == Outcome.BLACK_WIN else 0
         else:
-            rank = 2 if candidate == Outcome.WHITE_WIN else 0
+            rank = 3 if candidate == Outcome.WHITE_WIN else 0
         if rank > best_rank:
             return candidate, rank
         return best, best_rank

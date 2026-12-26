@@ -407,11 +407,27 @@ def test_strange_1_either_or_death_is_not_seki():
     )
 
 
+def _assert_inconclusive(report: SekiReport, *, context: str) -> None:
+    outcome = getattr(report.outcome, "value", report.outcome)
+    incomplete = bool(getattr(report, "search_incomplete", False)) or outcome in {
+        "inconclusive",
+        "search_incomplete",
+    }
+    assert incomplete, (
+        f"{context}: expected inconclusive / search_incomplete, got {report}"
+    )
+    assert not report.is_seki, f"{context}: cutoff must not be reported as seki: {report}"
+    assert outcome not in {"seki", "unsettled", "black_win", "white_win"}, (
+        f"{context}: inconclusive must be distinct from settled statuses: {report}"
+    )
+
+
 def test_strange_1_shallow_search_wrongly_reports_seki():
-    """A finishing depth-7 search already returns seki on the either-or death."""
+    """A finishing depth-7 search must not call either-or death seki."""
     report = _detect(STRANGE_1_EITHER_OR_DEATH, max_depth=7)
-    assert not report.is_seki, (
-        f"depth-7 search finished and called either-or death seki: {report}"
+    _assert_inconclusive(
+        report,
+        context="StrangeSekis position 1 depth-7 search",
     )
 
 
@@ -469,10 +485,11 @@ def test_strange_5_retracted_asymmetric_position_is_not_seki():
 
 
 def test_strange_5_shallow_search_wrongly_reports_seki():
-    """A finishing depth-6 search already returns seki on the retracted position."""
+    """A finishing depth-6 search must not call the retracted position seki."""
     report = _detect(STRANGE_5_RETRACTED_6X6, max_depth=6)
-    assert not report.is_seki, (
-        f"depth-6 search finished and called the retracted position seki: {report}"
+    _assert_inconclusive(
+        report,
+        context="StrangeSekis position 5 depth-6 search",
     )
 
 

@@ -1305,3 +1305,74 @@ Worker L’s previous result was 20 failed / 6 passed. The extra pass is the Q1 
 **Blocked:** `MatiFalcone/honinbo` is still not granted to the Cursor GitHub App. Priority 0a and 0c were out of scope for this worker.
 
 **Question:** none required to continue 0b. After 0a lands, the adversarial suite should be re-run for the combined 0a+0b pass count.
+
+### 2026-12-26 17:05 AEDT — Round 6 Priority 0a + 0c: cutoff is inconclusive; ruleset note
+
+**Workers deployed:** this instance is Round 6 Priority 0a + 0c only. Checkout `/agent/repos/grok-h` on `grok-honinbo`. Did not do 0b. Did not edit `exact_math/eyeshape_liberties.py`. Rebased onto 0b `f7f382e` and kept that extractor plus its Q1 adversarial assertions.
+
+**Priority 0a — cutoff must never default to seki.** Done.
+- Depth horizon, optional time limit, and cycle/repetition cutoff now return `SekiOutcome.INCONCLUSIVE` (`"inconclusive"`), with `SekiReport.search_incomplete=True`. That status is distinct from seki, unsettled, black_win, and white_win.
+- Unresolved children rank above pass-pass seki, so a killing line that hits the horizon cannot be hidden by two passes and reported as seki. A proved win still ranks first. Classic two-liberty seki still resolves: fills are proved losses, pass-pass is stable.
+- StrangeSekis 1 depth-7 and StrangeSekis 5 depth-6 now finish as inconclusive, not seki. Those two tests were updated to require inconclusive / search_incomplete.
+
+**Priority 0c — documentation only.** `detect_seki` and `SekiReport` (and the module docstring) now state that the detector does not model Japanese 1989 / AGA / Tromp-Taylor / Ing / superko and uses a single ruleset-agnostic model. No multi-ruleset logic.
+
+**Of Worker L’s 20 previously-red adversarial tests:**
+- Now green (4): `test_detector_does_not_document_ruleset_non_modeling` (0c); `test_strange_1_shallow_search_wrongly_reports_seki` (0a); `test_strange_5_shallow_search_wrongly_reports_seki` (0a); `test_q1_eyeshape_extractor_finds_small_seki_eyes_not_open_board` (0b, already green on `f7f382e`).
+- Still legitimately red (16): default-depth timeouts at 25s on StrangeSekis 1/2a/2b/3/4a/4c/5, neighbour-shrink, bent fours, Q1 seki, Q2, Q3, Q4, Q5, Q7, moonshine. These are unfinished searches, not rewritten to look green.
+
+**Previously green controls that are now red, left red on purpose:**
+- `test_q6_outer_stones_alive_is_seki`: default depth 16 now finishes as inconclusive. The old seki verdict depended on treating unfinished search as seki.
+- `test_one_eye_flaw_is_ruleset_split_not_a_forced_life_status` and `test_anti_seki_is_japanese_1989_only`: both now finish as inconclusive because a cycle cutoff is no longer reported as seki. The tests still require one of the four settled outcomes.
+
+**Verification** (`python3 -m pytest -v tests/test_seki_adversarial.py --tb=line`):
+
+```
+============================= test session starts ==============================
+collected 26 items
+
+tests/test_seki_adversarial.py::test_classic_two_liberty_seki_still_detected PASSED
+tests/test_seki_adversarial.py::test_detector_api_has_no_ruleset_parameter PASSED
+tests/test_seki_adversarial.py::test_detector_does_not_document_ruleset_non_modeling PASSED
+tests/test_seki_adversarial.py::test_strange_1_either_or_death_is_not_seki FAILED
+tests/test_seki_adversarial.py::test_strange_1_shallow_search_wrongly_reports_seki PASSED
+tests/test_seki_adversarial.py::test_strange_2a_complete_seki FAILED
+tests/test_seki_adversarial.py::test_strange_2b_is_not_complete_seki FAILED
+tests/test_seki_adversarial.py::test_strange_3_many_groups_against_one_is_seki FAILED
+tests/test_seki_adversarial.py::test_strange_4a_obvious_four_group_seki FAILED
+tests/test_seki_adversarial.py::test_strange_4c_breakable_position_is_ruleset_split FAILED
+tests/test_seki_adversarial.py::test_strange_5_retracted_asymmetric_position_is_not_seki FAILED
+tests/test_seki_adversarial.py::test_strange_5_shallow_search_wrongly_reports_seki PASSED
+tests/test_seki_adversarial.py::test_strange_5_neighbour_shrink_starter_wins FAILED
+tests/test_seki_adversarial.py::test_strange_undead_bent_fours_claimed_seki FAILED
+tests/test_seki_adversarial.py::test_q1_seki_with_eyes_is_seki FAILED
+tests/test_seki_adversarial.py::test_q1_eyeshape_extractor_finds_small_seki_eyes_not_open_board PASSED
+tests/test_seki_adversarial.py::test_q2_hyperactive_seki_with_ko_is_seki_until_the_fight_starts FAILED
+tests/test_seki_adversarial.py::test_q3_one_eye_no_eye_one_eye_is_seki FAILED
+tests/test_seki_adversarial.py::test_q4_no_points_in_seki_is_still_seki FAILED
+tests/test_seki_adversarial.py::test_q5_dame_cycle_position_is_seki_under_rulesets_with_superko_or_territory_cost FAILED
+tests/test_seki_adversarial.py::test_q6_outer_stones_alive_is_seki FAILED
+tests/test_seki_adversarial.py::test_q7_white_lives_in_seki FAILED
+tests/test_seki_adversarial.py::test_one_eye_flaw_is_ruleset_split_not_a_forced_life_status FAILED
+tests/test_seki_adversarial.py::test_anti_seki_is_japanese_1989_only FAILED
+tests/test_seki_adversarial.py::test_moonshine_life_is_ruleset_split FAILED
+tests/test_seki_adversarial.py::test_q1_black_false_looking_eye_is_visible_to_eyeshape_extractor PASSED
+
+=================== 19 failed, 7 passed in 427.69s (0:07:07) ===================
+```
+
+0b’s suite was also 19 failed / 7 passed, with a different 7: Q6, 1-eye-flaw, and anti-seki were green then; ruleset documentation and the two shallow StrangeSekis tests are green now.
+
+Passing suite excluding the adversarial file (`python3 -m pytest -v --ignore=tests/test_seki_adversarial.py`):
+
+```
+============================= test session starts ==============================
+collected 267 items
+======================== 267 passed in 92.33s (0:01:32) ========================
+```
+
+Trust gate `tests/test_sl_no_eye_vs_no_eye.py` still 6/6. Classic board seki still detected.
+
+**Blocked:** `MatiFalcone/honinbo` is still not granted to the Cursor GitHub App. Hard 13×13 / large StrangeSekis boards still do not finish at default depth 16 inside 25s.
+
+**Question:** should a later round let the ruleset-split tests (1-eye-flaw, anti-seki, StrangeSekis 4c, moonshine) accept inconclusive as a finished ruleset-agnostic report? Those tests currently require one of seki / unsettled / black_win / white_win. Q6 should stay red until the search can prove seki without a cutoff.
