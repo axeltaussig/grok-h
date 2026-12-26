@@ -1487,3 +1487,23 @@ No new tests this batch. Adversarial timeouts and Q6 / 1-eye-flaw / anti-seki in
 **Blocked:** `MatiFalcone/honinbo` still not granted.
 
 **Question:** none.
+
+### 2026-12-26 17:26 AEDT — Batch 20 hanami ko, rogue ko, finding a ko, snapback workshop 0–16
+
+**Workers deployed:** continued after Batch 19 `8e1558f`. `NEXT_TASKS.md` still Round 6. No Round 7 / `NEW_ASSIGNMENT`. Did not edit seki / eyeshape / hunter / eyes. Did not revert inconclusive-on-cutoff. Did not implement a ko-recapture ban in `board.py`. Did not paper over adversarial timeouts.
+
+**SL Batch 20.** Appended 25 checkable findings from HanamiKo, HanamiKo/Discussion, FlowerViewingKo, PicnicKo, RogueKo, FindingAKo, SnapbackWorkshop, and Snapback Problems 0–16 with solutions. HalfPointKo was already folded in Batch 3 and was not re-counted. Problem 0 still has no surviving solution HTML; only the Attempts page remains. RogueKo records that *Mathematical Go* mentions rogue kos but does not define them. FindingAKo arithmetic: 5−4=1, and several such threats can exceed 10. Problem 15: Black owns 5 points. Problems 17–41 remain unread.
+
+**Tests added:** `tests/test_snapback_workshop_problems.py` (3). Problem 3: two throw-ins leave the large White group with one liberty. Problem 10: direct capture of three Black stones leaves three liberties; the snapback line retakes four and does not restore the board. These tests do not require a ko-recapture ban. `test_immediate_ko_recapture_is_legal_on_this_board` still documents that `Board.play` allows immediate ko recapture.
+
+**Verification** (`python3 -m pytest -q --ignore=tests/test_seki_adversarial.py`):
+
+```
+302 passed in 71.07s (0:01:11)
+```
+
+Previous passing count was 299. Adversarial timeouts and Q6 / 1-eye-flaw / anti-seki inconclusive results were left red.
+
+**Blocked:** `MatiFalcone/honinbo` still not granted.
+
+**Question:** none.

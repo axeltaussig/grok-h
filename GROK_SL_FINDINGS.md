@@ -2845,3 +2845,200 @@ Batch 19 read MultiStageKo, DanKo, TwoStepKo, KoTypes, and LopsidedKos. Still av
 - HTML pages fully read: MultiStageKo, IteratedKo, DanKo, TwoStepKo, KoTypes, LopsidedKos
 - Batches 1–18 prefix sha256 before this append: `866f9558e4501f9890b6833a50190542a76db5224ef35f2f68461d7509b021b0`
 - New checkable findings this batch: 6
+
+
+## Batch 20 — hanami ko, rogue ko, finding a ko, and snapback workshop 0–16
+
+`NEXT_TASKS.md` on `origin/grok-honinbo` is still Round 6. No Round 7 heading and no `NEW_ASSIGNMENT` exist. Batch 19 left `HanamiKo`, `RogueKo`, `FindingAKo`, and snapback problem pages. This batch reads those named ko pages plus Snapback Workshop problems 0–16. `HalfPointKo` was already folded in Batch 3 (miai 1/3) and is not re-counted. Batches 1–19 above are unchanged. This batch adds **25** checkable findings.
+
+Pages read in full: `HanamiKo`, `HanamiKo/Discussion`, aliases `FlowerViewingKo` and `PicnicKo`, `RogueKo`, `FindingAKo`, `SnapbackWorkshop`, `SnapbackProblem0` plus `/Attempts` (dump has no surviving solution page; the problem page still shows `/ Solution ?`), `SnapbackProblem1`–`16` and their solution subpages.
+
+### Hanami ko is unilaterally favourable; losing often costs only half a point
+
+- **Page:** [HanamiKo](https://senseis.xmp.net/?HanamiKo); aliases `FlowerViewingKo`, `PicnicKo`
+- **Claim:** Japanese *hanami ko* literally means flower-viewing ko. It is a unilaterally favourable ko fight: winning inflicts major damage, losing is only a tiny loss, often half a point. The gain is either the large follow-up from the ko, or more commonly the follow-up from a ko threat the opponent must ignore. Chinese 花见劫 / 看花劫 mean flower-viewing ko; 无忧劫 means ko with no worries. `FlowerViewingKo` and `PicnicKo` are alias pages of HanamiKo.
+- **Why checkable:** Read the half-point loss sentence and confirm both aliases.
+- **Notes:** KoTypes already listed hanami-ko as a positional-context class.
+
+### Hanami examples: two-stage hanami for Black; White can destroy Black’s corner
+
+- **Page:** [HanamiKo](https://senseis.xmp.net/?HanamiKo)
+- **Claim:** Example 1: after the marked exchange White would live, but the later sequence risks everything in a two-stage hanami ko for Black. Example 2: the marked White play starts a hanami ko for White. Even if Black wins the ko, the best he can do is connect. White, winning the ko, may capture at `a` and destroy Black’s corner. In this example White’s follow-up is relatively small; other hanami kos can be dozens of points or the life of major groups.
+- **Why checkable:** Read the two-stage sentence and the capture-at-`a` / destroy-the-corner sentence.
+- **Notes:** Example 2 is the lopsided-follow-up case later cited from LopsidedKos.
+
+### Hanami discussion: lopsidedness is real; history matters; safe +0 versus ko +30 / −5
+
+- **Page:** [HanamiKo/Discussion](https://senseis.xmp.net/?HanamiKo/Discussion)
+- **Claim:** Jasonred and eretan say a zero-sum game cannot have a picnic ko, because the total stake is the same for both sides. Bob Myers: lose the ko and the opponent makes a 50-point capture; win it and you only connect a half-point ko. Bill: one player has more at stake; looking only at the current local position, you can rarely call a ko a hanami ko — you have to know the history, typically a missed threat or a mistake. Bob McGuigan: if one side loses one point and the other a group, the heavy side must ignore a threat larger than the light side’s loss. Dieter: play safe and the local score is +0; start the ko and it is +30 or −5.
+- **Why checkable:** Read the 50-point / half-point comparison, Bill’s history sentence, and Dieter’s +0 / +30 / −5 numbers.
+- **Notes:** Terminology dispute, not a liberty count. Charles Matthews adds that theory and “playing for money” diverge.
+
+### Rogue ko: Mathematical Go names it but does not define it; approach-like with extra options
+
+- **Page:** [RogueKo](https://senseis.xmp.net/?RogueKo)
+- **Claim:** Rogue kos are mentioned in *Mathematical Go* but “are not defined (!)” on that citation. For the most part they act like approach kos with additional options. The worked example is Tsumego from Games 20.
+- **Why checkable:** Read the undefined footnote and the approach-kos-with-additional-options sentence.
+- **Notes:** KoTypes listed rogue among fight-nature classes.
+
+### Rogue example: White’s local threat makes Black’s approach save 1 point; sacrifice only if aji at `a` exceeds 1
+
+- **Page:** [RogueKo](https://senseis.xmp.net/?RogueKo)
+- **Claim:** Black usually prefers a bent-four corner shape to the outside approach, because that lets him take the second ko first. Here White’s local ko threat makes the approach better as a rule. White 1 throws in to stop the bent four and can use White 3 as a local threat for the later direct ko. Usual continuation: Black makes bent four, White takes; White 8 takes; Black plays 2-1; White throws in for the direct ko and uses the local threat at 6 to take first. Because of that local threat, Black’s sacrifice does not win the second-stage first take. Looking only at the corner, Black 1 eliminates White’s threat and is also an approach move; it saves 1 point locally no matter who wins the ko. Black should sacrifice only when the aji at `a` gains more than 1 point.
+- **Why checkable:** Read the saves-1-point sentence and the more-than-1-point aji sentence.
+- **Notes:** Bill Spight commentary on the Tsumego from Games 20 diagram.
+
+### Finding a ko: last resort for a dying group; live-in-ko is a third status
+
+- **Page:** [FindingAKo](https://senseis.xmp.net/?FindingAKo)
+- **Claim:** There is no reason to play a ko if you do not have to. If a group would die if left alone, turning it into a ko can make sense, unless a larger play exists elsewhere. Besides dead and alive, one must know which groups can “live in ko.” MortenPahle’s example: Black can force the White group to live or die through ko; Black must find the first ko threat after White `a`.
+- **Why checkable:** Read the live-in-ko sentence and the first-threat-after-White-`a` sentence.
+- **Notes:** Advanced strategy page on the KoFighting path.
+
+### Ko threat without playing the ko: 4-point reduction becomes 5, a 1-point gain; several times can exceed 10
+
+- **Page:** [FindingAKo](https://senseis.xmp.net/?FindingAKo)
+- **Claim:** ArnoHollosi: if well ahead in ko threats, force plays that may become ko. Instead of reducing territory by 4, start a ko that if won reduces by 12. If the opponent retreats to avoid the ko, the reduction is e.g. 5 rather than 4 — a gain of 1 without playing ko or spending threats. Several such threats across the board can yield 10 points or more. Thickness matters because a thick position leaves the opponent few ko threats.
+- **Why checkable:** Compute 5−4=1 and read the 12-point / 10-point sentences.
+- **Notes:** iopq’s game note: mistaking unconnected “two eyes” for life let the opponent wait for a big threat, start the ko, kill the group, and remove the biggest threat.
+
+### Snapback Workshop indexes problems 1–41 plus related exercises
+
+- **Page:** [SnapbackWorkshop](https://senseis.xmp.net/?SnapbackWorkshop)
+- **Claim:** A problem path ordered by difficulty so a deshi sees snapbacks always and far ahead. The thumbnail/text index runs 1 through 41, with 3a and 3b. Related items: Capturing Race Exercise 3, Beginner Exercises 16/41/63, Kyu Exercises 6/17/116, Double Snapback. Problem 0 exists as a workshop page with Prev SnapbackProblem3 / Next SnapbackProblem4, outside the 1–41 thumbnail list.
+- **Why checkable:** Count the 1–41 index and read the related-exercise list.
+- **Notes:** Problem 30 is an alias of CapturingRaceExercise12; problem 32 is an alias of RTGProblem10. Those two aliases were not re-solved here.
+
+### Snapback Problem 0: remove a liberty; defend and the group is snapback; connect and Black wins the race by one liberty
+
+- **Page:** [SnapbackProblem0](https://senseis.xmp.net/?SnapbackProblem0) and `/Attempts`
+- **Claim:** The dump problem page has a diagram and Attempts, and still shows `/ Solution ?` with no surviving solution HTML. Fernobob’s attempt: the marked play removes one of White’s liberties. If White defends, the next Black play catches the group in snapback. If White connects, Black wins the capturing race by one liberty.
+- **Why checkable:** Read the one-liberty capturing-race sentence on the Attempts page.
+- **Notes:** Incomplete dump page; the attempt is the only surviving prose.
+
+### Snapback Problem 1: taking the marked White stone lets White retake three; 1 is endgame gote
+
+- **Page:** [SnapbackProblem1](https://senseis.xmp.net/?SnapbackProblem1) and `/Solution`
+- **Claim:** Task: prove that the numbered play 1 is endgame gote. Solution: when Black takes the marked White stone, White immediately takes back the three Black stones, and Black has to defend at `a`. SAS: Black would rather play at `a` and leave the capture as a possible ko threat. unkx80: outside aji remains, such as Black `a` then `b` atari; Black shouldn’t play the small capture anyway.
+- **Why checkable:** Read the retake-three and defend-at-`a` sentences.
+- **Notes:** Advanced tesuji problem; first workshop item after the unnumbered 0.
+
+### Snapback Problem 2: Black 1 threatens the marked stones by snapback at `a` and destroys a potential eye there
+
+- **Page:** [SnapbackProblem2](https://senseis.xmp.net/?SnapbackProblem2) and `/Solution`
+- **Claim:** Black 1 threatens the marked White stones via a snapback starting at `a`. It also destroys a potential White eye at `a`. If White ignores and expands territory, Black wins the marked stones. White 4 is a mistake and the follow-up compounds it. The page then shows White’s best response.
+- **Why checkable:** Read the snapback-at-`a` and destroy-eye-at-`a` sentences.
+- **Notes:** Beginner problem.
+
+### Snapback Problem 3: Hikaru no Go double throw-in; White ends in atari
+
+- **Page:** [SnapbackProblem3](https://senseis.xmp.net/?SnapbackProblem3) and `/Solution`
+- **Claim:** Black first. The problem was shown by Umezawa Yukari in *Hikaru no Go*. Solution: Black throws in, White takes; Black throws in again, White must take or risk snapback at `a`. Tas: rather play the one at `b`? This is a double snapback. After the second take White is in atari.
+- **Why checkable:** Read the two throw-in sentences and the White-in-atari sentence. `tests/test_snapback_workshop_problems.py` plays the top-edge crop: throws at the shared point, White takes twice, and the large White group is left with one liberty.
+- **Notes:** Immediate recapture is legal on this board; the sequence is snapback/throw-in, not a ko-rule test.
+
+### Snapback Problem 4: corner is ko; White should play `a` before `c` so Black makes the first ko threat
+
+- **Page:** [SnapbackProblem4](https://senseis.xmp.net/?SnapbackProblem4) and `/Solution`
+- **Claim:** Status of the corner: ko. Scartol/HolIgor: Black’s first play threatens snapback at `a`; White connecting lets Black play `b` for a ko on the whole group. Bob Myers: White’s correct response is `a`, not `c`. After White `a`, Black `b`, White takes at `c`, and Black must make the first ko threat. If White plays `c` first, Black takes at `b` and White must make the first threat. UffeHellum: case 1, White starts a 30-point ko and later captures a 25-point ko while keeping the corner; case 2, White connects first and Black needs one extra 30-point threat.
+- **Why checkable:** Read Myers’s `a`-before-`c` sentence and the 30 / 25 point ko numbers.
+- **Notes:** Ko status is an SL reading. This batch does not add a board test that requires a ko-recapture ban.
+
+### Snapback Problem 5: if Black sets up the snapback first, White must win the ko to survive
+
+- **Page:** [SnapbackProblem5](https://senseis.xmp.net/?SnapbackProblem5) and `/Solution`
+- **Claim:** Black first; harder than Problem 4. Confused: if Black sets up the snapback first, White needs to win the ko to survive.
+- **Why checkable:** Read the win-the-ko-to-survive sentence.
+- **Notes:** Endgame / Xuanxuan Qijing path. Same ko-rule caveat as Problem 4.
+
+### Snapback Problem 6: yose; extending lets White descend and makes the later capture a snapback
+
+- **Page:** [SnapbackProblem6](https://senseis.xmp.net/?SnapbackProblem6) and `/Solution`
+- **Claim:** Yose, Black first. A wrong move still happens at high kyu. Klaus added two stones so the solution move is a good yose move. Scartol: if Black extends to `a`, White descends to `b`, and Black cannot take the marked White stone because White immediately snapbacks. Dieter: the diagram says yose, so White making two eyes is not the issue. Jasonred’s “side triangle” rule: never extend to `a` unless sacrificial or stones already sit on both `b` and `c`.
+- **Why checkable:** Read the extend-to-`a` / descend-to-`b` snapback sentence and Klaus’s two-stone note.
+- **Notes:** Intermediate endgame.
+
+### Snapback Problem 7: Black escapes; saving the marked stone leaves White unable to take at `d` because of snapback
+
+- **Page:** [SnapbackProblem7](https://senseis.xmp.net/?SnapbackProblem7) and `/Solution`
+- **Claim:** Black to escape. After Black’s first play White must take at `a` to save the marked stone, or run the two stones to `b`. White may also stretch to `c`. If White saves the marked stone, Black plays at `b`, and White cannot take at `d` because of a snapback. If White plays the other way, Black just takes White’s stone.
+- **Why checkable:** Read the cannot-take-at-`d` snapback sentence.
+- **Notes:** Beginner. Problem 8 refers back to this position.
+
+### Snapback Problem 8: the right edge of the diagram is not the board corner; White 4 at `a` fails as in Problem 7
+
+- **Page:** [SnapbackProblem8](https://senseis.xmp.net/?SnapbackProblem8) and `/Solution`
+- **Claim:** Black first. One line reduces to Snapback Problem 7. Charles: the right edge of the diagram is not the corner of the board; White’s fourth move depends on the outside. White 4 at `a` is a failure, as in Problem 7. White 4 at `b` needs a strong outside; `c` is riskier. unkx80: immediately capturing the Black stone is naive; if Black then connects, the Black group dies. Later summary: White can prevent Black escaping only with a strong outside position.
+- **Why checkable:** Read Charles’s not-the-corner sentence and the White-4-at-`a` failure sentence.
+- **Notes:** Intermediate. Outside assumptions are explicit.
+
+### Snapback Problem 9: White 2 is a mistake; Black captures; a snapback line is optional; White `a` can make an approach ko
+
+- **Page:** [SnapbackProblem9](https://senseis.xmp.net/?SnapbackProblem9) and `/Solution`
+- **Claim:** White 2 is a mistake; punish. Source: Dieter, Tsume Go from Games 17. Instead, White could try `a`, and after Black `b` set up a ko with `c`. That is an approach ko and difficult for White. White is eyeless if `b` is played instead of the marked point; Black throws in and gets an eye in the corner. Solution: Black captures; no snapback is required. Black 5 at 3. Because this is a snapback workshop, a snapback solution is also shown.
+- **Why checkable:** Read the approach-ko sentence and the no-need-for-snapbacks sentence.
+- **Notes:** Advanced. Capture here is ordinary, not a ko-rule fixture.
+
+### Snapback Problem 10: direct capture of three Black stones costs White 2 points versus the snapback line
+
+- **Page:** [SnapbackProblem10](https://senseis.xmp.net/?SnapbackProblem10) and `/Solution`
+- **Claim:** Beginner endgame. Correct sequence is not the first illustrated line; the next diagram is best for both. Wrong sequence: if White does not know snapback and directly captures the three Black stones, Black is better off by 2 points.
+- **Why checkable:** Read the better-off-by-2-points sentence. The test file plays the dump diagram: White’s immediate capture at the top takes three Black stones and leaves three liberties; the snapback line is White’s adjacent play, Black takes one, White retakes four. That recapture does not restore the board.
+- **Notes:** Snapback, not ko. No ko-rule assertion.
+
+### Snapback Problem 11: Black 5 at 3; the two legs are symmetric
+
+- **Page:** [SnapbackProblem11](https://senseis.xmp.net/?SnapbackProblem11) and `/Solution`
+- **Claim:** Black goes first. Solution diagram: Black 5 at 3. Which leg does White want to lose? unkx80: correct. ProtoDeuteric: both legs look equal. Tas: the shape is entirely symmetric, so it does not matter; in a real game the whole board would decide.
+- **Why checkable:** Read the Black-5-at-3 sentence and Tas’s symmetry sentence.
+- **Notes:** Beginner.
+
+### Snapback Problem 12: White is dead; the snapback throw-in saves Black; the other variation loses an eye-versus-no-eye semeai
+
+- **Page:** [SnapbackProblem12](https://senseis.xmp.net/?SnapbackProblem12) and `/Solution`
+- **Claim:** Save Black stones; corner variation. Scartol: Black’s move threatens the snapback throw-in at `a`. White cannot use the double-capture at `b`, because Black immediately takes and has room for the snapback. unkx80: White cannot recover the corner. abcd_z: White is dead; an attempt at `a` leads to snapback at `b`. HolIgor: the last-diagram variation fails. White captures and wins the semeai by an eye against no eye. If Black `a`, White captures with `b`; if Black `b`, White plays `c` and Black is still short of liberties.
+- **Why checkable:** Read the White-cannot-recover sentence and the eye-against-no-eye sentence.
+- **Notes:** Beginner.
+
+### Snapback Problem 13: White dies; the original `@ a` defence loses; a five-stone snapback still kills
+
+- **Page:** [SnapbackProblem13](https://senseis.xmp.net/?SnapbackProblem13) and `/Solution`
+- **Claim:** Black first. After Black’s first play, `a` or `b` kills White. Several “White lives” diagrams are marked as things that don’t work. The original solution had White at `a`, which loses. A later try to secure an eye still fails: Black ataris, White kills the Black stone, and the position returns to a basic snapback in which Black kills the five marked White stones at `a`. White’s other try is self-atari.
+- **Why checkable:** Read the five-marked-stones snapback sentence and the original-`@ a`-loses sentence.
+- **Notes:** Advanced.
+
+### Snapback Problem 14: Black cannot play the named point without snapback; White secures the ko by taking a stone
+
+- **Page:** [SnapbackProblem14](https://senseis.xmp.net/?SnapbackProblem14) and `/Solution`
+- **Claim:** Endgame; assume ko threats favour White. Dieter: this is why it is a snapback problem — Black cannot play the named point without being caught in a snapback. Dansc: White does not connect the ko, but secures it by taking a stone, a large gain for White. Another comment: White would like to play the ko point if the ko is favourable; Black can set up a very large ko.
+- **Why checkable:** Read Dieter’s cannot-play-without-snapback sentence and Dansc’s take-a-stone sentence.
+- **Notes:** Advanced. Ko-threat assumption is explicit; no board ko-rule test.
+
+### Snapback Problem 15: Black owns 5 points and need not defend the double atari
+
+- **Page:** [SnapbackProblem15](https://senseis.xmp.net/?SnapbackProblem15) and `/Solution`
+- **Claim:** Counting problem. Answer: Black owns 5 points of territory. Reason: Black does not need to defend at all. Even if White has filled every outside liberty, Black need not defend against the double atari at `a`. Illustration: White double atari, Black connects, White captures two Black stones, then the snapback. Territory count: cancel White’s two dead stones against Black’s two prisoners and 5 points remain.
+- **Why checkable:** Read the 5-point answer and the two-dead / two-prisoners cancellation.
+- **Notes:** Advanced. The dump diagram was read; this batch does not add a Problem 15 board test because the solution snapback crop was not replayed as a finished liberty proof.
+
+### Snapback Problem 16: White dies; the snapback of the circled stones does not save the group
+
+- **Page:** [SnapbackProblem16](https://senseis.xmp.net/?SnapbackProblem16) and `/Solution`
+- **Claim:** Determine the status of the White group. White dies a slow death. White 5 and 7 at 3, Black 6 at 1. Best resistance sets up a snapback to catch the marked stones, but after Black 4 White can snap back the circled stones and still is not saved. After the later Black play, White cannot set up another snapback because of the liberty at `a`. Playing 2 in 3 also fails: Black captures the marked stone, White tries a ko, Black declines and connects, and White has only one real eye. Capturing the two Black stones first makes White die even faster. Related: RTG Problem 20.
+- **Why checkable:** Read the snapback-will-not-save sentence and the one-real-eye sentence.
+- **Notes:** Advanced. UnderTheStones path also cites this problem.
+
+### Remaining unread pages after Batch 20
+
+Still available: Snapback Workshop problems 17–41 and their solution / attempts / discussion subpages; `DoubleSnapback`; `MoveOneSpaceFurtherWithSnapback`; `HalfPointKo` remains already folded. Humour was not in this batch. Problem 0 still has no surviving solution HTML.
+
+## High-value pages still not fully folded after Batch 20
+
+Batch 20 read HanamiKo, RogueKo, FindingAKo, SnapbackWorkshop, and Snapback Problems 0–16. Still available: Snapback Problems 17–41, `DoubleSnapback`, and `MoveOneSpaceFurtherWithSnapback`.
+
+## Batch 20 sweep stats
+
+- Round check: `NEXT_TASKS.md` still Round 6; no Round 7 / `NEW_ASSIGNMENT`
+- HTML pages fully read: HanamiKo, HanamiKo/Discussion, FlowerViewingKo, PicnicKo, RogueKo, FindingAKo, SnapbackWorkshop, SnapbackProblem0, SnapbackProblem0/Attempts, SnapbackProblem1–16 and solution subpages
+- Batches 1–19 prefix sha256 before this append: `945e44c1f24227f2163da15f31ad54ed359294deb4651692a73f7e560925898d`
+- New checkable findings this batch: 25
