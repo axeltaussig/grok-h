@@ -129,3 +129,21 @@ tests/test_hunter_types.py::test_negative_counts_rejected PASSED         [100%]
 **Blocked:** none for this task. Approach-move / fighting-liberty adjustments are assumed already folded into the OL/EL counts the caller passes in.
 
 **Question:** none required to continue Worker A. If later work should read a board position rather than liberty counts, that needs a shared API with the other workers.
+
+### 2026-12-26 14:44 AEDT — Worker D (concurrent): SL Batch 3 review and completion
+
+**Task:** `NEXT_TASKS.md` Worker D only. Did not do A, B, C, or Priority 0. Worktree: `/agent/worktrees/worker-d`. Allowed files: `GROK_SL_FINDINGS.md`, `GROK_RESPONSES.md`.
+
+**What I found:** Commit `9fa5ec1` already appended a first-pass Batch 3 (18 thin summaries) and claimed the thin list was folded. That pass left the Batch 2 remainder unread: remaining notcher classes (`OneSpaceNotchers`, `TwoSpaceNotchers`, `ThreeSpaceNotchers`, `CriticalNotchers`, `NotcherCode`). Several first-pass claims were incomplete against the source pages (walkie-talkie `a`-connect is dead, not merely reduced; under-the-stones lives by recapturing two White stones; entropy’s actual definition is `n ln n − ln c(n)`; dame-seki challenge later accepted Notochord’s position as matching the puzzle statement).
+
+**What I did:** Re-read every Batch 2 thin-list page in full from `/tmp/sl_mine/text/` and the CHM HTML, plus diagram PNGs for diagram-only pages (`NinePointEyePossibleSeki`, `TenPointEyePossibleSeki`, `RaceToCaptureInTheCorner`). Replaced Batch 3 in place with 34 checkable findings. Batches 1–2 body is byte-identical to `origin/grok-honinbo` before this commit. Added notcher-class rules (one-space: four die / seven live; two-space: five die / seven live / six unsettled; three-space: four die / six live / five unsettled), critical-notcher frontier, unsettled-eyeshape nakade ladder, temporary/false seki taxonomies, seki-with-eyes scoring boards, and StrangeSekis. Recorded the SL inconsistency `223WS` = LD in the table vs “alive” on TwoSpaceNotchers.
+
+**Verification:**
+- Batch 1–2 region (`## Already in exact-math work` through end of Double shortage) identical to `origin/grok-honinbo`.
+- Batch 3 heading count: 34 (`rg '^### '` inside the Batch 3 section).
+- Summary table updated: Batch 3 additions 34; new checkable findings 85.
+- No Python modules touched. No pytest run: this task is findings-only.
+
+**Blocked / needs a human:** `MatiFalcone/honinbo` is still not granted to the Cursor GitHub App.
+
+**Question:** none required to continue. Remaining thin items are individual notcher solution pages, `TwoSpaceNotchersNotFullyConnected`, full miai-value diagram catalogues, and `UnderTheStonesSacrificeShapeList`.

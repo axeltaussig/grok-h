@@ -10,7 +10,7 @@
 - Filename index of all stems; name-family filter (~350 high-value pages extracted to text via BeautifulSoup).
 - Content `rg` across the full HTML tree for: formula, theorem, if and only if, lemma, proof, necessary and sufficient, seki is (not) possible, fighting/approach liberty, fill outside, eyes win, four is five, meari, Benson, nakade libert, biggest known, exclusive libert, unconditional life, pass-fight, always/never dead/alive, eyespace value, library of eyes, corridor, cooling by 2, half-eye, antiseki, two-headed dragon, moonshine, thousand-year ko, semeai mnemonic, desirability, status abbreviation, race to capture, Hunter, Müller, Landman, Jasiek, and related L&D/semeai terms.
 - Pages **read in full** (not just grep hits): capturing-race family, eye-liberty family, Benson/pass-alive/topological life, nakade/killing-shapes/notchers, rectangular-six/eight / square-nine / bent-four / comb, seki taxonomy (enclosing/cutting/cubic/anti/false-eye/bulky-five/one-stone), ko anomalies (moonshine, 10k-year, double ko, superko, 1-eye-flaw), CGT eye/semeai pages, approach-move / fighting-liberty / exclusive/inside liberties, farmer's-hat half-eye, two-hanes, eyes-that-lose-liberties, fill-outside-first, four-die-six-live, smallest two-eye groups, biggest nakade, desirability hierarchy, L&D abbreviations, counting points in seki, Hunter book page, almost-fill, unsettled-three, instant eye tester, formal definitions of eye, Japanese L&D, territory/area proof, double shortage, sending-three-returning-two.
-- This file is updated in batches on `grok-honinbo`. Batch 1: 36 findings. Batch 2 adds Hunter types, almost-fill, corner 8/9, scoring theorem, static eye-tester, status iff, double damezumari. Batch 3 folds the previously thin pages listed at the bottom of Batch 2.
+- This file is updated in batches on `grok-honinbo`. Batch 1: 36 findings. Batch 2 adds Hunter types, almost-fill, corner 8/9, scoring theorem, static eye-tester, status iff, double damezumari. Batch 3 folds the previously thin pages listed at the bottom of Batch 2. Worker D re-read those pages in full (including diagram PNGs where the HTML is diagram-only) and completed the remaining notcher classes that Batch 2 left as titles only.
 
 ## Summary counts
 
@@ -21,8 +21,8 @@
 | Taxonomies / tables | 13 |
 | Implications / impossibilities | 21 |
 | Other formal structure | 8 |
-| Batch 3 additions | 18 |
-| **New checkable findings** | **69** |
+| Batch 3 additions | 34 |
+| **New checkable findings** | **85** |
 
 ---
 
@@ -423,142 +423,249 @@
 
 ## Batch 3 — previously thin pages, now read in full
 
+Worker D re-read every page on the Batch 2 thin list against `/tmp/sl_mine/text/` and the CHM HTML/diagrams. Entries below replace the first-pass Batch 3 summaries with checkable claims. Batches 1–2 are unchanged.
+
 ### Race to capture in the corner is Hunter type 3
 
 - **Page:** Race to capture in the corner — https://senseis.xmp.net/?RaceToCaptureInTheCorner
-- **Claim:** After the corner squeeze, connecting yields a **Hunter type 3** fight (eye vs no eye) with **no internal liberties**. Continuation 1: both sides have 3 exclusive liberties, White to play, White wins. Continuation 2 (squeeze first) is wrong: Black counts 1 eye liberty + internal liberty at `a` + approach liberties `b`,`c` = 4 vs White 3, so Black wins even if White starts, provided Black answers.
-- **Why checkable:** Count exclusive / approach liberties on the two continuation diagrams and apply the type-3 comparison `OL+EL+IL` vs `OL`.
-- **Notes:** Corner approach liberties are load-bearing; a plain dame count undercounts Black in continuation 2.
+- **Claim:** Japanese *sekitou shibori* (stone-pagoda squeeze). After White’s throw-in sequence, Black connecting yields a **Hunter type 3** fight (eye vs no eye) with **no internal liberties**. Continuation 1 (connect): both sides have **3 exclusive liberties**, White to play, White wins. Continuation 2 (squeeze first) is the wrong tesuji: Black then has 1 exclusive eye liberty + internal liberty at `a` + approach liberties `b`,`c` = **4**, White has the three circled liberties = **3**, so Black wins even if White starts, provided Black answers.
+- **Why checkable:** Diagrams on-page. Continuation 1: White 1–3 then Black connect at `a`; count exclusive liberties and apply type-3 `OL+EL+IL` vs `OL`. Continuation 2: after the squeeze, count `a,b,c` as Black liberties.
+- **Notes:** Corner approach liberties are load-bearing; a plain dame count undercounts Black in continuation 2. Alias: TwoStoneCornerSqueeze. Related: TwoStoneEdgeSqueeze.
 
 ### Cubic seki generator
 
 - **Page:** Cubic Seki — https://senseis.xmp.net/?CubicSeki
-- **Claim:** Smallest listed cubic seki: 8×10 board, 34 stones each, **3 liberties each**, no 2×2 block. Edge-free variant: 8×12, 42 stones each, 3 liberties. Generator: duplicate the two rows and two columns framing the 2×2 centre; for `i = 0,1,2,…` the board is `(12+2i)×(12+2i)`, stones each `66+18i+2i²`, liberties each `3+3i`. Eight groups, twelve shared-liberty edges.
-- **Why checkable:** Instantiate `i=0` and count stones/liberties; the topology is a cube (or octahedron dual).
-- **Notes:** Pauli: under territory scoring nobody gains by starting; at `i=0,1` starting is disadvantageous.
+- **Claim:** Topology is a cube: **8 groups** (vertices) joined by **12 shared-liberty edges** (Fearnley: equivalently the octahedron dual). Smallest listed: **8×10**, 34 stones each, **3 liberties each**, no 2×2 block. Edge-free variant: **8×12**, 42 stones each, 3 liberties. “Nicest”: two **10×10** diagrams, 44 stones each, 3 liberties. Generator: duplicate the two rows and two columns framing the 2×2 centre; for `i = 0,1,2,…` the board is `(12+2i)×(12+2i)`, stones each `66+18i+2i²`, liberties each `3+3i`.
+- **Why checkable:** Instantiate `i=0` → 12×12, 66 stones each, 3 liberties; `i=1` → 14×14, 86 stones, 6 liberties; `i=2` → 16×16, 110 stones, 9 liberties. Count groups and shared-liberty edges.
+- **Notes:** Pauli: under territory scoring nobody gains by starting; at `i=0,1` starting is disadvantageous. From `i=2` he conjectures (no proof) that attacking the weakest opposing group without touching the second-to-last shared liberty captures nobody.
 
 ### Sending three returning two is a cycle of five
 
 - **Page:** Sending three returning two — https://senseis.xmp.net/?SendingThreeReturningTwo
-- **Claim:** The capturing sequence returns to the start after **five plays**. Ruleset split: AGA / New Zealand situational superko allows the repeat (player to move differs); Ing treats it as disturbing ko; Japanese endgame leaves dame so dead stones in seki are not removed. Under Spight Japanese-style rules the encore has no ko ban, so White can take.
-- **Why checkable:** Play the three-stone send and two returns; compare the fifth position to the first.
-- **Notes:** Related to moonshine life. Superko commentary on the page is itself disputed.
+- **Claim:** The capturing sequence returns to the start after **five plays**. If White plays `a` instead, Black can make seki and White loses. After the cycle White has no useful local move; passing lets Black pass. Repeating the cycle costs White a point each time until White is forced to pass. Ruleset split: **AGA / New Zealand situational superko** allows the repeat (player to move differs); **Ing** treats it as disturbing ko; **Japanese** endgame leaves two dame so dead stones in seki are not removed (Bill: White ahead by 4 plus komi if scored that way); **Spight Japanese-style** encore has no ko ban, so White can take.
+- **Why checkable:** Play the three-stone send and two returns; compare the fifth position to the first. Then score under each named ruleset.
+- **Notes:** Related to moonshine life. Superko commentary on the page is itself disputed. Black never has time to play `a`, because he must force the cycle or lose the fight.
 
 ### Miai values are territory-scored rationals
 
-- **Page:** Miai values list — https://senseis.xmp.net/?MiaiValuesList
-- **Claim:** Listed miai values are territory scores (Black positive). Area scoring typically **adds one**, except some sekis and kos. A dame is `{1|-1}` in area, not 1/2. Default ko values use divide-by-three miai counting; some values need komaster.
-- **Why checkable:** A last dame: Black gets it → area +1; White gets it → area −1.
-- **Notes:** Load-bearing for any scoring layer that mixes territory miai tables with area rules.
+- **Page:** Miai values list — https://senseis.xmp.net/?MiaiValuesList (subpages 0.00–0.99, 1.00–1.99, 2.00+)
+- **Claim:** Listed miai values are **territory** scores (Black positive). Area scoring typically **adds one**, except some sekis and kos. A dame is `{1|-1}` in area, **not** 1/2. Default ko values use divide-by-three miai counting; some values need komaster. Checkable samples from the 0.00–0.99 subpage: a territory dame has miai value **0**; a half-point ko (connect vs take) has value **1/3**; the 1/2-point button used by some compromise rulesets has **area** miai 1/2 and territory equivalent **−0.5**. Subpage index also lists 0.50, 0.67, 0.75, 1.00, 1.50, 2.00, 3.00, 5.00, 10.00 with named plays (take stone, two-stage ko, corridor crawl, …).
+- **Why checkable:** Last dame: Black gets it → area +1; White gets it → area −1. Half-point ko: each of connect/take gains 1/3 on average from initial equity −0.33.
+- **Notes:** Load-bearing for any scoring layer that mixes territory miai tables with area rules. Territory scoring is not monolithic (some versions count seki points).
 
 ### Bulky five: non-vital lives leave a threat
 
-- **Page:** Bulky Five Weird Cases — https://senseis.xmp.net/?BulkyFiveWeirdCases
-- **Claim:** Vital point `k` lives unconditionally. Playing `c` or `d` lives but leaves White a threat. Tenuki: White kills at `k`, miai of `c` and `d` (one Black threat). Playing `b` lets White kill at `k`. Playing `a` dies in gote and leaves Black a threat.
-- **Why checkable:** Six moves including `k`; play each and read the remaining threat count.
-- **Notes:** Page is marked request-for-deletion pending a problem where a non-vital move is optimal.
+- **Page:** Bulky Five Weird Cases — https://senseis.xmp.net/?BulkyFiveWeirdCases ; Bulky Five — https://senseis.xmp.net/?BulkyFive
+- **Claim:** Vital point `k` lives unconditionally. Playing `c` or `d` lives but leaves White a threat. Tenuki: White kills at `k`, miai of `c` and `d` (one Black threat). Playing `b` lets White kill at `k`. Playing `a` dies in gote and leaves Black a threat. Standard BulkyFive page: owner can also live at `a` (bent four) or `b` (twisted four), but those fail in the corner (bent/twisted four in the corner) and both leave a ko threat at the marked point. Almost-fill of bulky five is pyramid four or squared four.
+- **Why checkable:** Six moves including `k` on the weird-cases page; play each and read remaining threat count. Corner placement of `a`/`b` on the standard page.
+- **Notes:** Weird-cases page is marked request-for-deletion pending a problem where a non-vital move is optimal. Chinese names: 刀把五 / 刀板五 / 刀五.
 
-### Nine-point and ten-point eyes can be seki or die
+### Nine-point eye can be seki or ko
 
-- **Page:** Nine point Eye Possible Seki — https://senseis.xmp.net/?NinePointEyePossibleSeki ; Ten-point eye possible seki — https://senseis.xmp.net/?TenPointEyePossibleSeki
-- **Claim:** A nine-point eye is not automatically alive: White can make seki; Black can make ko, but seki is normally better. A ten-point eye likewise has lines for Black seki, Black death, and a me-ari-me-nashi fight after a throw-in.
-- **Why checkable:** Play the main lines on each page; compare with the centre rule “from 8 points no killing lump” — these are **not** empty centre eyes.
-- **Notes:** Do not apply the 8-point centre theorem to these nakade / throw-in shapes.
+- **Page:** Nine point Eye Possible Seki — https://senseis.xmp.net/?NinePointEyePossibleSeki
+- **Claim:** A nine-point eye is **not** automatically alive. Diagram: White stones already sit in a surrounded Black eyespace. Main line White 1–5 **makes seki**. Black can also make a **ko**, but seki is normally better (Bill Spight).
+- **Why checkable:** Play the five-move seki line on the diagram; then try the ko alternative and compare outcomes.
+- **Notes:** Do not apply the centre rule “from 8 points no killing lump” — this is a nakade / throw-in shape, not an empty centre eye. Path: AllYouEverWantedToKnowAboutSekis, next to TenPointEyePossibleSeki.
+
+### Ten-point eye: seki, death, throw-in, or ko
+
+- **Page:** Ten-point eye possible seki — https://senseis.xmp.net/?TenPointEyePossibleSeki
+- **Claim:** First diagram: Black makes seki (sequence through 7). Second diagram asks whether Black can still seki. Third: **Black dies** — after Black 1, White 2 wins the **me-ari-me-nashi** fight. Throw-in line: Black 1 must come first; after Black 3, White 4 **prevents a 10,000-year ko**, usually preferable to seki for Black. Instead of White 2, White can make a ko with White 3 (usually bad for White). If White is komaster the ko is playable. Another seki: the ko preserves the seki option while taking sente; White is **one point worse** locally than the first-diagram seki, which can be best after a losing ko threat.
+- **Why checkable:** Play each labelled line on the seven diagrams; compare with the 8-point centre theorem.
+- **Notes:** Same family as nine-point / seki inside the bulky five. Status is sente- and komaster-dependent.
 
 ### Bulky eight in the corner is not alive
 
 - **Page:** Bulky Eight in the Corner — https://senseis.xmp.net/?BulkyEightInTheCorner
-- **Claim:** Vital point `a`: Black first lives with 7 points. White first: ko or seki, not an outright kill. Best result depends on ko threats. Counterexample to “an eight-point eye in the corner without cutting points is alive.”
-- **Why checkable:** Black `a` vs White `a` main lines; 10,000-year ko and seki-inside-bulky-five mistakes are listed.
-- **Notes:** Same family as rectangular eight / square nine in the corner.
+- **Claim:** Vital point `a`: Black first lives with **7 points**. White first: **ko or seki**, not an outright kill. Optimal play depends on ko threats / komaster. After White’s first play the temperature drops, so Black may tenuki; giving Black two moves elsewhere for the corner is usually not enough for White. White’s direct-ko line is usually worse than playing `a`. Black’s seki try is a trick: White can kill instead, so Black settles for a **two-stage ko**. Counterexample to “an eight-point eye in the corner without cutting points is alive.”
+- **Why checkable:** Black `a` vs White `a` main lines; listed mistakes “Black gets seki (B8 at B2)” and “seki inside the bulky five”; White-kills line after the trick play.
+- **Notes:** Same family as rectangular eight / square nine in the corner. If Black is komaster, White should leave seki rather than start the 10,000-year ko.
 
 ### Walkie-talkie seven
 
 - **Page:** Walkie Talkie Seven — https://senseis.xmp.net/?WalkieTalkieSeven
-- **Claim:** Vital point first; any Black reply other than connection at `a` dies in gote. Throw-in at `a` makes 10,000-year ko, not life. Connecting at `a` reduces to pyramid four. White has two chances to make seki; more outside liberties make the ko less likely.
-- **Why checkable:** Main line plus the `a` connection / throw-in branches.
-- **Notes:** Status is liberty- and ko-threat dependent.
+- **Claim:** Vital point first. After that, any Black reply other than connection at `a` dies in gote. Throw-in at `a` makes **10,000-year ko**, not life. Connecting at `a` reduces the eyespace to **pyramid four**, so Black is **dead**. Playing either `b` lets White capture at `a` and put Black in atari. Letting White capture at `a` and connect makes **seki**. White has two chances to make seki; more outside liberties make the ko less likely. Playing out the ko: White needs **two more ko threats** than Black, and Black gets four moves elsewhere; without enough threats White can back down to seki, still leaving Black three moves elsewhere. **≥3 external liberties:** White cannot kill; Black sets up oshitsubushi.
+- **Why checkable:** Main line plus the `a` connection / throw-in / `b` / seki / ≥3 OL branches.
+- **Notes:** Status is liberty- and ko-threat dependent. Related: BulkySevenInTheCorner.
 
 ### Oiotoshi / connect-and-die
 
 - **Page:** Oiotoshi — https://senseis.xmp.net/?Oiotoshi
-- **Claim:** A group in atari whose only save is to connect, leaving the combined group still in atari, is already captured. Connecting does not escape.
-- **Why checkable:** Example 1: three marked stones in atari; Black connects at `a`; White captures everything at `b`.
-- **Notes:** Oiotoshi can include throw-in eye destruction; connect-and-die is the shortage-of-liberties special case.
+- **Claim:** A stone or group put in atari with no escape, usually because the only save is to **connect** and the combined group is still in atari. Chinese 接不归; English connect-and-die. Oiotoshi is broader: sacrifice, eye-shape destruction, or shortage that prevents connection. Connect-and-die is the shortage-of-liberties special case. Also a form of auto-atari: connecting places new stones in atari.
+- **Why checkable:** Example 1: three marked stones in atari; Black connects at `a`; White captures everything at `b`. Example 3 (Segoe/Go Seigen tesuji dictionary problem 1): two throw-ins then connect; Black cannot save all stones. Example 4: running away is atari again and the whole group falls.
+- **Notes:** Classic instance: Crane’s Nest. Related: ShortageOfLiberties, ThrowIn.
 
 ### Under the stones
 
-- **Page:** Under the Stones — https://senseis.xmp.net/?UnderTheStones
-- **Claim:** After a sacrifice is captured, the vacated points can be played. Beginner Exercise 55: Black sacrifices four stones; White capturing them does not save White, and the other defence fails.
-- **Why checkable:** Play the sacrifice, the capture, and the under-the-stones follow-up.
-- **Notes:** Tesuji, not a liberty-count formula.
+- **Page:** Under the Stones — https://senseis.xmp.net/?UnderTheStones ; examples 1–2
+- **Claim:** A play **under the stones** (*ishi-no-shita*, 倒脱靴) occupies a point vacated because one’s own stones were captured. Beginner Exercise 55: Black sacrifices four stones; White capturing them does **not** save White; Black recaptures **two White stones**, makes the second eye, and lives. Example 1: Black cannot take White 6 (false eye after White 7); Black lets White capture 1 and 5, then cuts and makes the second eye. After White `a`, Black `d` yields **5** points vs Black `b` yielding **3**. Example 2: forcing White to live is the blunder; the tesuji sacrifices four, White must capture to try for a second eye, Black’s follow-up kills the whole White group.
+- **Why checkable:** Play the sacrifice, the capture, and the under-the-stones follow-up on each diagram.
+- **Notes:** Tesuji, not a liberty-count formula. Used as a hint on SekiWithEyesQuestion6 variants.
 
 ### Dead eyeshapes as they stand
 
 - **Page:** Dead eyeshapes — https://senseis.xmp.net/?DeadEyeshapes
-- **Claim:** One point, two points, and squared four are dead as they stand. Squared four still gives a ko threat to live: any White inside play (bent three) must be answered on the diagonally opposite point to keep the group dead.
+- **Claim:** One point, two points, and squared four (block of four) are **dead as they stand**. Squared four still gives a **ko threat to live**: any White inside play (bent three) must be answered on the diagonally opposite point to keep the group dead.
 - **Why checkable:** Play White inside the square four; Black must answer on the opposite point or White lives.
 - **Notes:** Matches KillableEyeShapes kill-count 0 for these shapes.
+
+### Unsettled eyeshapes have a nakade
+
+- **Page:** Unsettled eyeshapes — https://senseis.xmp.net/?UnsettledEyeshapes
+- **Claim:** Unsettled (nakade kills): straight three, bent three, pyramid four, crossed five, bulky five, rabbity six. Straight/bent three: two-stone almost-fill is a dead shape. Pyramid four: nakade at the vital point reduces the owner to one eye, then almost-fill with straight or bent three. Crossed five: vital point, then almost-fill with pyramid four. Bulky five: placement, then almost-fill with squared four. Rabbity six: after the vital point, almost-fill with bulky five and the owner cannot prevent it.
+- **Why checkable:** Each named shape has a one-move kill at the marked vital point, then a listed almost-fill.
+- **Notes:** Complements DeadEyeshapes (already dead) and BasicLivingEyeShapes (alive). PyramidFour page: whoever plays first wins; after the vital-point kill it takes four further moves to capture.
 
 ### Basic living eye shapes (centre, no cuts)
 
 - **Page:** Basic living eye shapes — https://senseis.xmp.net/?BasicLivingEyeShapes
-- **Claim:** Default assumption: surrounding group is a single chain. Four-point: straight/bent/twisted four live; pyramid four depends on sente; square four is dead. Five-point: all live except crossed five and bulky five. Six-point: all live except rabbity six; rectangular six in the corner is 0 OL dead / 1 OL ko / ≥2 OL alive. Seven-point: all live except bulky seven; butterfly seven can become seki. Eight-point: all live except 10,000-year-ko shapes.
+- **Claim:** Default assumption: surrounding group is a single chain. Four-point: straight/bent/twisted four live (straight four: two miai points); pyramid four depends on sente; square four is dead. **Bent four and twisted four in the corner** may be dead or alive depending on outside liberties. Five-point: all live except crossed five and bulky five. Six-point: all live except rabbity six; rectangular six in the corner is 0 OL dead / 1 OL ko / ≥2 OL alive. Seven-point: all live except bulky seven; butterfly seven becomes **seki** after the marked play. Eight-point: all live except 10,000-year-ko shapes (at least two: corner mannen-ko, and the Long L group).
 - **Why checkable:** Each named shape has a kill/live test; corner rectangular six matches the dedicated corner page.
-- **Notes:** Cutting points and corner liberties override the centre table.
+- **Notes:** Cutting points and corner liberties override the centre table. Discussion addendum: corner ponnuki lives but must answer descents; side ponnuki needs two more stones.
+
+### Bulky seven dies only with cuts and shortage
+
+- **Page:** Bulky Seven — https://senseis.xmp.net/?BulkySeven
+- **Claim:** Centre placement kills bulky seven **only because the surrounding group is not solidly connected**. If the owner plays the listed reply, White `a` still kills. If White plays the wrong point first, the owner can make ko. Shortage of liberties is required: missing either marked outside stone lets the owner capture the invader; missing the other marked stone lets the owner cut out.
+- **Why checkable:** Kageyama diagram plus the two “also alive” shortage diagrams.
+- **Notes:** Explains why BasicLivingEyeShapes lists bulky seven as the only dead 7-point shape, with a cutting-point caveat.
 
 ### Seki collapse
 
 - **Page:** Seki collapse — https://senseis.xmp.net/?SekiCollapse
-- **Claim:** Apparent seki stones can die later if a supporting group dies. A highly asymmetric seki can be a losing ko threat: the opponent answers and captures, or takes the ko and is captured; either way the seki is forced to collapse.
-- **Why checkable:** Corner example: four Black stones look seki-alive; if the supporting stones die, the seki collapses.
-- **Notes:** Distinct from false seki.
+- **Claim:** Japanese *seki-kuzure*: stones apparently alive in seki are killed later. Example: four Black stones in the corner look seki-alive; if the supporting stones die, the seki collapses. A highly asymmetric seki can be a **losing ko threat** by the side with fewer stones: the opponent answers and captures, or takes the ko and is captured; either way the seki is forced to collapse.
+- **Why checkable:** Corner example on-page; replay the supporting-group death.
+- **Notes:** Distinct from false seki, though a collapsed temporary seki is often called false.
+
+### Temporary seki has three meanings
+
+- **Page:** Temporary seki — https://senseis.xmp.net/?TemporarySeki
+- **Claim:** For seki the surrounding groups must be alive. Temporary seki means one of: (1) an apparent seki where a surrounding group is dead → seki collapsed / false; (2) surrounding groups not yet unconditionally alive, so the seki may still collapse; (3) a player gives up the seki as a **loss-making ko threat** (e.g. self-atari). Otherwise the seki is permanent. First-sense proof: White can play four forcing moves that capture the square-marked Black group; with those stones gone the remaining circled Black stones are dead.
+- **Why checkable:** Three diagrams, one per sense; play the four-move capture on sense (1).
+- **Notes:** SekiCollapse is the destruction event; this page is the taxonomy.
+
+### False seki looks like seki but one side is dead
+
+- **Page:** False seki — https://senseis.xmp.net/?FalseSeki
+- **Claim:** A false seki looks like seki but one player’s stones are actually dead. It may be a collapsed temporary seki, or a position that arose while killing. Listed instances: a Chinese-site sequence ending in false seki after B4–W9; a **dead bent four in the corner** is a false seki (W1 on 1-1 lives); bulky-five death can leave a false-seki look.
+- **Why checkable:** Bent-four-in-corner diagram: without 1-1 the group is dead; with 1-1 it lives.
+- **Notes:** Chinese 假双活. Distinct from seki-with-false-eyes, where the false-looking eye is required for a real seki.
 
 ### Fool's seki is a lost sente, not a seki type
 
 - **Page:** Fool's Seki — https://senseis.xmp.net/?FoolsSeki
-- **Claim:** Ignoring a sente endgame and playing a smaller point can leave a “fool's seki” and swing the game. Example, komi 3.0: correct play wins by 2; the missed sente loses by 2.
+- **Claim:** Ignoring a sente endgame and playing a smaller point can leave a “fool's seki” and swing the game. Example, komi 3.0, DGS game 48578: if the missed point had been at the listed alternatives, Black would have 5 points in the top-right and won by 2; as played, Black is one ahead on the board and loses by 2.
 - **Why checkable:** Replay DGS game 48578 from the page and score both branches.
 - **Notes:** Humour / endgame, not a life-and-death seki class.
 
 ### Ing–Spight ko rule
 
 - **Page:** Ing-Spight Ko Rule — https://senseis.xmp.net/?IngSpightKoRule
-- **Claim:** A ko is an even cycle containing no odd cycle. A hot stone may not be captured unless that capture is not a ko play. An odd cycle may be played once only, even with intervening plays. Snapback is not ko.
-- **Why checkable:** Classify snapback (odd, not ko) vs ordinary ko (even cycle); try recapturing a hot stone.
-- **Notes:** Ruleset parameter for any superko / moonshine encoder.
+- **Claim:** Two board plays are the same iff same player, same point, same connected stones, same removals. Snapback is not ko. Cycle = repeatable board-play sequence; odd cycle cannot repeat immediately. **Ko** = even cycle containing no odd cycle, even with intervening plays. **Hot stone** = played in the current ko-play sequence. Ko rule: a hot stone may not be captured unless that capture is not a ko play. Odd-cycle rule: an odd cycle may be played once only, even with intervening plays. Sending-two-returning-one is an odd cycle, allowed once, no hot stones. Difference vs Ing: a double-ko death can never be used as a ko threat (Ing allows once).
+- **Why checkable:** Classify snapback (odd, not ko) vs ordinary ko (even cycle); try recapturing a hot stone; play sending-two-returning-one twice.
+- **Notes:** Ruleset parameter for any superko / moonshine encoder. Anomaly on-page: a strange cycle where Black gains a point by Ing scoring and White cannot immediately recapture.
 
 ### Long cycle rule ends and scores the cycle
 
 - **Page:** Long cycle rule — https://senseis.xmp.net/?LongCycleRule
-- **Claim:** Computer Olympiad: recreating a previous board position ends the game immediately. Score the cycle by capture difference; equal captures → draw. Positional: to-move does not matter. Sending-two-returning-one example: more Black stones captured than White → White wins.
-- **Why checkable:** Play the sending-two-returning-one cycle and apply the two scoring clauses.
-- **Notes:** Area scoring in that ruleset.
+- **Claim:** Computer Olympiad §3.6: a board position is the colouring after play and removals. Recreating a previous position **ends the game immediately**. Score the cycle: unequal capture counts → the side that captured more wins; equal captures → **draw**. Positional: to-move does not matter. Area scoring. Example 1 sending-two-returning-one: two Black stones vs one White → White wins. Example 2 triple ko: three captures each → draw. Example 3: the player who recreates the position can **win** (White captures 2 vs Black 1). Anomaly: a Black group dead under Japanese/Chinese/Korean/Ing can live or force a triple-ko **draw** under the long-cycle rule.
+- **Why checkable:** Play each of the three examples and apply the two scoring clauses.
+- **Notes:** Recreating a position is legal; the game simply ends and is scored by the cycle rule.
 
-### Dame-seki challenge is an open seki-detector test
+### Dame-seki challenge: near-miss is not seki; Notochord position is disputed
 
 - **Page:** wms's Dame-Seki Challenge — https://senseis.xmp.net/?WMSSDameSekiChallenge
-- **Claim:** KGS seki detection assumes fillable dame are filled and dead stones marked. Open question: can two one-eyed seki groups be separated by a bamboo joint of dame that neither side can fill? A near-miss position is **not** seki: Black first connects and kills; White first fills and kills both Black groups.
-- **Why checkable:** Play the near-miss both ways; a true counterexample would have to survive both first moves.
-- **Notes:** Useful adversarial test for a board-level seki detector.
+- **Claim:** KGS seki detection assumes (a) fillable dame are filled and (b) dead stones marked. Open question: can two **same-colour** one-eyed seki groups be separated by a bamboo joint of dame that **neither** side can fill? Near-miss is **not** seki: Black first connects and kills; White first fills and kills both Black groups. Notochord later exhibited a position wms accepted as matching the puzzle statement; wms still argued KGS scoring stays safe because Japanese L&D forces a choice of which side lives, and living stones sit inside the eyes. Bill cited Japanese ’89 Article 7: stones are alive if capturing them would enable a new uncapturable stone. KGS algorithm (wms): dame are grey; fill remaining liberties of 1-liberty groups; count eyes; 1-eye groups get a split-into-two-eyes pattern match.
+- **Why checkable:** Play the near-miss both ways. For a true counterexample, both first moves must leave the dame unfillable. Replay Notochord’s position under Japanese hypothetical play.
+- **Notes:** Useful adversarial test for a board-level seki detector. Challenge is not fully closed on-page.
 
 ### Chilling equates area play with taxed territory
 
-- **Page:** Chilling — https://senseis.xmp.net/?Chilling ; Corridor Infinitesimals — https://senseis.xmp.net/?CorridorInfinitesimals
-- **Claim:** Area scoring with a one-point tax per board play is territory scoring (aside from seki/ko). Territory with a one-point tax per play yields chilled values whose winner matches territory, again aside from seki/ko. Corridor shapes realise *, ↑, ↑*, ↑↑, and longer ↑-strings; atomic weight is analogous to a liberty count.
-- **Why checkable:** Last dame under area is `{1|-1}`; chilled corridor values match the listed infinitesimals.
+- **Page:** Chilling — https://senseis.xmp.net/?Chilling
+- **Claim:** Area scoring with a one-point tax per board play is territory scoring (aside from seki/ko). Territory with a one-point tax per play yields **chilled** values whose winner matches territory, again aside from seki/ko. Stop taxing at the dame stage. Non-ko games with miai value &lt; 1 chill to numbers; denominator a power of 2; miai value of a number is `1 − 1/D`. Miai-value-1 non-ko games chill to infinitesimals. Territory dame = `*` = `{0|0}`; area dame = `{1|-1}`. `*+*=0`. `^ = {0|*}`. `^*` is a first-player win; `^^*` is positive. Cooling by 1 equals chilling except when cooling by less than 1 lands infinitesimally close to a number.
+- **Why checkable:** Last dame under area is `{1|-1}`; two dames are miai. Odd dame count → tedomari worth 1.
 - **Notes:** Complements Nakamura cooling-by-2, which is the capturing-race operator, not the endgame chill.
+
+### Corridor infinitesimals and atomic weight
+
+- **Page:** Corridor Infinitesimals — https://senseis.xmp.net/?CorridorInfinitesimals ; Corridor — https://senseis.xmp.net/?Corridor
+- **Claim:** Corridors are effectively one-dimensional endgame shapes. Chilled corridor series: `*`, `^`, `^^*`, `^^^`, then `^^^^*`, `^^^^^`, …. White’s play in a long corridor gains `^*` and reduces Black’s atomic weight by 1. Atomic weight ≈ liberty count, but the contest is **tedomari**; advantage of **at least 2** in atomic weight guarantees tedomari. Explicit chills: first corridor `{1|1} = 1*`; second `{2|2*} = 2^`; third `{3|3^} = 3 + ^^*` because `{0|^} = ^^*`; fourth chills to `4^^^`. Sum of the four displayed corridors: `1*+2^+3^^*+4^^^ = 10^^^^^^`.
+- **Why checkable:** Compute each chilled follower; verify `^^* − ^ − ^ − * = 0` (miai) by playing both first-player lines.
+- **Notes:** Corridor infinitesimals form an arithmetic series; empty-corridor fractions form a geometric series.
 
 ### Entropy of capturing value is a heuristic, not a theorem
 
 - **Page:** Entropy of capturing value — https://senseis.xmp.net/?EntropyOfCapturingValue
-- **Claim:** Two eyes ⇒ zero ways to capture. A group with `n` liberties can have those liberties filled in at most `n!` orders. `ln(n!)` ≈ `n ln n − n` (tighter: `(n−1)!`). Proposed as a heuristic unifying liberty and eye counts.
-- **Why checkable:** Compute `n!` fill orders for small `n`; the two-eye case is the zero-capture base.
-- **Notes:** Not a decision procedure. Do not replace liberty-game search with this entropy.
+- **Claim:** Two eyes ⇒ zero ways to capture (EoC infinite). A group with `n` liberties can have those liberties filled in at most `n!` orders. Knechtel defines EoC of an `n`-liberty string as `n ln n − ln c(n)`, where `c(n)` is the number of capture orders **without intervention**. For simple liberties `c(n) ≈ n!`, so this stays linear. Worked example: 8 liberties with an eye constraint, EoC `8 ln 8 − ln(4·7!) ≈ 6.724`; eyeless 8 liberties ≈ 6.031; eyeless 9 ≈ 6.973 — offered as a weak illustration of four-is-five. Stirling: `ln(n!) ≈ n ln n − n + (ln n)/2 + …`.
+- **Why checkable:** Compute `n!` and the worked EoC numbers; two-eye case is the zero-capture base.
+- **Notes:** Not a decision procedure. Bill’s objection: “without intervention” is ambiguous once game trees are built. Do not replace liberty-game search with this entropy.
+
+### Notcher code `nklxx`
+
+- **Page:** Notchers — https://senseis.xmp.net/?Notchers ; Notcher code — https://senseis.xmp.net/?NotcherCode
+- **Claim:** A notcher is a surrounded side group of third-line stones flanked by second-line stones, with a notch. Code `nklxx`: `n` = notch spaces, `k`/`l` = left/right leg lengths (second-line stones not adjacent to the notch), each `x` ∈ {W, N, S} for the top corners of the notch (White/weak, absent/neutral, Black/solid). Families: one-space, two-space, three-space. Status uses L/D/LD/LK/KD abbreviations.
+- **Why checkable:** Encode any diagram as `nklxx` and look it up in TableOfNotchers (flip legs if needed: 124SW → 142WS).
+- **Notes:** Davies terminology. Batch 2 already folded the one-space table; remaining classes follow.
+
+### One-space notchers: four die, seven live
+
+- **Page:** One-Space Notchers — https://senseis.xmp.net/?OneSpaceNotchers
+- **Claim:** Rule of thumb: **four die, seven live**; five and six are unsettled. Notch location does not matter for the extremes. All `111xx` and `112xx` are dead. All `1xxWW` are dead until `133WW`, which can make ko; from `134WW` the owner lives by connecting the stone in atari. All `122` live except `122WW` and `122WN`. All `123` live except `123WW` (dead) and `123WN`/`123NW` (ko). `133WW` makes ko; `133WN` can live; other `133xx` live. **`116SW` depends on outside liberties:** 0 OL → White kills; 1 OL → Black lives.
+- **Why checkable:** Four-stone and seven-stone diagrams; lookup `122WN` dead vs `122WS` lives; play `116SW` with and without the OL.
+- **Notes:** Specialises FourDieButSixLive to notched side groups.
+
+### Two-space notchers: five die, seven live, six unsettled
+
+- **Page:** Two-Space Notchers — https://senseis.xmp.net/?TwoSpaceNotchers
+- **Claim:** Rule: **five die, seven live**, or **six is unsettled**. Unsettled six: Black first lives with two eyes; White first hanes and kills. All `211xx` dead; all `212` dead. `222WW` (flying saucer) is dead; other `222` are LD. All `213` can live except `213WW`. All `223` claimed alive except `223WW` (LD) — **but** `223WSNotcher` shows a White killing sequence, and TableOfNotchers lists `223WS` as **LD**. All `233xx` alive.
+- **Why checkable:** Six-stone unsettled diagrams; flying-saucer `222WW`; compare `223WS` table cell LD against the two-space summary “alive”.
+- **Notes:** Documented SL inconsistency on `223WS`. Related: TwoSpaceNotchersNotFullyConnected.
+
+### Three-space notchers: four die, six live, five unsettled
+
+- **Page:** Three-Space Notchers — https://senseis.xmp.net/?ThreeSpaceNotchers
+- **Claim:** Rule: **four die, six live**, or **five is unsettled**. Vital point `a` on the five-stone diagram. `311WW`, `311WN`, `311WS`, `311NN` are dead: even after taking the vital point, White destroys eyeshape then makes miai of two weak spots, almost-filling with three-in-a-row. `311NS` and `311SS` can live (must play the vital point). TableOfNotchers continues: `312WW` D, `322WW` LD, `313WW` LD, `312WN` KD, `322WN` LD, `313WN` LK, `312WS` D, `311NN` D, `312NW` LD, `312NN` LD, `311NS` LD, `312NS` LD, `312SW` LD, `312SN` LD, `311SS` LD, `312SS` LD.
+- **Why checkable:** Play `311NN` after Black takes the vital point; lookup each `3klxx` cell.
+- **Notes:** Table also lists “not really notchers” `411`/`511` families (e.g. `411WW` D, `411NN` L, `511WW` ?LD).
+
+### Critical notchers are the status frontier
+
+- **Page:** Critical Notchers — https://senseis.xmp.net/?CriticalNotchers
+- **Claim:** A critical notcher is a status frontier: weaker → dead (or unsettled), stronger → unsettled or alive. Examples: `113WS`/`NN`/`SW` unsettled, weaker dead; `116NW` alive, weaker unsettled; flying saucer `222WW` dead, stronger unsettled or alive; `311NS` unsettled, weaker dead; `322WW` unsettled, weaker dead. Strength order on corners: `SS > SN = NS > SW = WS > WN = NW > WW`. Separate White-sente and Black-sente critical lists (e.g. White sente: `116WN` K, `124WS` L, `322WW` L; Black sente: `113WS` L, `133WW` K, `312WW` K). An `nklNN` notcher matches `nklSW`/`nklWS`; if those two differ, the result favours Black (exception: `511xx`).
+- **Why checkable:** Take a listed critical code, weaken one parameter, and look up both statuses in TableOfNotchers.
+- **Notes:** Page marked “need of attention”; correctness depends on TableOfNotchers. KarlKnechtel queries whether `NN = SW = WS`.
+
+### Seki-with-eyes scoring is ruleset-split (worked boards)
+
+- **Page:** Seki with Eyes Question 1 — https://senseis.xmp.net/?SekiWithEyesQuestion1 ; Question 3 — https://senseis.xmp.net/?SekiWithEyesQuestion3
+- **Claim:** Q1 board, White played last, no prisoners: Japanese/Korean territory **ignores** seki eyes → White wins by 1 (ignoring seki, White 49 Black 48). Area counts seki stones and seki eyes: White 34+50=84, Black 34+50=84 → **jigo**. Black’s false-looking eye is required: if it were real, White would be dead. Q3 “one eye–no eye–one eye”: Japanese 0–0 in the seki; Chinese area counts the live stones and White’s two eye points. Shared dame under Chinese/Ing are split 1/2–1/2 and do not change the score difference.
+- **Why checkable:** Count Q1 both ways from the published stone/empty totals. Score Q3 under Japanese vs Chinese.
+- **Notes:** Instantiates CountingPointsInSeki on full boards. IGS-style territory can count seki points.
+
+### Hyperactive seki-with-ko has no single miai value
+
+- **Page:** Seki with Eyes Question 2 — https://senseis.xmp.net/?SekiWithEyesQuestion2
+- **Claim:** Japanese local count of the starting seki is 0; area gives Black at least one extra eye. Black must fill the ko to keep seki if White starts the fight. After the 10,000-year ko (Japanese): Black fills → local 0; White wins the ko → **−60**; White loses → **+17**. White should start the direct ko when threat size `w > 8.5 + 1.5 t`; Black should start when `b > 30.5 + 1.5 t`. The position is **hyperactive**: no assignment of values to the start/pos1/pos2 nodes is consistent with both the huge ko and the small ko at once.
+- **Why checkable:** Replay Bill’s two comparison lines; check `19/2 < 40/3` on the normal-value graph.
+- **Notes:** Load-bearing for any encoder that wants a single seki score independent of ko threats.
+
+### Japanese seki: capture prisoners before passing; new stones can prove life
+
+- **Page:** Seki with Eyes Question 4 — https://senseis.xmp.net/?SekiWithEyesQuestion4 ; Question 6 — https://senseis.xmp.net/?SekiWithEyesQuestion6
+- **Claim:** Q4: Japanese rules count **no points in seki**. A capturable stone sitting in seki is not automatically a prisoner; Black should capture it **before passing** to score it. The same empty points are territory under Chinese/Ing. Q6: White can capture two Black corner stones but does not benefit (throw-in then mutual capture). Japanese ’89: those two Black stones are **alive** because capturing them lets Black play two new uncapturable stones; with a dame the position is seki. Scores: as-is Chinese Black 1 White 2, Japanese 0–0; after White plays 2-2, Chinese 4–4, Japanese 2–2. Under-the-stones recapture can make the 2-2 play profitable, in which case the position should not be called seki.
+- **Why checkable:** Q4: compare score with and without the pre-pass capture. Q6: play White 2-2 and the throw-in; apply Article 7 “new stone” life test.
+- **Notes:** Q5 adds a dame-cycle that costs Black a stone under territory rules (not eternal life) and needs superko under naive area rules. Q7: oldest Ing split seki points by surrounding stone counts; current Ing shares bordering empties 1/2–1/2.
+
+### Strange sekis: either-or death, many-vs-one, unstable four-group
+
+- **Page:** Strange Sekis — https://senseis.xmp.net/?StrangeSekis
+- **Claim:** Position 1 is **not** seki (either-or death). Position 3 claims a many-groups-against-one seki, “essentially the only one of this type,” fitting on 10×10. Position 4: three 4-group diagrams look like seki, but the last **can be broken**; under territory White gains 0 by sacrificing the left (10 territory + 12 captives each) but loses sente; Spight encore plays it out for White −1; J89 calls it seki. Position 5’s “asymmetric 3-group seki” was later retracted: the one-eye groups are neighbours and **whoever starts takes all**. Japanese ’89 on the neighbour version: all stones dead, but if they are not in territory the score is 0–0. Also cited: seki with **no common liberties** (Siivola); undead bent fours in the corner claimed seki under all rulesets including J89.
+- **Why checkable:** Play position 1 both ways; play position 5 both ways (starter wins); score position 4 under territory vs Spight encore.
+- **Notes:** Diagram-heavy; several “solutions” live on subpages. Use as adversarial seki-detector fixtures, not as settled theorems.
 
 ## High-value pages indexed but not fully folded yet
 
-Batch 3 folded the previous thin list. Still unread in full: remaining notcher classes beyond TableOfNotchers, `StrangeSekis`, `SekiWithEyesQuestion1`–`7`.
+Batch 3 now covers the Batch 2 thin list, including remaining notcher classes (`OneSpaceNotchers`, `TwoSpaceNotchers`, `ThreeSpaceNotchers`, `CriticalNotchers`, `NotcherCode`), plus `StrangeSekis` and `SekiWithEyesQuestion1`–`7`. Still thin: individual notcher solution pages (`223WSNotcher`, `115WNNotcher`, …), `TwoSpaceNotchersNotFullyConnected`, miai-value subpage diagrams beyond the conventions and sample values above, and `UnderTheStonesSacrificeShapeList`.
 
 ## Sweep stats (for reproducibility)
 
