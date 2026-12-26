@@ -1931,3 +1931,166 @@ Batch 9 read the previously unnamed seki / scoring / almost-almost-fill / big-ey
 - Alias-only pages confirmed: `DoubleDamezumari`, `EyesWinCapturingRaces`, `SekiInTheCornerExample1`, `TerritoryScoringVersusAreaScoring`, `OutsideLiberty`, `NeutralPoint`, `Damezumari`, `DoubleApproachMove`, `AlmostFilled`, `AlmostFilling`
 - Batches 1–8 prefix sha256 before this append: `c242ed5aa59c33eda0097a56d51bc8874d8c423740b61630934bf8b9869886e1`
 - New checkable findings this batch: 26
+
+## Batch 10 — capturing-race exercises and remaining scoring pages
+
+`NEXT_TASKS.md` on `origin/grok-honinbo` is still Round 5. No Round 6 heading and no `NEW_ASSIGNMENT` exist. Worker L’s seki/extractor questions remain unanswered. Batch 9 named the capturing-race exercise series and the scoring pages `OddEyedSeki`, `Hanezeki`, `MathematicsOfScoring`, and `TerritoryAndAreaScoring` as still available. This batch reads those pages in full from the 2009 dump. Batches 1–9 above are unchanged. This batch adds **20** checkable findings.
+
+Pages read in full: `CapturingRaceExercises`, `CapturingRaceExercise1`–`30` and every surviving Solution / Attempts subpage, `OddEyedSeki`, `Hanezeki` plus `/Discussion`, `MathematicsOfScoring`, `TerritoryAndAreaScoring`, `FourIsFiveAndFiveIsEightAndSixIsTwelve` (alias), `MeAriMeNashi`, `BigEyeWinsSemeai`, `SmallEyeLiberties`, `InsideLiberties/Discussion`. Missing dump pages: Exercise 24 Solution (`?` on the problem page), Exercise 26 Solution (`?`), Exercise 27 (alias of `TsumegoFromGames98Part5`). Exercise 31 is a `?` on the index and has no dump page.
+
+### Capturing-race exercise index lists 1–30; 31 is a `?`
+
+- **Page:** [CapturingRaceExercises](https://senseis.xmp.net/?CapturingRaceExercises)
+- **Claim:** The path page lists exercises 1–30. Exercises 15–17 are marked GP. Exercise 31 is printed as `31?` with no surviving link. Thumbnails 1–50 is a subpage. The dump has no `CapturingRaceExercise31`.
+- **Why checkable:** Read the numbered list and the `31?` line. Request the missing Exercise 31 stem in the dump.
+- **Notes:** Later exercises without a Solution page are recorded below rather than invented.
+
+### Exercise 1: identical big eyes, White 6 vs Black 5, White wins even after tenuki
+
+- **Page:** [CapturingRaceExercise1](https://senseis.xmp.net/?CapturingRaceExercise1) and `/Solution`
+- **Claim:** White to play and kill. Standard big-eye vs big-eye race. After the vital point, both eyes produce 7 liberties. Black then has 5 further liberties; White has 6 external liberties. White must fill the internal liberties and cannot count them. White has more liberties and can even tenuki. If Black plays first the counts are equal and White still captures with sente. White 1 at the failure point gives Black the bigger eye: 15 against 13, White dead.
+- **Why checkable:** Read the 7 / 5 / 6 count and the 15 vs 13 failure count.
+- **Notes:** This is Hunter type 4/5 arithmetic on a named exercise.
+
+### Exercise 2: Black 13 vs White 13, Black sente kills; White has 12 ko-threats
+
+- **Page:** [CapturingRaceExercise2](https://senseis.xmp.net/?CapturingRaceExercise2) `/Solution`
+- **Claim:** After making it a two-big-eye fight, Black has the bigger eye and counts inside liberties: 10 eye liberties + 1 outside + 2 inside = 13. White: 6 outside + 7 eye = 13. Black has sente and kills. White then has 12 ko-threats. Allowing mutual life is the failure line.
+- **Why checkable:** Add 10+1+2 and 6+7. Confirm both totals are 13 and the sente-kill sentence.
+- **Notes:** Equal counts plus sente is the same threshold as Hunter type 5.
+
+### Exercise 5: Black 10 vs White 11 after giving the eye the shared liberties; Black loses
+
+- **Page:** [CapturingRaceExercise5](https://senseis.xmp.net/?CapturingRaceExercise5) `/Solution`
+- **Claim:** Black: 10 outside liberties and 3 shared. White: 12−4 = 8 big-eye liberties and 3 shared. In an eye-versus-no-eye race the eye gets the shared liberties, so the tally is Black 10 to White 11. Black loses in all cases.
+- **Why checkable:** Compute 12−4=8 and 8+3=11. Confirm Black 10 vs White 11.
+- **Notes:** The 12−4 reduction is the nakade / already-filled correction.
+
+### Exercise 6: corner six-point eye is not a big eye; after capture White has 4 liberties, Black 5
+
+- **Page:** [CapturingRaceExercise6](https://senseis.xmp.net/?CapturingRaceExercise6) `/Solution`
+- **Claim:** Occupying the 1-2 point would give White a real five-point big eye with eight liberties, and White would win. In the correct line White has a six-point eye that is not big in the corner. After capturing five stones the eyespace has **4** liberties, not 8. Black has five liberties. Eye against no eye: no seki. White is dead.
+- **Why checkable:** Read the 4-versus-5 count and the “big eyes can be small in the corner” sentence.
+- **Notes:** Matches the Batch 1 corner liberty correction.
+
+### Exercise 7: White’s liberties are the game `{−1 || −3 | −∞}`
+
+- **Page:** [CapturingRaceExercise7](https://senseis.xmp.net/?CapturingRaceExercise7) `/Solution`
+- **Claim:** White’s tesuji delays Black’s approach at `a`; shortage then stops Black playing `a`. If Black plays first, White has one liberty left. If White plays first, White threatens to capture two stones and live, so Black must reply; White then has three liberties. As a combinatorial game White’s liberties are `{ -1 || -3 | -infinity }`. That is not a number: White has a two-liberty sente with liberty count −3. Black’s reverse sente gains 2 liberties instead of the usual 1.
+- **Why checkable:** Read the one-liberty / three-liberty split and the printed game value.
+- **Notes:** This is a CGT liberty count, not a physical dame count.
+
+### Exercise 9: both sides 13 liberties; Black 2 wins; White keeps 13 huge ko-threats
+
+- **Page:** [CapturingRaceExercise9](https://senseis.xmp.net/?CapturingRaceExercise9) `/Solution`
+- **Claim:** Eye-versus-eye race with two big eyes. After White 1 both groups have 13 liberties. Black has 10 liberties inside the big eye and, having the bigger eye, counts the 3 inside liberties. White has 7 eye liberties and 6 outside liberties. White 1 is sente. Black 2 wins the race. White then has 13 huge ko-threats. Black 1 making two eyes is the slow “win a won game” move.
+- **Why checkable:** Add 10+3 and 7+6. Confirm both equal 13 and Black 2 wins.
+- **Notes:** Same equal-count sente kill as Exercise 2.
+
+### Exercise 11 is unsettled: whoever plays first wins; `a` is a hidden Black liberty
+
+- **Page:** [CapturingRaceExercise11](https://senseis.xmp.net/?CapturingRaceExercise11) `/Solution`
+- **Claim:** Qi first wrote “White wins the race.” ChrisSchack: status implies either player might move first. Dieter: if White goes first it becomes two blind groups and White has one extra outside liberty, so White captures Black. If Black goes first, Black wins the liberty race. Bill: `a` is a liberty for Black, because a White stone there would let White escape or capture.
+- **Why checkable:** Read the White-first / Black-first split and the hidden-liberty sentence.
+- **Notes:** A detector that ignores sente will disagree with this exercise.
+
+### Exercise 13: corner square four has 3 inside liberties, not 5; White wins that failure line
+
+- **Page:** [CapturingRaceExercise13](https://senseis.xmp.net/?CapturingRaceExercise13) `/Solution`
+- **Claim:** The key move threatens life in the corner and forces a reply; an extra approach is then needed, giving Black time to capture White’s outside stones. Filling inside first leaves Black a 3-space eye. One failure makes a square four that does **not** have five inside liberties, because big eyes can be small in the corner; it has only **three** inside liberties, so White wins the race.
+- **Why checkable:** Read the three-inside-liberty sentence and the corner-small correction.
+- **Notes:** Same corner square-four EL=3 fact already tested in `test_board_liberties.py`.
+
+### Exercise 20: Part I White 6 vs Black 5; Part II Black 6 vs White 5, White dead
+
+- **Page:** [CapturingRaceExercise20](https://senseis.xmp.net/?CapturingRaceExercise20) `/Solution`
+- **Claim:** Part I: if White plays the liberty-reducing point, the count is 10 to 6 and White dies in gote. The solution play makes it 5 liberties to 6, so White is one liberty ahead. Part II: with the extra stone, Black first wins. White first still cannot make ko after Black’s reply. White is dead: Black 6 liberties, White 5.
+- **Why checkable:** Read the 10/6, 5/6, and 6/5 counts.
+- **Notes:** The two parts are the same race with one extra Black stone.
+
+### Exercise 21 ends as a loose ladder, 3 liberties to 2, Black wins
+
+- **Page:** [CapturingRaceExercise21](https://senseis.xmp.net/?CapturingRaceExercise21) `/Solution`
+- **Claim:** The vulgar-looking first move is the solution. After the printed atari / connect sequence the result is a loose ladder. It is three liberties to two, so Black wins the capturing race.
+- **Why checkable:** Read the 3-to-2 sentence.
+- **Notes:** The dump also has a `/Failure` subpage.
+
+### Exercise 25: filling from the wrong side leaves White in double shortage
+
+- **Page:** [CapturingRaceExercise25](https://senseis.xmp.net/?CapturingRaceExercise25) `/Solution`
+- **Claim:** The solution fills liberties from one named side. The other fill removes one Black liberty, but after the reply White is caught by **double shortage of liberties** and cannot approach at either `a` or `b`. In the actual game Black’s play resulted in ko.
+- **Why checkable:** Read the double-shortage sentence and the two blocked approach points.
+- **Notes:** Batch 1 already defined double shortage. This exercise is a worked instance.
+
+### Exercises 24, 26, 27: missing solutions or alias; Attempts give only partial status
+
+- **Page:** Exercises 24, 26, 27 and surviving Attempts
+- **Claim:** Exercise 24 is Black to play; Solution is `?`; Attempts discuss a ko and a tesuji but do not print a settled unconditional solution. Exercise 26 asks the status of a middle capturing race with hint *me ari me nashi*; Solution is `?`. Attempts: Black to play wins the race; White to play wins the race, and Black’s atari at `a` is auto-atari. Exercise 27 is an alias of `TsumegoFromGames98Part5`.
+- **Why checkable:** Confirm the two `?` solution links and the Exercise 27 alias. Read the Exercise 26 Attempts sente split.
+- **Notes:** Do not invent a solution page the dump does not have.
+
+### Remaining exercises 3, 4, 8, 10, 12, 14–19, 22, 23, 28–30: result sentences without a full liberty table
+
+- **Page:** the corresponding Solution pages
+- **Claim:** Exercise 3: the solution captures Black cleanly without ko; one atari failure starts approach ko; a throw-in failure is seki or direct ko. Exercise 4: Black can capture White; failing to prevent White 2 yields seki or ko. Exercise 8: the two marked White stones are dead; the eye-versus-no-eye group kills. Exercise 10: White’s better line leaves Black dead on the left and right; it is not seki. Exercise 12: a shape move then snapback. Exercise 14: throw-in then make an eye; the eye wins; wrong order makes seki. Exercise 15 solution is only “Black 5 at marked stone.” Exercise 16: White cannot approach; looks dead; seki if the outer groups are alive. Exercise 18: direct ko, Black must make the first ko-threat. Exercise 19: Black dies. Exercise 22 solution page only confirms a diagram. Exercise 23: key point; shortage or snapback. Exercise 28: double ko saves the White stones. Exercise 29: Black first wins; White first takes the corner unconditionally. Exercise 30: filling dame missed a liberty; Xie won the race by one liberty and Yashiro resigned.
+- **Why checkable:** Read each solution’s result sentence.
+- **Notes:** These pages are problem solutions, not new Hunter formulas. Several are diagram-only.
+
+### Odd-eyed seki: five circled points decide; Japanese drops them, area/territory-not-special keep them
+
+- **Page:** [OddEyedSeki](https://senseis.xmp.net/?OddEyedSeki)
+- **Claim:** In a seki with unequal enclosed points, the score depends on whether eyes in seki are special, not on the area-versus-territory choice itself. Japanese and Korean rules do not count those eyes as ordinary points. AGA, Chinese, French, and New Zealand rules have no such exception. Worked seki: White encloses six points, Black one; `x` is neutral; no komi or prisoners. If seki points are not special: area Black 39.5 / White 41.5, White wins by 2; territory Black 11 / White 13, White wins by 2. If seki points are special (Japanese): Black 10 / White 7, Black wins by 3. Pass stones are AGA, not Japanese. Karl: White can fill some of the `o` points, so this may not be a true unfillable odd-eyed seki.
+- **Why checkable:** Read the three score rows: 39.5/41.5, 11/13, and 10/7.
+- **Notes:** The scoring module’s `seki_eyes` flag is the caller-supplied version of this split.
+
+### Hanezeki: both sides have a string in atari; whoever starts the race loses it
+
+- **Page:** [Hanezeki](https://senseis.xmp.net/?Hanezeki); alias `HaneSeki`
+- **Claim:** Both sides have a string in atari, but capturing starts a race the other side can win, so best play is to leave it: seki. Black capturing first is answered by snapback. Black reducing liberties instead loses 3 to 2. White capturing first lets Black place; White’s capture of three Black stones makes White’s big eye small. White’s approach line loses 2 to 1. If White tenukis, Black can still win by one move. The first player to start the race loses it. Earliest known example: Zheng Li in *Xuanxuan Qijing*, 1347. The term is also written haneseki / hane seki; itazeki is a mistaken name.
+- **Why checkable:** Read the 3-to-2 and 2-to-1 counts and the “starter loses” conclusion.
+- **Notes:** `HaneSeki` in Batch 9 was only the alias page. This is the main article.
+
+### Mathematics of scoring: `Sc − Sj = P + H + (Wz − Bz)`
+
+- **Page:** [MathematicsOfScoring](https://senseis.xmp.net/?MathematicsOfScoring)
+- **Claim:** Board accounting: `(Wt+Ws)+(Bt+Bs)+Nt = S*S`. Japanese score `Sj = (Bt−Bp)−(Wt−Wp)−K`. Area score `Sc = (Bt+Bs)−(Wt+Ws)−K`. The difference is `Sc − Sj = P + H + (Wz − Bz)`, where `P=1` if Black passed last, `H` is handicap stones except the first. Even game, White last, one pass each: `Sc = Sj`. Black last: `Sc = Sj + 1`. Handicap `n+1` with White last: `Sc = Sj + n`. Extra passes shift the gap by the excess pass count. AGA forces `P=0`, uses pass stones, and subtracts `H` under area counting so territory-style and area-style AGA counts match.
+- **Why checkable:** Recompute `Sc − Sj = P + H + (Wz − Bz)` from the printed expansion. Plug in `H=0, P=0` and `H=0, P=1`.
+- **Notes:** Batch 1 folded the three-hypothesis equivalence theorem. This page is the general gap formula, including handicap and extra passes.
+
+### Territory vs area: dame worth 0 vs 1; territory is sharper by one-point margins
+
+- **Page:** [TerritoryAndAreaScoring](https://senseis.xmp.net/?TerritoryAndAreaScoring)
+- **Claim:** The two systems are equivalent under no handicap, no seki-with-eyes, and no plays after passes. Territory: dame are worth nothing; playing in own territory reduces the score. Area: a dame is worth a point; playing in own territory does not change the score. Filling own territory before dame are gone still loses a dame to the opponent. Area scores on 19×19 with no seki differ by an odd number, hence usually by multiples of two; territory scores can differ by one. Territory is therefore sharper. Prisoners need not be kept under area scoring, which can obscure positional judgment.
+- **Why checkable:** Read the dame 0-versus-1 contrast and the odd-area-margin sentence.
+- **Notes:** The scoring module already implements dame as non-scoring under both rulesets; under area the point appears only after a stone is played there.
+
+### Four-is-five proverb is an alias; me-ari-me-nashi is eye vs no eye; small eyes have 2 and 3 liberties
+
+- **Page:** [FourIsFiveAndFiveIsEightAndSixIsTwelve](https://senseis.xmp.net/?FourIsFiveAndFiveIsEightAndSixIsTwelve), [MeAriMeNashi](https://senseis.xmp.net/?MeAriMeNashi), [SmallEyeLiberties](https://senseis.xmp.net/?SmallEyeLiberties), [BigEyeWinsSemeai](https://senseis.xmp.net/?BigEyeWinsSemeai)
+- **Claim:** The four-is-five proverb page is an alias of `BigEyeLiberties`. Me-ari-me-nashi is the Japanese name for a race in which one side has an eye and the other does not; the eye usually wins. A two-space eye has 2 liberties; a three-space eye has 3. Big Eye Wins Semeai: a big eye gets extra liberties and the shared dame. In the printed “Seki?” diagram both groups have an eye and all liberties are internal, but Black is dead because White’s big eye wins no matter who starts. Giving one shared dame still leaves Black dead, because that dame is a liberty for the big eye.
+- **Why checkable:** Confirm the alias. Read the 2- and 3-liberty small-eye counts. Read the “Black is dead” / shared-dame sentences.
+- **Notes:** Batch 1 already folded the big-eye table. These pages are the proverb, alias, and small-eye base cases.
+
+### InsideLiberties/Discussion asks what “group” means when empties between the groups are not physically shared
+
+- **Page:** [InsideLiberties/Discussion](https://senseis.xmp.net/?InsideLiberties/Discussion)
+- **Claim:** Jasiek’s only comment: what is a “group” here, and what if there are intersections between the two groups that are not physically shared? The discussion prints no answer and no new count.
+- **Why checkable:** Read the two questions. Confirm there is no reply on the dump page.
+- **Notes:** The extractor currently treats physically shared empty points as inside liberties.
+
+### Remaining unread pages after Batch 10
+
+This batch folded the capturing-race exercise series and the scoring pages named after Batch 9. Still available: `CapturingRaceExercise31` (index `?`), Exercise 24 and 26 Solution pages (`?`), `TsumegoFromGames98Part5`, `MaximumUnfillablePointsInSekiQuestion`, `RecognizingAnEye`, `RealEye`, `TwoEyeFormation`, `KillingShapes` re-read, `ShortageOfLiberties` re-read, and `LifeAndDeath` overview. Humour was not in this batch.
+
+## High-value pages still not fully folded after Batch 10
+
+Batch 10 read CapturingRaceExercise 1–30 and the scoring pages `OddEyedSeki`, `Hanezeki`, `MathematicsOfScoring`, and `TerritoryAndAreaScoring`. Still available: Exercise 31 (`?`), missing Solution pages for 24 and 26, `MaximumUnfillablePointsInSekiQuestion`, and the eye-recognition pages named above.
+
+## Batch 10 sweep stats
+
+- Round check: `NEXT_TASKS.md` still Round 5; no Round 6 / `NEW_ASSIGNMENT`
+- HTML pages fully read: exercise index, exercises 1–30, surviving solutions/attempts, OddEyedSeki, Hanezeki, Hanezeki/Discussion, MathematicsOfScoring, TerritoryAndAreaScoring, FourIsFive alias, MeAriMeNashi, BigEyeWinsSemeai, SmallEyeLiberties, InsideLiberties/Discussion
+- Missing dump pages: Exercise 24 Solution, Exercise 26 Solution, Exercise 31
+- Alias pages: Exercise 27 → TsumegoFromGames98Part5; FourIsFive… → BigEyeLiberties; HaneSeki → Hanezeki
+- Batches 1–9 prefix sha256 before this append: `672c3a3f1a1161197e27403ae02bd24f6ec2cca444c916ce7acefd71208af10d`
+- New checkable findings this batch: 20

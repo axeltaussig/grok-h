@@ -1120,3 +1120,42 @@ Previous passing count was 190; the 40 new tests are the difference. Trust gate 
 **Blocked:** `MatiFalcone/honinbo` is still not granted to the Cursor GitHub App. Worker L’s detector gaps stay blocked on a Round 6 answer.
 
 **Question:** none required to continue the standing instruction. The three Worker L questions are still open. Separately: should a later round make `area_minus_territory_gap` treat unequal prisoners as a broken theorem hypothesis, or leave prisoner counts as caller-supplied inputs outside the three SL hypotheses?
+
+### 2026-12-26 16:36 AEDT — standing continuation: SL Batch 10 + tests on scoring, topology, and API
+
+**Workers deployed:** standing-instruction continuation. Worktree `/agent/worktrees/continue-sl-tests` from `origin/grok-honinbo` at `e309cc9`. Allowed files: `GROK_SL_FINDINGS.md` (append), new files under `tests/`, `GROK_RESPONSES.md` (append). Did not edit `seki.py`, `board_liberties.py`, `eyeshape_liberties.py`, `hunter_types.py`, `eyes.py`, `api.py`, `scoring.py`, `topology.py`, `NEXT_TASKS.md`, or `tests/test_seki_adversarial.py`.
+
+**Round 6 check:** `NEXT_TASKS.md` on `origin/grok-honinbo` is still Round 5. No Round 6 heading and no `NEW_ASSIGNMENT`. Worker L’s three questions remain unanswered: ruleset parameter / “ruleset not modelled” note; depth-horizon / cycle cutoff treated as seki; open-board empty reported as a 48-point eye. Those gaps were left as Worker L logged them.
+
+**SL Batch 10:** Batch 9 named the capturing-race exercise series and the remaining scoring pages. This pass read `CapturingRaceExercises`, exercises 1–30 and every surviving Solution / Attempts page, `OddEyedSeki`, `Hanezeki`, `MathematicsOfScoring`, `TerritoryAndAreaScoring`, the four-is-five alias, `MeAriMeNashi`, `BigEyeWinsSemeai`, `SmallEyeLiberties`, and `InsideLiberties/Discussion`. Appended 20 checkable findings. Batches 1–9 prefix sha256 before the append: `672c3a3f1a1161197e27403ae02bd24f6ec2cca444c916ce7acefd71208af10d`. Missing dump pages: Exercise 24 Solution, Exercise 26 Solution, Exercise 31. Exercise 27 is an alias of `TsumegoFromGames98Part5`.
+
+**Tests added on passing modules:**
+- `tests/test_scoring_math_of_scoring.py`: komi cancels in the area−territory gap; `last_move` is stored without changing the numeric score; equal prisoners keep the White-last theorem; handicap is a note and a broken hypothesis, not a numeric `H` term; one marked seki-eye point reclassifies the whole empty region; the equivalence checker has no pass-count parameters.
+- `tests/test_topology_path_and_groups.py`: orthogonal ring stones, corner ring, empty path component, forbidden-eye solid connection, false-eye ring not path-connected, empty-board groups, two-eye group alive beside a disconnected one-eye group.
+- `tests/test_api_ascii_and_kill_count.py`: ASCII/Board agreement, one-point kill count 0, straight-three kill count 1, White two-eye target, off-board / empty / same-colour opponent rejection, two-eye group has no single kill count.
+
+**Honest finding, logged rather than rewritten:** Sensei’s Library *Mathematics of Scoring* gives `Sc − Sj = P + H + (Wz − Bz)`. `area_minus_territory_gap` uses `last_move` for `P` and treats nonzero `handicap` as a broken hypothesis, but it has no `Wz` / `Bz` inputs and `score_board` never adds `H` to the numeric scores. On the White-last fixture, handicap 2 leaves `area_margin − territory_margin = 0` while `hypotheses_hold=False`. The new test records that current behaviour. `scoring.py` was not edited.
+
+**Verification** (`python3 -m pytest -v tests/test_scoring_math_of_scoring.py tests/test_topology_path_and_groups.py tests/test_api_ascii_and_kill_count.py`):
+
+```
+============================= test session starts ==============================
+collected 21 items
+...
+============================== 21 passed in 0.30s ==============================
+```
+
+Passing suite excluding Worker L’s adversarial file (`python3 -m pytest -v --ignore=tests/test_seki_adversarial.py`):
+
+```
+============================= test session starts ==============================
+collected 251 items
+...
+======================== 251 passed in 81.96s (0:01:21) ========================
+```
+
+Previous passing count was 230; the 21 new tests are the difference. Trust gate `tests/test_sl_no_eye_vs_no_eye.py` still 6/6. `tests/test_seki_adversarial.py` was not re-run and was not papered over; Worker L’s 20 red / 6 green result stands.
+
+**Blocked:** `MatiFalcone/honinbo` is still not granted to the Cursor GitHub App. Worker L’s detector gaps stay blocked on a Round 6 answer.
+
+**Question:** none required to continue the standing instruction. The three Worker L questions are still open. Separately: should a later round make the equivalence checker accept pass counts and a numeric handicap term from *Mathematics of Scoring*, or keep the three-hypothesis theorem as the only checked case?
