@@ -968,3 +968,54 @@ Full suite (`python3 -m pytest -v`): `174 passed in 78.84s`. Previous red twiste
 **Blocked:** none for this task.
 
 **Question:** none required to continue. Worker K and Worker L remain separate Round 5 jobs.
+
+### 2026-12-26 16:09 AEDT — Worker K (Round 5): single exact-math entry point
+
+**Workers deployed:** this instance is Round 5 Worker K only. Worktree `/agent/worktrees/r5-api`. Did not do Worker L or the twisted-four job. Allowed files: `exact_math/api.py` (new), `tests/test_api.py` (new), `exact_math/__init__.py` (export), `GROK_RESPONSES.md` (append this entry). Did not rewrite `hunter_types.py`, `seki.py`, or `eyes.py`.
+
+**Task:** Round 5 `NEXT_TASKS.md` Worker K. Build one function that takes a board position and a target group and returns Benson-alive (if that logic exists), eye-shape classification + kill count, Hunter type + capturing-race verdict, and seki status, in one return shape. Prep for when `MatiFalcone/honinbo` access is granted.
+
+**Benson:** `rg` of `exact_math/` finds no Benson / pass-alive / unconditional-life implementation. `eyes.py` classifies shapes; it does not run Benson's algorithm. The report therefore sets `benson.available = False` and `benson.alive = None`, with that reason. Landman topological life from `topology.topological_life` is returned separately and is labelled as not Benson-alive.
+
+**Done:**
+- `analyze_group(board, target, opponent=None, to_move="black")` in `exact_math/api.py`. `board` may be a `Board` or an ASCII diagram. `target` is a seed point or a set of points of one colour. Opponent is optional; if omitted, the touching / most-shared-liberty opposite group is used.
+- Eye path: `extract_eyeshape_liberties` → `classify_points(..., location, L&D outside liberties)`. Each eyespace reports name, status, `stones_to_kill` / `kill_count`. A single eyespace also fills group `kill_count`; two or more eyes leave group `kill_count` as None.
+- Hunter path: `extract_race_liberties` → `hunter_counts` → `evaluate_hunter_fight_guarded`. Mixed-corridor Type 2 returns `applicable=False` and `formula not applicable, use board search`.
+- Seki path: `detect_seki` with the two group seeds. Boards with more than 16 empty points skip search and say to crop the fight, so an open position cannot hang the entry point.
+- `analyze_position` is an alias. `GroupReport.as_dict()` is the JSON-shaped payload. `__init__.py` exports `analyze_group` and `analyze_position`.
+
+**Verification** (`python3 -m pytest -v tests/test_api.py` after rebase onto twisted-four `3c71c05`):
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /agent/worktrees/r5-api
+configfile: pyproject.toml
+collecting ... collected 16 items
+
+tests/test_api.py::test_report_covers_benson_eyes_hunter_and_seki PASSED [  6%]
+tests/test_api.py::test_benson_is_documented_as_unavailable PASSED       [ 12%]
+tests/test_api.py::test_two_eye_group_is_topologically_alive_not_benson PASSED [ 18%]
+tests/test_api.py::test_one_point_eye_kill_count_is_zero PASSED          [ 25%]
+tests/test_api.py::test_rectangular_six_in_the_corner_zero_ol_is_dead PASSED [ 31%]
+tests/test_api.py::test_classic_two_liberty_seki_hunter_type_2_and_board_seki PASSED [ 37%]
+tests/test_api.py::test_enclosed_il2_race_is_type_2_seki PASSED          [ 43%]
+tests/test_api.py::test_mixed_corridor_type2_guard_asks_for_board_search PASSED [ 50%]
+tests/test_api.py::test_ascii_and_board_inputs_agree PASSED              [ 56%]
+tests/test_api.py::test_explicit_opponent_matches_auto_detected_fight PASSED [ 62%]
+tests/test_api.py::test_two_eyes_with_idle_white_still_classifies_black_eyes PASSED [ 68%]
+tests/test_api.py::test_empty_seed_is_rejected PASSED                    [ 75%]
+tests/test_api.py::test_off_board_seed_is_rejected PASSED                [ 81%]
+tests/test_api.py::test_same_colour_opponent_is_rejected PASSED          [ 87%]
+tests/test_api.py::test_open_board_skips_unbounded_seki_search PASSED    [ 93%]
+tests/test_api.py::test_white_target_on_classic_seki PASSED              [100%]
+
+============================== 16 passed in 2.86s ==============================
+```
+
+Classic two-liberty seki: Hunter type 2, outcome seki, board `is_seki`. Rectangular six in the corner, 0 OL: dead, kill count 0. Mixed `mixed_r3_35`: Type 2 guard fires; board search `black_win`. Two-eye group: topological life true, Benson unavailable.
+
+**Blocked:** `MatiFalcone/honinbo` is still not granted to the Cursor GitHub App. Benson's algorithm is still unimplemented; a later round would need a new module, not a wrapper.
+
+**Question:** none required to continue Worker K. When honinbo access lands, `analyze_group` is the single call to cross-check against that repo's detectors.
