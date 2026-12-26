@@ -374,3 +374,54 @@ Full suite on this worktree: 75 passed in 0.45s. Trust gate still 6/6.
 **Blocked:** none for Worker G. Caller still supplies `location` and `outside_liberties`; this module does not read a board.
 
 **Question:** none required to continue Worker G. Worker E’s board extractor can pass corner location and OL into this classifier.
+
+### 2026-12-26 15:03 AEDT — Worker E (concurrent): board-to-liberty-counts extractor
+
+**Workers deployed:** this instance is Worker E only. Worktree `/agent/worktrees/worker-e`. Did not do F, G, or H. Allowed files: `exact_math/board_liberties.py` (new), `tests/test_board_liberties.py` (new), `GROK_RESPONSES.md` (append this entry). Did not touch `hunter_types.py`, `seki.py`, `eyes.py`, `GROK_SL_FINDINGS.md`, or Worker F’s test file.
+
+**Task:** `NEXT_TASKS.md` Round 2 Worker E. Round 1 (`hunter_types.py`, `semeai.py`) takes hand-fed OL/EL/IL. This extractor computes those counts from a board for two fighting groups, including the corner/side eyespace correction: centre and side squared four = 5 EL, corner squared four = 3 EL (2 after the preventing play).
+
+**Done:**
+- `extract_race_liberties(board, black, white)` returns OL, EL, eye size, exclusive count, and shared IL, plus the actual points.
+- Same-colour chains that share a liberty with the opponent are merged, except nakade prisoners sitting inside the opponent’s eye.
+- Eye liberties use the centre table 1,2,3,5,8,12,17, then subtract stones inside. Side/edge squared four stays 5. Corner squared four is 3, or 2 after the owner fills the preventing point. Corner bulky five uses the inner-eye test (shrinks vs stays big). Corner six-point counts 6, not 11/12.
+- `hunter_counts(race)` packs the three numbers `SideEyes` expects. `find_fighting_race(board)` picks the opposite-colour pair that shares the most liberties.
+- Classic two-liberty seki extracts IL=2, OL=0/0 and feeds Hunter type 2 as seki.
+
+**Verification** (`python3 -m pytest -v tests/test_board_liberties.py`):
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /agent/worktrees/worker-e
+configfile: pyproject.toml
+collecting ... collected 18 items
+
+tests/test_board_liberties.py::test_centre_eye_liberty_table PASSED      [  5%]
+tests/test_board_liberties.py::test_classic_seki_shared_liberties_are_inside_not_outside PASSED [ 11%]
+tests/test_board_liberties.py::test_no_eye_race_shared_points_touch_both_colours PASSED [ 16%]
+tests/test_board_liberties.py::test_open_liberties_are_outside_not_eyes PASSED [ 22%]
+tests/test_board_liberties.py::test_centre_squared_four_is_five_eye_liberties PASSED [ 27%]
+tests/test_board_liberties.py::test_side_squared_four_stays_five_liberties PASSED [ 33%]
+tests/test_board_liberties.py::test_corner_squared_four_is_three_liberties_not_five PASSED [ 38%]
+tests/test_board_liberties.py::test_corner_squared_four_after_preventing_inner_eye_is_two PASSED [ 44%]
+tests/test_board_liberties.py::test_one_point_eye_counts_as_one_eye_liberty PASSED [ 50%]
+tests/test_board_liberties.py::test_two_point_eye_counts_as_two_eye_liberties PASSED [ 55%]
+tests/test_board_liberties.py::test_extracted_counts_feed_hunter_types PASSED [ 61%]
+tests/test_board_liberties.py::test_find_fighting_race_on_classic_seki PASSED [ 66%]
+tests/test_board_liberties.py::test_physical_shared_points_are_not_counted_as_outside PASSED [ 72%]
+tests/test_board_liberties.py::test_exclusive_is_outside_plus_eye_liberties PASSED [ 77%]
+tests/test_board_liberties.py::test_centre_and_corner_squared_four_differ_by_two_liberties PASSED [ 83%]
+tests/test_board_liberties.py::test_centre_bulky_five_is_eight_eye_liberties PASSED [ 88%]
+tests/test_board_liberties.py::test_nakade_stone_subtracts_from_big_eye_liberties PASSED [ 94%]
+tests/test_board_liberties.py::test_outside_liberties_exclude_eye_points PASSED [100%]
+
+============================== 18 passed in 0.08s ==============================
+```
+
+Full suite on this worktree after rebasing onto `e1a7e9a` (Workers G and H already landed): 93 passed in 0.26s.
+
+**Blocked:** none for Worker E. Approach-move / fighting-liberty adjustments are still not folded into OL; the extractor reports physical exclusive liberties.
+
+**Question:** `hunter_types.SideEyes.small_eye` still requires `size <= 3`, so a corner squared four with `eye_size=4` and `eye_liberties=3` is classified as a big eye by Hunter even though the extra liberties are void. This worker was not allowed to edit `hunter_types.py`. Should a later round treat `EL <= size` as small regardless of size?
