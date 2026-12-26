@@ -1726,3 +1726,208 @@ Batch 8 read `UnderTheStonesProblem12` and `/Solution` in full, including SGFs, 
 - Live Attempts URL: 404
 - Batches 1–7 prefix sha256 before this append: `40786f7be1f30a35f12468b078cc7d4ba4cdb5118698b6a744f31ff2c2d36b7d`
 - New checkable findings this batch: 12
+
+## Batch 9 — remaining high-value SL pages after the Batch 8 remainder closed
+
+`NEXT_TASKS.md` on `origin/grok-honinbo` is still Round 5. No Round 6 heading and no `NEW_ASSIGNMENT` exist. Worker L’s three seki/extractor questions are unanswered, so this pass does not edit `seki.py`, `eyeshape_liberties.py`, or `tests/test_seki_adversarial.py`. Batch 8 closed the named Under-the-Stones remainder. This batch mines high-value pages that earlier remainder lists never named and that Batches 1–8 had not read in full. Batches 1–8 above are unchanged. This batch adds **26** checkable findings.
+
+Pages read in full from the 2009 CHM dump, including SGF diagrams where the HTML is diagram-led: `APathologicalSeki`, `CanASekiHaveDamezumari`, `DoubleDamezumari` (alias), `DoubleKoSeki` plus `/Discussion`, `ScoringIssuesInSeki`, `SekiInsideTheBulkyFive`, `SekiInTheCorner`, `SekiInTheCornerExample1` (alias), `SekiInTheCornerExample2`, `EyesWinSemeais`, `EyesWinCapturingRaces` (alias), `SemiEyesWinSemeais` plus `/Discussion`, `FalseEyeLife`, `TerritoryScoringVersusAreaScoring` (alias), `EquivalenceScoring`, `DameUnderAreaScoring`, `SenteSeki`, `GoteSeki`, `SekiExamples` and `SekiExample1`–`4`, `WalkieTalkieEightInTheCorner`, `AlmostAlmostFill`, `EyeLibertiesIfAlmostAlmostFilled`, `SubtlePointAboutApproachMoves`, `DoubleApproachMove` (joseki alias), `BigEyeLibertiesExample1`–`3`, `BigEyeLiberties/Discussion`, `StraightFourBentFourTwistedFourComments`, `CapturingRaceExamples`, `CapturingRace/Discussion`, `AreaScoring`, `TerritoryScoring`, `ChineseScoring`, `JapaneseScoring`, `JapaneseScoringSpecialRulings`, `GroupTax`, `StoneScoring`, `InsideLiberties`, `OutsideLiberty` (alias), `NeutralPoint` (alias), `Dame`, `Damezumari` (alias), `PassAlive`, `UnconditionalLife`, `TopologicalLife`, `FalseEye`, `TwoHeadedDragon/Discussion`, `ApproachMove/Discussion`, `EyesThatLoseLibertiesExample1`, `BensonsAlgorithm/Discussion`, `PermanentSeki`, `SeeingATemporarySeki`, `SekiUnambiguousDefinitionDiscussion`, `ColorblindSuperko` plus `/solution`, `PositionalVsSituationalSuperko`, `BentFourInTheCornerExercises` Solutions 1–4. Humour / catalogue pages read and not folded as formulas: `GroupScoring`, `SchrodingersSeki`, `GetStrongAtSemeai`, `GlobalSeki`.
+
+### Pathological seki: Black `a` then White `b` loses the capturing race
+
+- **Page:** [APathologicalSeki](https://senseis.xmp.net/?APathologicalSeki); SGF `04a9910b9392c0df838ae0fde024c1dc`
+- **Claim:** Newman’s diagram is labelled **Twisted, huh?** Black to play. Label `a` is `ih`. If Black plays `a`, White answers `b` and Black loses the capturing race. Newman treats the shape as a way to build seki-like positions with arbitrarily many shared liberties. Dansc’s continuation diagram plays a longer sequence that ends as an ordinary seki. Newman’s later diagram has White reduce the weaker Black group instead; Bill says that line still loses sente.
+- **Why checkable:** Load the setup SGF, confirm `PL[B]` and label `a` at `ih`. Play Black `ih` and the printed White reply, then count the capturing-race liberties named on the page.
+- **Notes:** The page is an unfinished construction note, not a settled SL status table. The checkable sentence is the `a`/`b` capturing-race loss.
+
+### A seki is not damezumari; giving one extra liberty can leave seki or turn it into a race
+
+- **Page:** [CanASekiHaveDamezumari](https://senseis.xmp.net/?CanASekiHaveDamezumari); SGFs `0e0b3177887b0483b026e54f745b7b65`, `8852596aa3185457df7b830edd188e7e`, `3beaf0ffe9bf703bc90afafe89f15d18`, `4e17efa843790e2279be44b67f2b36cf`
+- **Claim:** First diagram: seki, because Black cannot approach the circled point without shortage / atari. If Black had an outside liberty, the two White stones could be captured. Bill: seki itself is not a shortage problem; shortage appears only if one side tries to capture. Later diagrams: adding a liberty to both sides can leave seki; adding only Black a liberty can still leave seki; one extra Black **outside** liberty lets Black win the semeai by playing first. Losing that race is described as White losing the semeai, not as White having damezumari.
+- **Why checkable:** On the first SGF, confirm the circled approach is self-atari for Black. On the “give just me a liberty” SGF, add the printed Black liberty and check whether the race is still seki or a sente win.
+- **Notes:** `DoubleDamezumari` is only an alias of `DoubleShortageOfLiberties`, already folded in Batch 1. Alias pages add no new count.
+
+### Double-ko seki: taking `a` is answered at `b`; Japanese seki scores no points
+
+- **Page:** [DoubleKoSeki](https://senseis.xmp.net/?DoubleKoSeki) and `/Discussion`
+- **Claim:** In the printed double-ko seki, if Black takes at `a` White takes at `b`, and vice versa. The first player to take cannot continue locally. Under Japanese rules this seki, like all seki, gives no points to either player. The same shape supplies an unlimited number of unremovable ko threats, which the page cites as a reason some rulesets want superko. The discussion page adds no new count; it only argues for keeping the redundant page.
+- **Why checkable:** Play the two ko takes in either order. Confirm the first taker has no local continuation. Confirm the Japanese scoring sentence.
+- **Notes:** Batch 1 already recorded that double-ko seki is not a ko threat under superko. This page is the dedicated statement of the `a`/`b` cycle and the Japanese zero score.
+
+### ScoringIssuesInSeki is an index of the seven seki-with-eyes questions plus odd-eyed seki
+
+- **Page:** [ScoringIssuesInSeki](https://senseis.xmp.net/?ScoringIssuesInSeki)
+- **Claim:** The page body is a list: Seki with eyes question 1 through 7, then Odd eyed seki. It prints no extra scoring formula. Path neighbours are `Hanezeki` and `OddEyedSeki`.
+- **Why checkable:** Read the eight listed titles. Confirm there is no independent numeric claim.
+- **Notes:** Questions 1–7 were already used as Worker L fixtures. This index does not settle those red tests.
+
+### Seki inside the bulky five: Black first can make seki; White first kills
+
+- **Page:** [SekiInsideTheBulkyFive](https://senseis.xmp.net/?SekiInsideTheBulkyFive); SGF `df16d400d6455c0b0908b94571a92bd0`
+- **Claim:** The shape is a seki that the page itself calls unlikely in a real game. Black to live. Black’s first connecting play is already assumed. If White later plays first at the vital point and Black is not already connected, Black dies. If White plays the other interior point, the next diagram is a different seki. Black can throw in to start a bad ko; if that ko would profit Black, White can play to make the other seki. Charles found a 1936 Hashimoto–Iwamoto near-miss in which preventing the seki might have cost one point of teire.
+- **Why checkable:** Load the seki SGF. Confirm the circled Black stones. Play White first at the vital point on the unconnected shape and confirm Black’s death sentence.
+- **Notes:** This is a named seki type already listed in the Batch 1 method line; the vital-point / White-first death split was not previously written down from this page.
+
+### Seki in the corner example 2 is Japanese seki and one Chinese/Ing point for Black
+
+- **Page:** [SekiInTheCorner](https://senseis.xmp.net/?SekiInTheCorner), [SekiInTheCornerExample2](https://senseis.xmp.net/?SekiInTheCornerExample2); SGF `f1aa61591e7968af7fe7dbef71757c10`
+- **Claim:** Example 1 is an alias of `WalkieTalkieEightInTheCorner`. Example 2: under Japanese rules the position is seki, citing the one-false-eye seki example. The page’s test: if neither Black nor White has a useful first move to capture the other, it is seki. Under Chinese and Ing rules Black receives **one** point for the circled empty intersection, plus points for Black stones.
+- **Why checkable:** Load the SGF, confirm circle `ac`. Read the Japanese seki sentence and the Chinese/Ing one-point sentence.
+- **Notes:** This is the same ruleset split already folded from CountingPointsInSeki, now on a corner fixture with an explicit one-point Chinese/Ing award.
+
+### Walkie-talkie eight in the corner: seki, throw-in ko, or collapse
+
+- **Page:** [WalkieTalkieEightInTheCorner](https://senseis.xmp.net/?WalkieTalkieEightInTheCorner); SGF `8b901656f2a19becfe3778759fb57cc1`
+- **Claim:** The eight-point corner shape has a cutting point. White can make seki in the corner. If Black lacks ko threats, seki is the best Black can get. Under Japanese rules the group then counts as **one** point for Black, because the marked White stone is a prisoner. If Black is komaster, Black can start a throw-in ko; either player can make the ko, the other takes first. White’s first play at the marked failure point lets Black make two eyes at either of two named points. A later KGS line: the other White play also makes seki; a third point invites ko.
+- **Why checkable:** Load the setup SGF, confirm White to play and circle `bq`. Read the Japanese one-point sentence and the seki / ko / two-eye branches.
+- **Notes:** Batch 3 folded walkie-talkie seven. This eight-point corner page is the seki/ko split for the larger shape.
+
+### Almost-almost fill: two remaining inside liberties; L/S table gives dead, alive, or seki
+
+- **Page:** [AlmostAlmostFill](https://senseis.xmp.net/?AlmostAlmostFill); SGF `706ead3b805c728fd5c7b83d4d5d3470`
+- **Claim:** Almost-almost fill means all but two inside liberties are filled. Results depend on the large group’s outside liberties (`L0`/`L1`/`L2`), the small group’s killing-shape status (`S0`–`S3`), and who moves first. Outcomes: `R1` large dead / small alive; `R2` large alive / small dead; `R3` both alive in seki. With the large group first: `S0` is always `R1`; `S1` is always `R3`; `S2` is `R1` at `L0` and `R2` otherwise; `S3` is `R3` at `L0` and `R2` otherwise. With the small group first: `S0` always `R1`; `S1` always `R3`; `S2` always `R1`; `S3` is `R3` except `R2` at `L2`. The worked seki-with-threats diagram is seki; `a` and `b` are miai. Black’s threat is worth 6 points; White’s threat is worth 34. Ko is ignored by the table.
+- **Why checkable:** Read both 3×3 result tables. On the seki SGF, confirm labels and that playing both `a` and `b` is the `S0` / `R1` kill.
+- **Notes:** Batch 2 folded ordinary almost-fill. This page is the two-liberty remainder of that tesuji.
+
+### Almost-almost-filled eye liberties are the triangular sum plus two
+
+- **Page:** [EyeLibertiesIfAlmostAlmostFilled](https://senseis.xmp.net/?EyeLibertiesIfAlmostAlmostFilled)
+- **Claim:** If the filling stones form a killing shape that can extend to another killing shape, effective liberties equal the sum of the first N naturals, one per filling stone, plus two for the unfilled spots: `(0)+2=2`, `(0+1)+2=3`, `(0+1+2)+2=5`, `(0+1+2+3)+2=8`, `(0+1+2+3+4)+2=12`.
+- **Why checkable:** Add each printed line. Confirm the last value is 12, matching the Batch 1 `6=12` table for a six-stone fill of a larger eye.
+- **Notes:** This is Pauli’s capturing-race count, not a physical empty-point count.
+
+### Big-eye examples: 4=5, reduced 5=7, reduced 6=11; discussion explains why 4 is not 6
+
+- **Page:** [BigEyeLibertiesExample1](https://senseis.xmp.net/?BigEyeLibertiesExample1), Example2, Example3, [BigEyeLiberties/Discussion](https://senseis.xmp.net/?BigEyeLiberties/Discussion)
+- **Claim:** Example 1: a four-point internal eye is worth five liberties; White with sente captures Black despite Black’s five outside liberties. Example 2: a five-point eye is worth eight, but one Black stone already inside reduces the count to **7**; White with sente still wins against seven Black outside liberties. Example 3: a six-point eye is worth twelve, reduced to **11** by one inside Black stone; White with sente wins against eleven outside liberties. Discussion: after Black’s third throw-in, White’s capturing stone cancels Black’s third stone, so the four-space count is 5, not 3+3=6. Capturing a big eye refreshes liberties to 3; leaving the throw-in leaves 1.
+- **Why checkable:** Read each example’s reduced liberty sentence. Add the discussion’s canceling-stone explanation to the 4=5 claim already folded in Batch 1.
+- **Notes:** The centre table 4=5 / 5=8 / 6=12 was already in Batch 1. The reduced 7 and 11 counts and the canceling-stone reason were not.
+
+### Straight / bent / twisted four die if both middle points are occupied
+
+- **Page:** [StraightFourBentFourTwistedFourComments](https://senseis.xmp.net/?StraightFourBentFourTwistedFourComments); SGF `38c9f17dd4c6ea39dd00ba3c089d5c5e`
+- **Claim:** Straight four, bent four, and twisted four are normally alive because the two middle points are miai. If the opponent already occupies **both** middle points of a completely surrounded four-space, the group is dead, not seki. White cannot play either remaining end without self-atari. If Black plays first, Black ataris, White captures three stones, and the remainder is a three-space eye whose centre Black can fill. External liberties can be filled first, then the same proof applies.
+- **Why checkable:** Load the straight-four SGF, confirm both middle points hold Black stones. Play the printed atari / capture / centre fill.
+- **Notes:** This is the occupied-vital-point converse of the living four-space rule already in the eye classifier.
+
+### Capturing-race examples: fill shared last; one eye can beat a larger naive count; approach adds a liberty
+
+- **Page:** [CapturingRaceExamples](https://senseis.xmp.net/?CapturingRaceExamples); SGFs `41d653d36024e2ed97266f0c92210ced`, `4b88f43c1bfd05520f7baaf4adb5015e`, `e1fd3dcefb0f4a35e180ec538427baf2`
+- **Claim:** Simple race: both groups have five liberties and share fewer than two; equal exclusive liberties, starter wins. Point `a` is shared. Attack exclusive liberties first and shared liberties last; filling `a` first drops the attacker to one fewer liberty. One-eye race: Black’s naive 6 against White’s 5 still loses even with sente. Approach-move race: both sides show three physical liberties, but Black cannot win even with sente, because the approach play gives White one extra liberty.
+- **Why checkable:** Count five and five on the first SGF. Play Black at shared `a` first and confirm the liberty drop. Read the one-eye and approach sentences.
+- **Notes:** `CapturingRace/Discussion` adds that inside liberties belong to the stronger party in eye-vs-no-eye and big-vs-small, so the weaker side may fill OL or IL in either order; filling IL last remains a good habit.
+
+### Eyes win semeais is a deceptive proverb; semi-eyes is a corner proverb, not a formula
+
+- **Page:** [EyesWinSemeais](https://senseis.xmp.net/?EyesWinSemeais), alias [EyesWinCapturingRaces](https://senseis.xmp.net/?EyesWinCapturingRaces), [SemiEyesWinSemeais](https://senseis.xmp.net/?SemiEyesWinSemeais)
+- **Claim:** “Eyes win semeais” is a short translation of *me ari me nashi* and is deceptive; the full rule is the eye-versus-no-eye capturing race. `EyesWinCapturingRaces` is only an alias. Semi-eyes: Byorgey’s corner position is guessed to be seki regardless of who moves. White’s 1-1 “pseudo eye” / “weak eye” is called a semi-eye, yielding the unofficial proverb “Semi Eyes Win Semeais.” Discussion: Gronk says capturing races should be read out, not proverb’d.
+- **Why checkable:** Confirm the alias. Read the deceptive-translation sentence and the semi-eye definition.
+- **Notes:** Batch 1 already recorded that eyes can lose a race when making the eye removes a liberty. These pages are the proverb and alias statements of that family.
+
+### False-eye life names three different shapes; false eye itself is not an eye
+
+- **Page:** [FalseEyeLife](https://senseis.xmp.net/?FalseEyeLife), [FalseEye](https://senseis.xmp.net/?FalseEye); SGF `7710b00c6275f25e28ae8e87c6b8091f`
+- **Claim:** False Eye Life can mean the two-headed dragon, a seki with false eyes, or moonshine life. A false eye looks like an eye and is not one. Edge false eyes usually have at least one opposing diagonal stone; centre false eyes usually have at least two. In the printed group, point `a` is the false eye: the marked Black stone is incompletely connected, and filling exterior `b` and `c` puts two Black stones in atari. Connecting at `a` removes the “eye.” A throw-in is the common way to destroy such an eye.
+- **Why checkable:** Read the three-way FalseEyeLife list. On the FalseEye SGF, confirm the circled false eye and the `b`/`c` atari sentence.
+- **Notes:** Topology tests already cover the dragon and seki-with-false-eyes diagrams. This batch records the taxonomy page and the ordinary false-eye diagram.
+
+### Equivalence scoring is area scoring counted as territory, including seki eyes
+
+- **Page:** [EquivalenceScoring](https://senseis.xmp.net/?EquivalenceScoring); aliases [TerritoryScoringVersusAreaScoring](https://senseis.xmp.net/?TerritoryScoringVersusAreaScoring)
+- **Claim:** AGA and French rules use pass stones: a pass gives one prisoner to the opponent, and White must make the last pass. With those two rules, territory counting **including territory in seki** plus prisoners equals area counting. Handicap: under area scoring Black gives White one point for each handicap stone except the first; under territory counting those extra points are not exchanged. A two-point White seki eye scores two more for White under Chinese counting than under Japanese counting. Ikeda’s rule goes the other way: if White passes first, move half a point from Black to White, making area counting match territory counting **that counts seki territory**. The page knows of no trick that makes area scoring match Japanese territory counting that drops seki eyes. `TerritoryScoringVersusAreaScoring` is only an alias of `TerritoryAndAreaScoring`.
+- **Why checkable:** Read the pass-stone / White-last-pass rule and the seki-eye counting sentence. Confirm the alias page has no extra formula.
+- **Notes:** Batch 1 folded the no-seki-eye equivalence theorem. This page is the AGA counting procedure and the seki-eye exception.
+
+### Dame under area scoring: odd dame → mover is dame-master; half-point ko is 1⅓
+
+- **Page:** [DameUnderAreaScoring](https://senseis.xmp.net/?DameUnderAreaScoring), [Dame](https://senseis.xmp.net/?Dame)
+- **Claim:** Under area scoring a dame is an empty point worth 2 points in gote to whoever plays it. If it is your move and an odd number of dame remain, you are dame-master. In an even game, if the dame-master also plays the first dame, nobody has passed, and there is no seki, territory and area scores differ by one. A half-point ko is worth 1⅓ by miai counting, dame worth 1, so fighting the ko is usually better than filling dame. Last dame: take the ko if ko-master, otherwise the dame. Even dame: the opponent can use dame as ko threats. Odd dame: you can fill the ko and remain dame-master. `Dame` itself has two meanings: a physical liberty, and a neutral point. Territory scoring awards nothing for filled dame; area scoring does award those points. `NeutralPoint` is an alias of `Dame`.
+- **Why checkable:** Read the odd/even dame-master rule and the 1⅓ / 1 comparison. Confirm the two Dame meanings and the alias.
+- **Notes:** Batch 3 already recorded last-dame `{1|-1}` and odd-dame tedomari. This page is the dame-master induction and the half-point-ko comparison.
+
+### Area score is surrounded empty plus stones; Japanese territory traditionally drops seki empties
+
+- **Page:** [AreaScoring](https://senseis.xmp.net/?AreaScoring), [TerritoryScoring](https://senseis.xmp.net/?TerritoryScoring), [ChineseScoring](https://senseis.xmp.net/?ChineseScoring), [JapaneseScoring](https://senseis.xmp.net/?JapaneseScoring), [JapaneseScoringSpecialRulings](https://senseis.xmp.net/?JapaneseScoringSpecialRulings)
+- **Claim:** Area score = empty points only your stones surround + your stones on the board. Used by Chinese, AGA, and Ing. Territory score = territory + prisoners, after dead stones are removed. Japanese and Korean rules use territory scoring. Traditionally empty points in seki are not territory, but Lasker-Maas and Spight territory rules do count them. `ChineseScoring` and `JapaneseScoring` are deprecated redirects. `JapaneseScoringSpecialRulings` is deprecated; Spight writes that Japanese rules no longer require those special L&D rulings.
+- **Why checkable:** Read the two score definitions and the seki-empty sentence. Confirm the three deprecated pages add no formula.
+- **Notes:** The scoring module already implements the typical area / Japanese-territory split. These pages are the SL definitions behind that split.
+
+### Group tax deducts one point per eye needed for life; stone scoring fills until only two eyes remain
+
+- **Page:** [GroupTax](https://senseis.xmp.net/?GroupTax), [StoneScoring](https://senseis.xmp.net/?StoneScoring), [HistoryOfChineseScoring](https://senseis.xmp.net/?HistoryOfChineseScoring)
+- **Claim:** Group tax deducts one point for each eye a living group needs. Traditional stone scoring fills all territory except the two eyes, then counts stones; that equals modern area scoring with a one-point tax per needed eye. Worked stone-scoring game 1: Black 17, White 15, margin 2, matching area 19–17 and territory 5–3. Game 2: stone scoring White wins by 2, while area and territory are jigo, because Black has more groups. Group-tax seki example, Bill’s area-plus-tax count: White 33, Black 27. One-eye seki groups are taxed one each; a no-eye seki group is not taxed for an eye. Ancient territory scoring with group tax is offered as a historical reason Japanese scoring later dropped seki eyes.
+- **Why checkable:** Recompute 17−15=2 and the printed area/territory margins. Read Bill’s 33 / 27 tax count.
+- **Notes:** The current scorer does not implement group tax or stone scoring. These counts are SL history, not a request to change `scoring.py`.
+
+### Sente seki beats gote seki; permanent seki needs a living surround
+
+- **Page:** [SenteSeki](https://senseis.xmp.net/?SenteSeki), [GoteSeki](https://senseis.xmp.net/?GoteSeki), [PermanentSeki](https://senseis.xmp.net/?PermanentSeki)
+- **Claim:** Sente seki is a seki achieved in sente while solving a life-and-death problem; gote seki is the same result in gote. Sente seki is the better problem result. Frame stones on L&D diagrams are conventionally alive. Permanent seki: the surrounding group’s life is not in question, so the inner seki remains regardless of the rest of the board. The page points to False Seki as the contrast.
+- **Why checkable:** Read the two definitions and the permanent-seki sentence.
+- **Notes:** Notcher pages already used sente/gote seki as result labels. These pages are the term definitions.
+
+### Seki examples 1–4: linked multi-group seki, a 40-point broken seki, AGA one-eye seki point, a one-point seki mistake
+
+- **Page:** [SekiExample1](https://senseis.xmp.net/?SekiExample1) through Example 4
+- **Claim:** Example 1 is a large KGS seki. Commentators split it as two linked sekis or three sekis. Suicide of the large Black one-eyed chain would kill Black’s seki stones and leave White everything; Markus says that does not change counting. Example 2: Cho–Seo 1994 lower-right large seki; White later lets Black break it for 40+ points and still wins by 4.5. Example 3: a seki in which only one player has an eye; under AGA White gets the rare seki point for an unshared empty. Example 4: Black’s unnecessary seki-maintaining move cost one prisoner under Japanese rules; Black lost by half a point. White cannot start a ko in the lower right because Black’s reply is a double atari.
+- **Why checkable:** Read each example’s result sentence. Confirm Example 3’s AGA unshared-empty point and Example 4’s half-point loss.
+- **Notes:** These are game illustrations, not new detector formulas. Example 1 is too large for the current 16-empty API seki crop.
+
+### Inside liberties are shared capturing-race liberties; outside liberties are the exclusive remainder
+
+- **Page:** [InsideLiberties](https://senseis.xmp.net/?InsideLiberties), alias [OutsideLiberty](https://senseis.xmp.net/?OutsideLiberty)
+- **Claim:** Inside liberties are the liberties shared by two groups in a capturing race. Aliases: `InsideLiberty`, `MutualInsideLiberty`, `MutualLiberties`, `SharedLiberties`. `OutsideLiberty` is an alias of `OutsideLiberties`.
+- **Why checkable:** Read the one-sentence definition and the alias list.
+- **Notes:** The liberty extractor already uses this split. The pages add the alias set, not a new count.
+
+### Pass-alive is uncapturable under opponent-only play; unconditional life is ambiguous
+
+- **Page:** [PassAlive](https://senseis.xmp.net/?PassAlive), [UnconditionalLife](https://senseis.xmp.net/?UnconditionalLife), [TopologicalLife](https://senseis.xmp.net/?TopologicalLife), [TwoHeadedDragon/Discussion](https://senseis.xmp.net/?TwoHeadedDragon/Discussion)
+- **Claim:** A group is pass-alive if it stays alive when the defender only passes. Jasiek’s Japanese 2003 wording: the opponent has no hypothetical sequence that captures the string while the owner only passes. The printed pass-alive group cannot be captured no matter what White tries. The second printed group is normally alive but can be captured if White plays `a`,`b`,`c`,`d`. Unconditional life means either “alive, not ko-dependent” or “pass-alive”; SL recommends `alive` for the first and `pass-alive` / `absolute life` for the second. Topological life restates Landman’s iff: more than one one-point eye, and each chain reaches more than one of those eyes. The dragon discussion repeats that definition and records disagreement over whether a baby-dragon eye is false.
+- **Why checkable:** Read the two pass-alive diagrams’ captions. Confirm the two unconditional-life senses. Confirm the Landman sentence matches Batch 1.
+- **Notes:** The API still reports Benson as unavailable. These pages restate why pass-alive is the unambiguous term.
+
+### Eyes that lose liberties: making the eye first can lose a 3–3 race
+
+- **Page:** [EyesThatLoseLibertiesExample1](https://senseis.xmp.net/?EyesThatLoseLibertiesExample1)
+- **Claim:** After Black makes an eye, Black has three liberties: two outside and one eye liberty. White also has three liberties, the marked outside points. White to move wins. If Black first takes the outside liberty, Black wins. White can make the symmetric mistake: the forced sequence leaves one eye liberty, Black has two outside liberties and the move, Black wins. If White first takes outside liberties, White wins.
+- **Why checkable:** Count 3 and 3 after the eye-making play. Reverse the move order and confirm the winner flips.
+- **Notes:** Batch 1 already stated that making an eye can lose a race. This example page is the 3–3 worked count.
+
+### Colourblind superko hashes empty points only; positional superko ignores whose turn it is
+
+- **Page:** [ColorblindSuperko](https://senseis.xmp.net/?ColorblindSuperko), `/solution`, [PositionalVsSituationalSuperko](https://senseis.xmp.net/?PositionalVsSituationalSuperko)
+- **Claim:** Colourblind superko: every whole-board pattern of empty points may occur at most once. Fractic’s counterexample shows it is stronger than ordinary superko: a White play that would be legal under ordinary superko is banned. Solution: Black can play a locally idle point so that White cannot later occupy `a`; under area scoring with no komi the printed result is jigo 40–40 if passes do not lift the ban. Under ordinary rules Black cannot stop White at `a` and loses by one. Positional superko: Sending two, returning one can continue forever under area rules without superko, because prisoners have no area value; after the cycle it is White’s move, and positional superko still forbids the repeat. The page’s situational-superko “White is lost” example is disputed: Erik says pass is always legal.
+- **Why checkable:** Read the colourblind definition and the 40–40 / lose-by-one split. Read the positional-superko sentence that whose turn it is does not matter.
+- **Notes:** The seki detector has no superko or ruleset switch. These pages document rules the detector does not model.
+
+### A shape definition of seki is not enough; search is required
+
+- **Page:** [SekiUnambiguousDefinitionDiscussion](https://senseis.xmp.net/?SekiUnambiguousDefinitionDiscussion); SGFs `fef46e826ffa369dfdfb95bcbc41b84d`, `0db020fc82091e765fd36a1f74aaea64`
+- **Claim:** One proposal: two chains live in simple seki if they reach no empty points except the same two mutual liberties. Counterexamples: a 35×35 board filled with small groups in one seki; a printed “Not a seki” diagram. Chris: seki is a property of sequences, not of a shape, so a definition without search is unlikely. The first SGF is the Q3-style one-eye / no-eye / one-eye seki already used in scoring tests.
+- **Why checkable:** Read the two-mutual-liberty proposal and the “Not a seki” caption. Confirm the discussion rejects shape-only definitions.
+- **Notes:** This supports keeping board search as the seki ground truth. It does not answer Worker L’s ruleset / depth-cutoff questions.
+
+### Bent four in the corner exercises: make the second eye, or kill at the vital point
+
+- **Page:** [BentFourInTheCornerExercises](https://senseis.xmp.net/?BentFourInTheCornerExercises) Solutions 1–4
+- **Claim:** Exercise 1, Black to play: the solution makes a solid eye and leaves the marked points miai for the other eye. The other first point is a failure because Black must then fight ko. Exercise 2, Black to play: the solution makes the circled points miai; White cannot start ko because Black can capture. The other first point again gives White an undeserved ko. Exercise 3, White to play: the vital point kills unconditionally. If Black extends, White seals, then almost-fills with bent four at the end of the game; that late kill is ko only if White needed the capture earlier for a surrounding group. Exercise 4, Black to play: the solution makes a certain eye; if White tries to stop the second eye, Black extends along the side until it is safe to cut.
+- **Why checkable:** Read each solution’s first-move result and each failure caption.
+- **Notes:** The classifier already treats bent four in the corner as ko with fewer than two outside liberties. These exercises are the living / killing move choices around that shape.
+
+### Remaining unread pages after Batch 9
+
+This batch folded the high-value seki, scoring, almost-almost-fill, big-eye example, and proverb pages listed above. Still available if a later pass continues SL rather than tests: `CapturingRaceExercise1`–`30` and solutions, `SekiExample1` full-board SGF reconstruction, `OddEyedSeki`, `Hanezeki`, `DameUnderAreaScoring` example SGFs beyond the dame-master definition, `ColorblindSuperko` starting-position SGF, `MathematicsOfScoring`, `TerritoryAndAreaScoring`, `InsideLiberties/Discussion`, `ShortageOfLiberties/Discussion`, and the live pages named as aliases. Humour pages `GroupScoring`, `SchrodingersSeki`, and `GetStrongAtSemeai` were read and contain no L&D formula. `DoubleApproachMove` is a joseki alias, not the capturing-race approach-move term.
+
+## High-value pages still not fully folded after Batch 9
+
+Batch 9 read the previously unnamed seki / scoring / almost-almost-fill / big-eye-example pages in full. The Batch 8 remainder stays closed. Still available: the capturing-race exercise series, `OddEyedSeki`, `Hanezeki`, `MathematicsOfScoring`, `TerritoryAndAreaScoring`, and the discussion pages named above. The notcher `?` hrefs and `UnderTheStonesProblem12/Attempts` remain unavailable.
+
+## Batch 9 sweep stats
+
+- Round check: `NEXT_TASKS.md` still Round 5; no Round 6 / `NEW_ASSIGNMENT`
+- HTML pages fully read: 70 dump pages listed in the Batch 9 header
+- SGF diagrams consulted: pathological seki 3; damezumari-seki 4; corner seki 1; walkie-talkie eight 2; almost-almost fill 2; capturing-race examples 3; bulky-five seki 1; semi-eye 2; false eye 1; pass-alive 2; occupied four-space 1; seki-definition 2
+- Alias-only pages confirmed: `DoubleDamezumari`, `EyesWinCapturingRaces`, `SekiInTheCornerExample1`, `TerritoryScoringVersusAreaScoring`, `OutsideLiberty`, `NeutralPoint`, `Damezumari`, `DoubleApproachMove`, `AlmostFilled`, `AlmostFilling`
+- Batches 1–8 prefix sha256 before this append: `c242ed5aa59c33eda0097a56d51bc8874d8c423740b61630934bf8b9869886e1`
+- New checkable findings this batch: 26

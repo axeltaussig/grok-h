@@ -1080,3 +1080,43 @@ Honest red, not rewritten: shallow search calls either-or death and the retracte
 **Blocked:** none for writing the tests. The detector itself is blocked on these fixtures by non-termination, two false seki verdicts, and missing ruleset modelling.
 
 **Question:** should a later round (1) add a ruleset parameter or an explicit “ruleset not modelled” note on `detect_seki`, (2) stop treating depth-horizon / cycle cutoffs as seki on multi-group fights, and (3) stop `extract_eyeshape_liberties` from reporting open-board empty as a 48-point eye? Until then the new tests stay red on purpose.
+
+### 2026-12-26 16:33 AEDT — standing continuation: SL Batch 9 + tests on passing modules
+
+**Workers deployed:** standing-instruction continuation. Worktree `/agent/worktrees/continue-sl-tests` from `origin/grok-honinbo` at `b7df338`. Allowed files: `GROK_SL_FINDINGS.md` (append), new files under `tests/`, `GROK_RESPONSES.md` (append). Did not edit `seki.py`, `board_liberties.py`, `eyeshape_liberties.py`, `hunter_types.py`, `eyes.py`, `api.py`, `scoring.py`, `topology.py`, `NEXT_TASKS.md`, or `tests/test_seki_adversarial.py`.
+
+**Round 6 check:** `NEXT_TASKS.md` on `origin/grok-honinbo` is still Round 5 (twisted-four answer, Worker K API, Worker L adversarial seki). No Round 6 heading and no `NEW_ASSIGNMENT`. Worker L’s three questions remain unanswered: ruleset parameter / “ruleset not modelled” note; depth-horizon / cycle cutoff treated as seki; open-board empty reported as a 48-point eye. Those gaps were left as Worker L logged them.
+
+**SL Batch 9:** Batch 8 closed the named Under-the-Stones remainder. This pass mined high-value pages that remainder lists never named. Appended 26 checkable findings covering pathological seki, seki-vs-damezumari, double-ko seki, bulky-five seki, corner seki / walkie-talkie eight, almost-almost fill and its liberty sum, big-eye examples 1–3, occupied four-space death, capturing-race examples, false-eye life, AGA equivalence scoring, dame-master under area scoring, group tax / stone scoring, sente/gote/permanent seki, seki examples 1–4, pass-alive vs unconditional life, eyes that lose liberties, colourblind / positional superko, shape-only seki definitions, and bent-four corner exercises. Batches 1–8 prefix sha256 before the append: `c242ed5aa59c33eda0097a56d51bc8874d8c423740b61630934bf8b9869886e1`.
+
+**Tests added on passing modules:**
+- `tests/test_api_entry_variants.py`: TypeError on non-board input, empty / mixed-colour seeds, multi-seed target, opponent collection, White to move, Hunter types 1 and 3 through `analyze_group`, 16-empty search vs 17-empty crop, notes, `as_dict`, `analyze_position` kwargs.
+- `tests/test_scoring_ruleset_edges.py`: unknown ruleset, empty board all dame, default territory, handicap note, dame corridor, prisoners, dame-point seki marker, komi, prisoner counts breaking the numeric theorem gap.
+- `tests/test_topology_eye_edges.py`: occupied / mixed-neighbour points, corner and edge eyes, White two-eye life, empty board, path start, two disconnected one-eye groups.
+- `tests/test_hunter_guard_domain.py`: clean Type 2 partitions stay applicable; mixed `mixed_r3_35` fires the guard; unguarded Type 2 still returns seki on that board; Type 1 and Type 3 skip the partition check.
+
+**Honest finding, logged rather than rewritten:** `area_minus_territory_gap` treats only handicap, play-after-pass, and seki eyes as broken hypotheses. On the live-two-eyes board with `last_move="white"`, `black_prisoners=2`, `white_prisoners=1`, the report has `hypotheses_hold=True`, `area_margin=0`, `territory_margin=1`, `predicted_gap=0`, `matches_theorem=False`. The new test records that current behaviour. `scoring.py` was not edited.
+
+**Verification** (`python3 -m pytest -v tests/test_api_entry_variants.py tests/test_scoring_ruleset_edges.py tests/test_topology_eye_edges.py tests/test_hunter_guard_domain.py`):
+
+```
+============================= test session starts ==============================
+collected 40 items
+...
+============================== 40 passed in 1.72s ==============================
+```
+
+Passing suite excluding Worker L’s adversarial file (`python3 -m pytest -v --ignore=tests/test_seki_adversarial.py`):
+
+```
+============================= test session starts ==============================
+collected 230 items
+...
+======================== 230 passed in 84.68s (0:01:24) ========================
+```
+
+Previous passing count was 190; the 40 new tests are the difference. Trust gate `tests/test_sl_no_eye_vs_no_eye.py` still 6/6. `tests/test_seki_adversarial.py` was not re-run and was not papered over; Worker L’s 20 red / 6 green result stands.
+
+**Blocked:** `MatiFalcone/honinbo` is still not granted to the Cursor GitHub App. Worker L’s detector gaps stay blocked on a Round 6 answer.
+
+**Question:** none required to continue the standing instruction. The three Worker L questions are still open. Separately: should a later round make `area_minus_territory_gap` treat unequal prisoners as a broken theorem hypothesis, or leave prisoner counts as caller-supplied inputs outside the three SL hypotheses?
