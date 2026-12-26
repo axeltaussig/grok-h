@@ -961,3 +961,200 @@ Batch 4 folded Worker D’s remainder: individual notcher solution pages, `TwoSp
 - Sacrifice-shape SGFs read: 16
 - `TwoSpaceNotchersNotFullyConnected` SGFs read: 8, including the dead two-square-marker diagram
 )
+
+## Batch 5 — Nakamura paper, read page by page
+
+Batch 4 already folded Worker D’s remainder: individual notcher solution pages, `TwoSpaceNotchersNotFullyConnected`, the three miai-value catalogues, and `UnderTheStonesSacrificeShapeList`. The Batch 4 remainder list (miai discussion trees, Under the Stones problems 1–11, leftover `?` table cells) is optional SL depth, not the Round 3 Worker J assignment. This batch therefore switches source, as `NEXT_TASKS.md` Round 3 Worker J requires: Teigo Nakamura, *Counting liberties in Go capturing races*, Games of No Chance 3, MSRI Publications Volume 56 (2009), pp. 177–196. Batches 1–4, the summary table, and the earlier remainder lists are unchanged. This batch adds **21** checkable findings (running new-checkable total if counted with Batch 4’s 116: **137**).
+
+Source read: the public PDF of the paper (20 letter pages = book pp. 177–196), rendered page by page. The repo extract `docs/sources/nakamura-counting-liberties-capturing-races.txt` is the same paper, but its text layer drops book pp. 181–184 (Figures 3–6, the terminal-score process, cooling-by-2, and the three evaluation cases). Those four pages were read from the PDF images. SL pages used only as cross-checks: `CapturingRaceFormula`, `NoEyeVersusNoEyeCapturingRace`, `EyeVersusNoEyeCapturingRace`, `ApproachMove`, `CGTValuesInSemeai`, `CountingLibertiesAndWinningCapturingRaces`, `GoResearchOnSemeai`.
+
+### SemGo applies only to no shared liberties or simple shared liberties
+
+- **Page:** Nakamura 2009, Abstract and §1, pp. 177–178; §6 p. 195
+- **Claim:** The method analyses capturing races with **no shared liberty** or **only simple shared liberties**. It uses combinatorial game values of external liberties and an evaluation formula for the outcome. Complicated shared-liberty regions, and kos inside capturing races, are left open. Eyes, capturing races, and endgames still need a unified description.
+- **Why checkable:** A race whose shared region is a single chain of dame is in scope. A branched shared region, or a ko inside the race, is outside the paper’s proved formula.
+- **Notes:** SL `CapturingRaceFormula` likewise assumes only outside, eye, and shared liberties. Neither source covers ko-races; Hunter’s book Chapter 4 is the SL pointer for those.
+
+### Capturing-race terminology: essential, safe, neutral, regions, four liberty kinds
+
+- **Page:** Nakamura 2009, §2 Terminology, pp. 178–179, Figure 1
+- **Claim:** A **block** is a maximal connected same-colour set; its adjacent empties are liberties. An **essential block** must be saved; capturing it decides the race. A **safe block** is alive or assumed safe. A **neutral block** is neither; saving or capturing it does not decide the race. A **liberty region** is surrounded by at least one essential block plus other essential and safe blocks, and contains only empties and neutral blocks. It is **external** if its boundary is not essential blocks of both colours, and an **eye region** if its boundary is entirely essential blocks of one colour. **External liberty** = liberty in an external region. **Shared liberty** = common liberty of a Black essential block and a White essential block. **Plain liberty** = liberty also adjacent to an opponent’s safe block; it can be filled with no extra approach move. **Eye liberty** = liberty in an eye region. In an external region the owner of the essential block is the **defender** and the opponent is the **attacker**.
+- **Why checkable:** Figure 1 labels one external liberty, one shared liberty, one eye liberty, and the essential blocks. Classify each empty on that diagram.
+- **Notes:** This attacker/defender split is local to an external region. In a shared region the paper later notes a player can be attacker and defender at once.
+
+### Eye-liberty count is at least the number of eye liberties
+
+- **Page:** Nakamura 2009, §2, p. 179, citing Müller [8]
+- **Claim:** The liberty count of an eye region is **greater than or equal to** the number of eye liberties. Eye liberties behave like external liberties in capturing races.
+- **Why checkable:** A 4-space eye has 4 empty points and 5 liberties in the centre table already folded in Batch 1 (`4=5`). The inequality holds; equality holds for a 1-point eye.
+- **Notes:** Matches SL big-eye liberties. The paper does not restate the 1,2,3,5,8,12,17 table.
+
+### Müller’s nine classes; Formula 1 decides class 0 and class 1
+
+- **Page:** Nakamura 2009, §2 Related research, pp. 179–180, Figure 2 and Formula 1
+- **Claim:** Müller classifies semeai into **nine classes** by external/shared liberty type and eye status. Formula 1 evaluates **class 0 and class 1**: exactly one essential block of each colour, only plain external and shared liberties, and either no eye or one eye in nakade shape. `Δ` = attacker’s advantage in external liberties. `S` = shared liberties. `F = S` if `S = 0` or the defender has an eye; `F = S − 1` if `S > 0` and the defender has no eye. The attacker can win if **`Δ ≥ F`**.
+- **Why checkable:** Figure 2 shows class 0–3 examples. Plug SL diagram [5]: no eyes, `S = 2`, `F = 1`, `Δ = 0`, so `0 ≥ 1` fails and the attacker cannot win. Plug [7]: `Δ = 2`, `F = 1`, attacker can win.
+- **Notes:** SL `CapturingRaceFormula` states the same `Δ ≥ F` and the same `F`, including `F = S = 0` when there are no shared liberties. SL `GoResearchOnSemeai` also records Müller’s nine classes. Findings Batch 1 already listed the formula; the paper is the source that attributes it to Müller and restricts it to plain liberties.
+
+### Formula 1 needs every liberty count to be a number
+
+- **Page:** Nakamura 2009, p. 180
+- **Claim:** Formula 1 is enough for one-eye-versus-no-eye and big-eye-versus-small-eye races **when all liberties are plain**, so every liberty count is a number. In higher classes, liberty counts are **games** whose values change with each move.
+- **Why checkable:** Figure 3(b) is `{3|0}`, not the integer 3. A race whose external region has that switch cannot be decided by plugging physical dame counts into `Δ ≥ F`.
+- **Notes:** SL approach-move examples are the same gap: physical dame undercount.
+
+### SemGo scores the opponent’s moves needed to remove every liberty
+
+- **Page:** Nakamura 2009, §3, pp. 180–181
+- **Claim:** SemGo has the same rules as Go except scoring. The terminal score is the number of liberties of essential blocks, and **exactly** the number of the opponent’s moves required to take away all those liberties. Black is Left and scores positive; White is Right and scores negative. Unlike eyespace values, no liberty is secure: the attacker can fill liberties one by one, including liberties inside an eye. Endgame CGT can avoid an explicit terminal score by forbidding pass and allowing a prisoner-return; SemGo cannot.
+- **Why checkable:** A group with 3 plain liberties has SemGo score 3 if Black owns it and White must spend 3 fills, or −3 with colours reversed. An approach liberty that needs a protecting play scores more than 1.
+- **Notes:** This is the same quantity Hunter later calls a liberty after redefining it as “moves to capture,” and that SL `ApproachMove` counts by including approach plays.
+
+### External liberty score is at least the physical liberty count
+
+- **Page:** Nakamura 2009, §3 Figure 3, p. 181
+- **Claim:** In general, liberty scores in external liberty regions are **≥** the number of liberties of the essential blocks. Figure 3(a): White has three liberties, but Black cannot fill one immediately — the fill would put Black in atari, White captures five Black stones, and White lives. Black must first protect the false eye. The position’s SemGo value is **−4**. Figure 3(b): White first → score 0; Black first → 3 liberties; value **`{3|0}`**. Figure 3(c): Black first can connect two stones and reach 4; value **`{4|0}`**.
+- **Why checkable:** Play Figure 3(a) and count that capture needs 4 Black moves, not 3. Play 3(b) both ways and confirm 0 vs 3. Play 3(c) Black-first and confirm 4.
+- **Notes:** SL findings already noted “liberty score ≥ physical dame.” The paper’s Figure 3 is the checkable instance, including the −4 rather than −3 count.
+
+### Defender moves that do not gain a liberty are pruned
+
+- **Page:** Nakamura 2009, §3, pp. 181–183, Figures 4–6 and the terminal-score sidebar
+- **Claim:** The attacker always has a useful fill. The defender should stop if he cannot extend his own liberties by at least one; reducing his own liberties is always bad. Terminal-score process: (i) play out all legal moves until the essential block has no liberty; leaf nodes are 0; once liberties become plain, count them. (ii) Bottom to top: if a node’s temperature is **≤ 1**, prune the defender’s branch. If the node becomes `{ | n}`, replace it by **`n+1`**; if `{−n | }`, replace it by **`−n−1`**. This replacement is **exactly contrary to conventional CGT**. Figure 4: one simple dame is `{0|0} = *`; with Black’s essential block the Black option is pruned and the value becomes **1**; with White’s essential block the value becomes **−1**. Figure 5: three one-liberty positions, including a Black threat to gain liberties, all score **1** after pruning. Figure 6: the threat against White in Figure 3(a) is reversed by Black’s fill, White’s option is pruned, and the tree ends at −4 / −3 / −2 / −2 / −BIG.
+- **Why checkable:** On Figure 4(b), refuse Black’s self-fill and confirm the remaining White fill leaves Black with 0 liberties, score 1. Confirm `{ | 0}` becomes 1, not 0.
+- **Notes:** Conventional CGT would treat `{ | n}` as a Left skip toward n, not as n+1. A SemGo evaluator that uses ordinary stopping values will mis-score one-liberty terminals.
+
+### SemGo is won by filling every opposing essential liberty, not by the last move
+
+- **Page:** Nakamura 2009, §3 Evaluation method, pp. 183–184
+- **Claim:** The winner is the player who fills all liberties of all of the opponent’s essential blocks in all summands. Suicidal moves are forbidden **except for the last winning move**. Endgames and eyespaces are last-move / infinitesimal contests; SemGo is not.
+- **Why checkable:** After the last liberty of an essential block is filled, the capturing stone may occupy a point that would otherwise be suicide. That last fill is legal in SemGo and decides the race.
+- **Notes:** Same last-shared-liberty capture order already recorded in `HANDOFF.md` for the SL [5] trust gate. The paper states the SemGo rule; it does not analyse seki.
+
+### Smallest SemGo incentive is 1-ish, so the operator is cooling by 2
+
+- **Page:** Nakamura 2009, pp. 183–184
+- **Claim:** In endgames and eyespaces the smallest incentive is infinitesimal (0-ish), and cooling by 1 (chilling) is the main operator. In SemGo the smallest incentive is **1-ish**, because the attacker can always fill one liberty. Cooling by 1 makes SemGo 0-ish; a second cooling by 1 yields the winner. **Cooling by 2** is the analysis operator. Evaluation assumes each summand is an external liberty region and no shared region exists. Let `g = Cool(G, 2)`.
+  - Case 1: `g` integer. `g > 0` Black wins; `g < 0` White wins; `g = 0` first player wins.
+  - Case 2: `n < g < n+1`. Black first rounds `g` up to `n+1` and keeps the move; White first rounds `g` down to `n` and keeps the move. Then apply Case 1.
+  - Case 3: `g` incomparable with integer `n`. Black first rounds up to `n+1`; White first rounds down to **`n−1`**. Then apply Case 1.
+  The rounded value is the **adjustment value**.
+- **Why checkable:** `{4|0}` cooled by 2 is `{2|2} = 2*`, not 2. Case 3 White-first drop to `n−1` is the extra liberty of incomparability; Case 2 White-first only drops to `n`.
+- **Notes:** Batch 3 already distinguished Nakamura cooling-by-2 from endgame chilling. The three cases and the Case 2 / Case 3 split were not previously written down from the paper.
+
+### Partial-board Problems 1–4: cooled totals and unique winning moves
+
+- **Page:** Nakamura 2009, §4.1, pp. 185–188, Figures 7–11
+- **Claim:** Problems 1–3 share Black’s upper essential block, split into three subgames. Upper left `{4|0}` cools by 2 to **`2*`**. Upper right `{6|{4|0}}` cools by 2 to **`4↑`**.
+  - Problem 1: lower part cools to **−7**. Total `2* + 4↑ + (−7) = −1↑*`. Adjustment value **0**. Black first can win. Only winning move: play to `*`. Playing to `↑` gives White tedomari and White wins.
+  - Problem 2: lower `{−5|−9}` cools to **`−7*`**. Total `2* + 4↑ − 7* = −1↑`. Black rounds up to 0 and wins. Only winning move: play to `↑`. Success: `a` and `b` are miai. Failure: `a` and `c` are miai and White gets tedomari.
+  - Problem 3: lower `{−5|−8}` cools to **`−6½`**. Total `2* + 4↑ − 6½ = −½↑*`. Since `0 > −½↑* > −1`, adjustment value 0 and Black first wins. Two winning moves: `↑` and `*`.
+  - Problem 4: upper `{−5|−8}` cools to `−6½`; lower left `{{{8|5}|3}|1}` cools to **`2⅞`**; lower right `{{6|3}|1}` cools to **`2¾`**. Total `−6½ + 2⅞ + 2¾ = −⅞`. Adjustment value 0. All subgames are numbers, so Black’s winning move is in the subgame with the **largest denominator**.
+- **Why checkable:** Recompute each cooled sum. On Problem 1 play both first moves and confirm only the `*` play leaves Black tedomari. On Problem 4 compare denominators 2, 8, 4 and play the ⅞ subgame.
+- **Notes:** The repo text extract garbles the signs and stars (`1↑` instead of `−1↑*`). The PDF figures are the checkable source. Integer-part markings on Figure 9 follow *Mathematical Go*.
+
+### Whole-board Problems 5 and 6
+
+- **Page:** Nakamura 2009, §4.2, pp. 188–192, Figures 12–16
+- **Claim:** Problem 5 splits into six non-integer subgames. Cooled values from Figure 14: A `2*`, B `−2*`, C `3*`, D `2↓`, E `−4`, F `6↑*`. Total **`−1↑`**, because Black has two more liberties and White ten more outside those six. Since `0 > −1↑ > −1`, Black first rounds up to 0 and wins. Recommended move attacks one marked point; attacking the other marked point also wins. The fight ends at Black 11, but **49 moves** are required until the essential block is captured. Playing the starred failure point loses even if Black later takes both recommended points.
+  Problem 6 splits into thirteen subgames. Figure 16(b):
+  | Subgame | Value | Atomic weight |
+  | --- | --- | ---: |
+  | A | `1¾` | 0 |
+  | B | `2{−3\|0³}` | −3 |
+  | C | `3{−1\|0}` | −1 |
+  | D | `3↑*` | 1 |
+  | E | `1¾` | 0 |
+  | F | 3 | 0 |
+  | G | −1 | 0 |
+  | H | `−2½` | 0 |
+  | I | `−4↓` | −1 |
+  | J | `−2*` | 0 |
+  | K | −1 | 0 |
+  | L | `−3{0\|+2}` | 1 |
+  | M | `−2{0²\|+3}` | 2 |
+  | Total | **−1-ish** | **−1** |
+  Total is fuzzy with −1. Black’s adjustment value is 0, so Black can win. **Only** winning move: subgame C. After Black 27, Black has **22** liberties and White **21**, so Black wins whoever moves next. Subgame D’s tree is `{{7|3}, 5 | 1}`, which cools by 2 to `3{0,* | 0} = 3↑*`.
+- **Why checkable:** Add the thirteen Problem 6 atomic weights and confirm −1. Play Problem 6 first move in C versus any other subgame. After the published 27-move sequence, count 22 vs 21.
+- **Notes:** Problem 5 Figure 13(b) marks the two winning attacks; the paper does not print a numeric table for those six values beyond Figure 14’s trees.
+
+### SemGo corridors: width 3 matches endgame width 1; width 1 or 2 are integers
+
+- **Page:** Nakamura 2009, §5, pp. 191–194, Figures 17–20
+- **Claim:** In SemGo, width-three corridors correspond exactly to width-one corridors in endgames. Width-one and width-two corridors have **integer** values. Figure 18 tree: 0, 2, 4, …, then `2n+x` and `2n`. Figure 17(a) corridors: top `n=3, x=8`; middle `n=4, x=5`; bottom `n=5, x=4`. Cooled values in Figure 17(b): top **`4|0²`**, middle **`10³`**, bottom **`5`**. Therefore move **`b > a > c`**. Difference game Figure 19: right side mirrors left, Black’s essential block has one extra top-centre liberty, and White has just played the point corresponding to `b`. Black wins by playing `b` and mirroring, assuming an essential block cannot make two eyes without capturing the opponent. Black first at `a` gives White tedomari and Black loses; every continuation after `a` still loses the difference game.
+- **Why checkable:** Compare the three cooled values and play `b` vs `a` on Figure 19. Confirm width-1 / width-2 catalog entries below are integers (`1`, `2`, `5`, `10`).
+- **Notes:** Batch 3 corridor series `*`, `↑`, `↑↑*`, … are **endgame chills**. They are not SemGo corridor values. Do not substitute one catalog for the other.
+
+### Figure 20 SemGo corridor catalog
+
+- **Page:** Nakamura 2009, Figure 20, p. 194
+- **Claim:** Printed SemGo corridor values, in catalog order:
+  - dyadic fractions `1/2`, `1/4`, `1/8`, `1/16`, `1/32`, `1/64`
+  - infinitesimals `*`, `↓`, `↓*`, `↓↓`, `↓↓*`
+  - `5*`, then integers `1` and `10`
+  - switches `0²`, `0³`, `0⁴`, then integer `2`
+  - `2|0`, `2|0²`, integer `2`, switch `3|0`
+- **Why checkable:** Read each labelled diagram. Width-1 and width-2 entries are the integers; width-3 entries carry the fractions, stars, downs, and switches.
+- **Notes:** Some catalog glyphs are small; the values above are the ones legible on the 2009 PDF page. A later reader should re-check any glyph that looks like `0²` versus `0↑` against the printed figure before encoding it.
+
+### Formula 2 replaces Δ by the cooled adjustment value
+
+- **Page:** Nakamura 2009, §6 Formula 2, p. 195
+- **Claim:** `G` = entire semeai game excluding shared-liberty regions. `Δ'` = adjustment value of `Cool(G, 2)` for the attacker. `S` = shared liberties. `F = S` if `S = 0` or the defender has an eye; `F = S − 1` if `S > 0` and the defender has no eye. The attacker can win if **`Δ' ≥ F`**. Formula 2 is Formula 1 with the sum of external liberty regions replaced by that adjustment value, so it covers higher classes whose liberty counts are games. Simple shared liberties are included; the worked examples in §4 assume no shared region.
+- **Why checkable:** On a plain-liberty race, `Cool(G, 2)` is an integer and `Δ'` equals ordinary `Δ`, so Formula 2 reduces to Formula 1. On Problem 1, `Δ'` is the adjustment value 0 of total `−1↑*`.
+- **Notes:** SL `CapturingRaceFormula` is Formula 1, not Formula 2. Findings that say “Nakamura cooling by 2” without `Δ'` and `F` are naming the operator, not the win test.
+
+### Cross-check: SL capturing-race formula matches Formula 1, including the seki gap
+
+- **Page:** Nakamura Formula 1 p. 180 and Formula 2 p. 195; SL `CapturingRaceFormula`; SL `NoEyeVersusNoEyeCapturingRace`
+- **Claim:** SL and Nakamura agree on `Δ ≥ F` and on `F = S` / `S−1`. SL adds three clauses the paper does not state: (1) `Δ = F` is unsettled, attacker must move; (2) if the attacker fails, the outcome is seki or death; (3) seki needs equal eye status and enough shared liberties — **two** if eyeless, **one** if both have eyes. Nakamura’s formulas are attacker-win tests. They do not decide seki versus death when `Δ < F`.
+- **Why checkable:** SL [5]: `Δ = 0 < F = 1`, Formula 1 says the attacker cannot win. SL then concludes seki because both sides fail and `S = 2`. The paper never mentions seki. SL [6]: `Δ = 1 = F`, SL says sente decides; Formula 1’s `≥` treats equality as attacker-can-win, which matches “attacker wins if he moves,” not a seki verdict.
+- **Notes:** The exact-math trust gate evaluates [5]/[6]/[7] by liberty-game search with pass, which is the right tool for the seki clause Nakamura leaves out.
+
+### Cross-check: approach-move and Hunter “moves to capture” match SemGo, not physical dame
+
+- **Page:** Nakamura pp. 179–181; SL `ApproachMove`; SL `CountingLibertiesAndWinningCapturingRaces`; SL `NoEyeVersusNoEyeCapturingRace` Example 3
+- **Claim:** SL counts an approach move as an extra outside liberty. Nakamura’s plain liberty is exactly a liberty fillable with no approach move, and Figure 3(a) shows a 3-liberty group whose capture cost is 4. Hunter, after approach moves, redefines a liberty as moves-to-capture and calls adjacent empties physical liberties. SemGo’s terminal score is that same moves-to-capture count.
+- **Why checkable:** SL Example 3: White’s approach `c` counts as a liberty, White wins even if Black has sente. Nakamura Figure 3(a): 3 physical liberties, score −4.
+- **Notes:** Findings already said Δ and SemGo aim at this quantity. The paper confirms the identification and supplies the ≥ inequality.
+
+### Cross-check: Spight’s ↑ construction is not Nakamura’s terminal rule
+
+- **Page:** SL `CGTValuesInSemeai`; Nakamura pp. 182–184
+- **Claim:** Spight stops play at capture, zeros the terminal scores, and obtains `↑` with atomic weight 1, as a model of one approach move. He states there is no single translation from approach-move count to atomic weight once life, connection, seki, or leftover small plays matter. Nakamura keeps liberty-count terminals, prunes defender moves, and replaces `{ | n}` by `n+1`, contrary to conventional CGT. Problem 6 uses atomic weights, but the win test is still cooling-by-2 plus adjustment, not “atomic weight ≥ 1.”
+- **Why checkable:** Apply Spight’s zero-terminal tree and Nakamura’s `{ | 0} → 1` replacement to the same one-liberty position; the values differ (`↑` versus `1`).
+- **Notes:** Findings Batch 1 recorded Spight’s `↑` claim and said it complements cooling-by-2. The paper shows they are different games: Spight models approach-move intuition; Nakamura scores remaining capture cost.
+
+### Cross-check: Hunter’s six types and Müller’s nine classes are different partitions
+
+- **Page:** Nakamura p. 179; SL `CountingLibertiesAndWinningCapturingRaces`; SL `GoResearchOnSemeai`
+- **Claim:** Hunter partitions races into six types by eye status and inside-liberty count (no-eye ≤1 inside; no-eye ≥2 inside; one eye vs none; same-size big eyes; big vs smaller; small vs small). Müller, as cited by Nakamura, partitions into nine classes by external/shared liberty type and eye status. Formula 1 covers Müller class 0 and 1 only. The paper never mentions Hunter’s types, big-versus-small seki impossibility, or the SL eye-versus-eye comparison tables.
+- **Why checkable:** A plain no-eye race with `S = 2` is Hunter type 2 and Müller class 0/1. A race whose external liberties include a `{3|0}` switch is a higher Müller class even if Hunter still labels it type 2.
+- **Notes:** Exact-math Hunter classifiers can stay on SL/Hunter. Nakamura is the upgrade path when liberty counts are games.
+
+### Cross-check: claims the paper does not support
+
+- **Page:** Nakamura 2009, entire paper, compared with `GROK_SL_FINDINGS.md` capturing-race entries
+- **Claim:** The paper does **not** state or prove: seki as mutual zugzwang; SL diagrams [5]/[6]/[7] as seki / unsettled / clean win; eye-versus-eye small/small, big/small, or same-size-big comparisons; “seki impossible” for eye-versus-no-eye or big-versus-small; fill outside liberties first; two first-line hanes gain a liberty; shared dame goes to the bigger eye; eyes can lose a race by removing a liberty; double shortage; race-to-capture-in-the-corner counts; Jasiek fighting-liberty numbers. Those remain SL / Hunter / Müller claims. Findings item 2 says “Jasiek gaps documented” on `CapturingRaceFormula`; that SL page does not mention Jasiek. Jasiek’s fighting-liberty objection is on the Hunter book discussion page.
+- **Why checkable:** Search the 20 PDF pages for seki, Hunter, Jasiek, hane, and “fill outside.” None of those decision rules appear. Search `CapturingRaceFormula` HTML for Jasiek: no hit.
+- **Notes:** Do not cite Nakamura as authority for the seki trust gate or for Hunter type 4–6 comparisons.
+
+### Repo Nakamura extract is incomplete for the CGT core
+
+- **Page:** `docs/sources/nakamura-counting-liberties-capturing-races.txt` versus PDF pp. 181–184
+- **Claim:** The checked-in extract jumps from Figure 3’s prose into Case 1 of the evaluation method. Missing from that text layer: Figure 3 values `−4`, `{3|0}`, `{4|0}`; pruning; Figure 4 values `*`, `1`, `−1`; the reverse-CGT replacement `{ | n} → n+1`; Figures 5–6; the 1-ish incentive; cooling by 2; Cases 2 and 3; the definition of adjustment value. Later extract lines also drop signs and stars on Problems 1–3 (`1↑*` for `−1↑*`).
+- **Why checkable:** `rg` the extract for `cooling by 2`, `adjustment value`, `{3 | 0}`, and `prune`. The cooling phrase appears only in the Problem 1 sentence, not in §3. The PDF pages 181–184 contain the missing boxes.
+- **Notes:** Findings item 4 (“paper extract already in `docs/sources/`”) is true as a citation and false as a complete read. Batch 5 is the page-by-page read.
+
+## High-value pages still not fully folded after Batch 5
+
+Batch 4 closed the Round 2 remainder. Batch 5 closed the Nakamura paper. Still available if a later worker continues SL rather than papers: `MiaiValuesList/Discussion` game trees beyond the corrections cited in Batch 4, `UnderTheStonesProblem1`–`11` solution subpages, `DoInferiorPlaysHaveValues`, and remaining `?` table cells (`126WN`, `223WN`, `511WW`, `511WN`). Müller’s own *Race to capture* paper is cited by Nakamura and by SL `GoResearchOnSemeai` but is not in `docs/sources/`.
+
+## Batch 5 sweep stats
+
+- Nakamura PDF pages read: 20 (book pp. 177–196), including Figures 1–20
+- Repo extract lines: 358; PDF text-layer lines after `pdftotext -layout`: 880
+- Book pages absent from the repo extract’s CGT core: 181–184
+- SL capturing-race pages re-read for cross-check: 7
+- Formula 1 / Formula 2 agreement with SL `Δ ≥ F`: yes on the win test; no on the seki clause
+)

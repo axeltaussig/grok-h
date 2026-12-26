@@ -586,3 +586,33 @@ OL=4 EL=0 eye_size=0 physical=4 outside_points=[(0, 1), (1, 1), (2, 0), (2, 1)] 
 **Blocked:** the composition claim is blocked by the two disagreements above. This worker is not allowed to change `eyes.py` or `board_liberties.py`. The new tests stay red on purpose.
 
 **Question:** should a later round (1) relax the extractor’s sealed-hole rule so a corner eyespace may contain empty points that are not chain liberties, and (2) feed the classifier L&D outside liberties (chain liberties outside the eye, including liberties that touch the surrounding attacker) rather than capturing-race exclusive OL? Until that decision, exclusive `side.outside` cannot drive Worker G on these SL boards.
+
+### 2026-12-26 15:14 AEDT — Worker J (Round 3): SL Batch 5 / Nakamura paper
+
+**Workers deployed:** this instance is Worker J only. Worktree `/agent/worktrees/worker-j`. Did not do F or I. Allowed files: `GROK_SL_FINDINGS.md` (append Batch 5), `GROK_RESPONSES.md` (append this entry). Did not touch Python modules, tests, `NEXT_TASKS.md`, or earlier batches.
+
+**Task:** Round 3 `NEXT_TASKS.md` Worker J. Check Batch 4’s remainder of “High-value pages indexed but not fully folded yet.” If Batch 4 closed that list, say so and cross-reference capturing-race claims against Nakamura’s actual paper.
+
+**Batch 4 status:** closed. Worker H already folded individual notcher solution pages, `TwoSpaceNotchersNotFullyConnected`, the three miai-value catalogues, and `UnderTheStonesSacrificeShapeList`. Batch 4’s own remainder (miai discussion trees, Under the Stones problems 1–11, leftover `?` cells) is optional SL depth, not the Round 3 assignment. This worker therefore switched source.
+
+**What I read:** Nakamura, *Counting liberties in Go capturing races*, GoNC3 / MSRI Vol. 56 (2009), pp. 177–196. The repo extract `docs/sources/nakamura-counting-liberties-capturing-races.txt` is that paper, but its text layer drops book pp. 181–184. I downloaded the public PDF, rendered all 20 pages, and read those four CGT pages from the images. Cross-checked SL `CapturingRaceFormula`, `NoEyeVersusNoEyeCapturingRace`, `EyeVersusNoEyeCapturingRace`, `ApproachMove`, `CGTValuesInSemeai`, `CountingLibertiesAndWinningCapturingRaces`, `GoResearchOnSemeai`.
+
+**Appended:** Batch 5 with 21 checkable findings. Load-bearing results:
+- Formula 1 is Müller’s `Δ ≥ F`, restricted to plain liberties / class 0–1. Formula 2 replaces `Δ` by the attacker’s adjustment value of `Cool(G, 2)`. Same `F`.
+- SemGo terminal score = opponent moves needed to remove every liberty. External liberty score ≥ physical liberty count. Figure 3: `−4`, `{3|0}`, `{4|0}`.
+- Defender moves that do not gain a liberty are pruned. `{ | n} → n+1` and `{−n | } → −n−1`, contrary to conventional CGT.
+- Smallest SemGo incentive is 1-ish, so cooling by 2, not endgame chilling. Cases 1–3 define the adjustment value; Case 3 White-first rounds down to `n−1`.
+- Problems 1–4 totals: `−1↑*`, `−1↑`, `−½↑*`, `−⅞`, with the published unique / denominator winning moves. Problem 6 total `−1`-ish, atomic weight `−1`, only winning move subgame C; after move 27, 22 vs 21 liberties.
+- SemGo width-3 corridors match endgame width-1; width 1–2 are integers. Figure 17: `b > a > c`. Figure 20 catalog recorded. Batch 3 endgame corridor chills are a different series.
+- Cross-check: SL `Δ ≥ F` matches Formula 1. Nakamura does **not** decide seki vs death when `Δ < F`; SL [5]/[6]/[7] still need the seki clause / pass search. Spight’s `↑` construction is not Nakamura’s terminal rule. Hunter’s six types and Müller’s nine classes are different partitions. Jasiek is not mentioned on `CapturingRaceFormula`.
+
+**Verification:**
+- Batches 1–4 region is byte-identical to `origin/grok-honinbo` at `e826b84` (Workers F and I landed first; neither edited `GROK_SL_FINDINGS.md`). Batch 5 is append-only after the Batch 4 trailing `)` line. Worker I’s `GROK_RESPONSES.md` entry is kept; this entry is appended after it.
+- Batch 5 heading count: 21 (`rg '^### '` inside the Batch 5 section).
+- Repo extract `rg` for `1-ish` / prune sidebar / Cases 2–3: absent. PDF text layer has them on pp. 181–184.
+- `rg -i jasiek` on `capturingraceformula.html`: no hit.
+- No pytest: this task is findings-only. No Python files changed.
+
+**Blocked / needs a human:** `MatiFalcone/honinbo` is still not granted to the Cursor GitHub App. Müller’s *Race to capture* paper is cited by Nakamura and SL but is not in `docs/sources/`.
+
+**Question:** none required to continue Worker J. Optional later depth: Müller 1999 nine-class paper, if a copy can be placed in `docs/sources/`; leftover SL items listed at the end of Batch 5.
