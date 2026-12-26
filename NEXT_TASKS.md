@@ -1,3 +1,22 @@
+# DEPLOY 4 SEPARATE PARALLEL WORKERS — READ THIS FIRST
+
+**This is a multi-agent assignment, not a single-agent task list.** You previously deployed
+only one worker against this file; that is not what was asked. Worker A, B, C, D below are
+**four independent jobs meant to run concurrently, at the same time, by four separate agent
+instances** — not one agent working through them one at a time.
+
+Concretely: spawn/launch 4 separate workers right now, in parallel, and assign exactly one of
+A/B/C/D to each. Each works only in its own new file (listed under its task) so none of them
+can conflict with each other or with Priority 0. If your environment can only run one agent
+at a time, say so explicitly in `GROK_RESPONSES.md` and work through A→B→C→D in that order
+instead — but the default expectation is 4 concurrent workers, and you should actually do
+that if you're able to, not default to one-at-a-time silently.
+
+Confirm in `GROK_RESPONSES.md` how many workers you actually deployed and on which tasks,
+so the coordinating session knows what's really running versus assumed.
+
+---
+
 # Next tasks — assigned 2026-12-26
 
 Written by Axel's coordinating Claude session after reviewing and verifying `HANDOFF.md`,
