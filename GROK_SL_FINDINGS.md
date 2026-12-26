@@ -1421,3 +1421,204 @@ Batch 6 recovered Nakamura book pp. 181–184 from the PDF page renders and fold
 - Figure 6 leaf-count correction versus Batch 5: three −2 leaves, not two
 - `?` cell correction versus the Batch 5 remainder list: the queried 12-point WN cell is 125WN, not 126WN
 - Under the Stones objectives corrected versus a kill-only reading: Problems 2, 3, 7, 11 are life problems; Problem 8 is White to kill; Problem 9 is White to play
+
+## Batch 7 — independent full-page re-read of the Batch 6 remainder items
+
+`NEXT_TASKS.md` on `origin/grok-honinbo` still lists only Round 3. No Round 4 assignment exists. The standing task for this pass is therefore an independent full-page re-read of the four items named after Batch 6: `MiaiValuesList/Discussion`, `DoInferiorPlaysHaveValues`, the notcher `?` cells, and `UnderTheStonesProblem1`–`11`. Batch 6 already claimed those pages. This batch re-reads them from the CHM HTML, SGF, and diagram PNGs, because `/tmp/sl_mine/text` has no dump for the discussion page, the inferior-plays page, `CriticalNotchers`, or any Under the Stones problem page. Batches 1–6 above are unchanged. This batch adds **26** checkable findings.
+
+Pages read in full: `MiaiValuesList/Discussion`, `DoInferiorPlaysHaveValues`, `TableOfNotchers`, `CriticalNotchers` and alias `CriticalNotcher`, `UnderTheStones`, `UnderTheStonesProblems`, `UnderTheStonesProblem1`–`11` with every Solution / Hint / Attempts subpage.
+
+### Independent confirmation: the four dump `?` cells are 125WN, 215WW, 511WW, and 511WN
+
+- **Page:** [TableOfNotchers](https://senseis.xmp.net/?TableOfNotchers), HTML of the 2009 dump
+- **Claim:** The dump has exactly four status `?` marks, all as `<span class="link">?</span>` with no surviving href. (1) 1abWN row 2 column 5 is `<u>L</u>?` = **125WN**. (2) 2abWW row 1 column 5 is `<u>LD</u>?` = **215WW**. (3) The 511 block prints `<u>511WW</u>? LD`. (4) The same block prints `<u>511WN</u>? L`. The 1abWN row 2 column 6 cell, which would be 126WN, is plain `L`. The preformatted two-space list prints `215WW LD` and `223WN L` with no `?`.
+- **Why checkable:** `rg` the four `<span class="link">?</span>` hits in `tableofnotchers.html`. Confirm 1abWN row 2 columns 5 and 6, 2abWW row 1 column 5, and the two 511 lines.
+- **Notes:** Batch 4’s remainder list named `126WN`. Batch 6 already corrected that to 125WN. This re-read confirms the HTML, not only the text extract.
+
+### CriticalNotchers `?` is only the 223WN heading; the White-sente list already says 223WN L and 125WN K
+
+- **Page:** [CriticalNotchers](https://senseis.xmp.net/?CriticalNotchers)
+- **Claim:** The only status `?` on this page is `<u>223WN notcher</u>?: Alive. Anything weaker is unsettled.` The White-sente critical list later prints `223WN L` with no `?`. The same White-sente list prints `125WN K`, which disagrees with TableOfNotchers’ current `L` for 125WN. KarlKnechtel’s parenthetical asks whether `NN = SW = WS`. The page’s own rule is: an `nklNN` notcher always matches `nklSW` and `nklWS`; if those two differ, the result favours Black, except `511xx`.
+- **Why checkable:** Compare the 223WN heading, the White-sente list, and the NN/SW/WS sentence. Confirm TableOfNotchers still prints `125WN` as `L`.
+- **Notes:** Alias `CriticalNotcher` is only a redirect to this page.
+
+### Critical-notcher definition, strength order, and the two sente tables
+
+- **Page:** same CriticalNotchers page
+- **Claim:** Code is `nklxx`. A notcher is stronger when one or more of `n`, `k`, `l`, or `xx` is greater. Corner order: `SS > SN = NS > SW = WS > WN = NW > WW`. For the sente tables, a critical notcher is alive or lives depending on ko. Every stronger notcher is alive unless it is itself listed and marked `K` or `D`; all other notchers are dead. White-sente critical list: `116WN K`, `116NW D`, `115WS K`, `116WS K`, `115SW D`, `116SW D`, `125WN K`, `125NW L`, `124WS L`, `134WN L`, `133NS L`, `215WN D`, `215NW L`, `215WS D`, `214SW L`, `215SW L`, `223WN L`, `322WW L`, `313WN L`, `411NS L`, `511SW D`, `511NN L`. Black-sente critical list: `116WW L`, `115WN L`, `113WS L`, `125WW L`, `123WN K`, `123NW K`, `133WW K`, `214WW L`, `213WN L`, `223WW L`, `222WN L`, `312WW K`, `312WN K`, `312WS K`, `311NS L`, `411WN L`. The page states that correctness of this list depends on TableOfNotchers.
+- **Why checkable:** Copy the two lists and the strength order. Look up `125WN` on both pages and record the `K` vs `L` mismatch.
+- **Notes:** The earlier “critical one/two/three-space” bullets on the same page are a coarser frontier (`113WS` unsettled, `223WN?` alive, and so on). The two sente tables are the checkable decision lists.
+
+### TableOfNotchers reading rule, 125WN chart correction, and the 214NW / 215NW statuses
+
+- **Page:** [TableOfNotchers](https://senseis.xmp.net/?TableOfNotchers)
+- **Claim:** Flip legs if needed (`124SW` is stored as `142WS`). Rows are left-leg length; columns are right-leg length. `142WS` is row 4 column 2 and is unconditionally alive. The chart differs from the old chart in one named place: **125WN**. The old chart gives `LK`; the current chart gives `L`; the prose says to follow the link in the table, but the dump `?` has no href. Two-space list: `214NW LK`, `215NW L`. Three-space list includes `312WN KD` and `313WN LK`. “Not really notchers”: `411WW D`, `411NN/NS/SS L`, `511WS LD`, `511NN/NS/SS L`.
+- **Why checkable:** Look up `142WS`, `125WN`, `214NW`, `215NW`, `312WN`, and `411NN` on the page.
+- **Notes:** `KD` appears on 1abWN (`123WN`, `132WN`) and 1abWW (`133WW`) as well as `312WN`.
+
+### Discussion conversion: miai value = 2 × second normal-value number − 1
+
+- **Page:** [MiaiValuesList/Discussion](https://senseis.xmp.net/?MiaiValuesList%2FDiscussion), section `1.00 or 0.92 ?`
+- **Claim:** blubb converts from the normal-value tree by **`miaiV = 2 × normV2 − 1`**, where `normV2` is the second number of the normal value, and gets miai value **1.00** for the two-stone capture. Bill: that capture “is a 1 point move, and it is ambiguous.” The three-stone capture listed at 1.92 “is gote.”
+- **Why checkable:** Apply the printed conversion to a normal-value pair whose second number is 1 and confirm 1.00. Confirm Bill’s ambiguous / gote sentences.
+- **Notes:** Batch 6 recorded Bill’s 1.00 / 1.92 remarks. The conversion formula itself was not folded.
+
+### After the potential-point capture, White `a` is a zero-point move unless ambient temperature exceeds 1/3
+
+- **Page:** same discussion page, “Capture and take away potential point”
+- **Claim:** Calvin first reads the position as needing White `a` to be sente, leaving a 1/3-point end. cynewulf: if White plays `a` while ambient temperature is **above 1/3**, Black ignores and plays a larger move; otherwise Black connects, or plays a move of equivalent size. Calvin then restates: after Black 1, White `a` is a zero-point move. Bill’s bookkeeping remains: the marked pairs are miai, so the position has miai value **−1**, or is a **0-point sente for White**.
+- **Why checkable:** Confirm the 1/3 ambient-temperature threshold and both of Bill’s bookkeeping sentences.
+- **Notes:** Batch 6 recorded the −1 / 0-sente bookkeeping. The 1/3 threshold is the missing checkable clause.
+
+### Andre’s 1.92 tree leaves: 5, 3 1/3, 2, and 0; the list value is a difference, not the root count
+
+- **Page:** same discussion page, section `1.92`
+- **Claim:** Andre’s printed tree is root **1 11/12** over **3 5/6** and **0** (`X O O O O O`, no prisoners). Node 3 5/6 is over **5** (`X . . X X O`, 3 prisoners) and **2 2/3**. Node 2 2/3 is over **3 1/3** (`X . X O . O`, 2 prisoners) and **2** (`X . O O . O`, 2 prisoners). “The 1 11/12 is not the 1 11/12 in this diagram, but the difference between the 1 11/12 and the 3 5/6.” Karl’s unrounded values: **1/3** for one stone, **25/24** for two stones, **2 − 1/48** for three stones, and **`n − 13/12 + 2^(−n−1)`** for `n ≥ 3`. Bill: the 5 case has no further move; the 2 case is a ko threat.
+- **Why checkable:** Recompute the parent means from those four leaves if the tree is treated as averaging, then confirm Andre’s difference sentence. For `n = 3`, Karl’s formula is `3 − 13/12 + 1/16 = 2 − 1/48`.
+- **Notes:** Batch 6 recorded the difference sentence and Karl’s formula. The four printed leaf counts and prisoner captions were not folded.
+
+### Parent stays between grandchildren: A ≤ P ≤ B; averaging clips to the lower child when A ≫ B
+
+- **Page:** same discussion page, Andre / Robert / Karl / Bill
+- **Claim:** Andre: parent of `(A+B)/2` and `C` is usually `0.5 C + 0.25 (A+B)`. If `A` is much larger than `B`, and `B > C`, the value of the parent is **`B`**, the lowest of the two. Robert: parents average their children but must stay between grandchildren, **`A ≤ P ≤ B`**. That is why the worked node under 4 is 3, not `2 + 1/4 + 1/96`. Bill’s four-leaf form with `D ≥ E ≥ F ≥ G` is `E ≥ A ≥ F`, and Karl’s evaluation `max(F, min(E, (D+E+F+G)/4))` is accepted “subject to the restraints.”
+- **Why checkable:** On Robert’s tree, replace the clipped 3 by `2 + 1/4 + 1/96` and confirm it violates `A ≤ P ≤ B`. Recompute Karl’s clip on a four-leaf example.
+- **Notes:** Batch 6 recorded Karl’s four-leaf formula. The grandchild inequality and Andre’s “lowest of the two” clip are the same constraint in two writings.
+
+### Method of multiples: 4 × 3 > 4 + 4 + 1 + 0 checks a sente follow-up
+
+- **Page:** same discussion page, Robert / Bill notation thread
+- **Claim:** A sente follow-up does not change a position’s miai value, so Robert’s corrected tree copies **3** under the left child of 4, not 3.5. White’s second thrust is checked as sente by **`4 × 3 > 4 + 4 + 1 + 0`**. Bill’s corrected diagram for the same `a` position is headed **1.0**, with tree 4 over 5 and 3, and 3 over 4 and **25/48**. Bill: `{1 | 0}` and `{0 | 1}` are two different games; only the second is the number 0.5. A 1/32-point mistake can cost a whole point (`Numbers`).
+- **Why checkable:** Evaluate the four-copy inequality. Confirm the 25/48 leaf and the two writings of 0.5.
+- **Notes:** The 25/48 leaf is the same quantity Robert later expands through −47/24, −53/12, −6, −17/6, −4, −5/3, −7/3, −1, 0, 1, 1/2.
+
+### Unpruned consistent tree after Bill’s erase: 1.5 (1.5) over 3 (1) and 0, with follower 1.25 (2.25)
+
+- **Page:** same discussion page, Bill’s worked pruning example
+- **Claim:** The gote-filled start is root **1.3125 (1.3125)** over **2.625 (1.375)** and **0**. After erasing inconsistent means from the top and rebuilding, the simplified tree is **1.5 (1.5)** over **3 (1)** and **0**, leaves **4** and **2**. The full unpruned tree with the same correct means is 1.5 (1.5) over 3 (1) and 0; 3 over 4 and **1.25 (2.25)**; 1.25 over **3.5 (1.5)** and **−1**; 3.5 over **5** and **2**. Values percolate up from the leaves. If there are no kos, there is only one tree with correct values. Robert’s over-pruned tree 1.75 (1.75) is consistent in the weak sense that temperature never increases, and is still wrong.
+- **Why checkable:** Follow the printed trees from 1.3125 to the simplified 1.5 / 3 / 0 / 4 / 2, then restore the unpruned 1.25 (2.25) branch and confirm the means still match.
+- **Notes:** Batch 6 recorded the simplified tree. The unpruned follower values and the “no kos ⇒ unique correct tree” sentence were not folded.
+
+### Abe tree stops at the stable follower 4; eight-copy sum is 23 1/3
+
+- **Page:** same discussion page, Abe Dramatic Moments p. 68
+- **Claim:** Abe’s position is worth **`2 + 11/12 = 3 − 1/12`**. Robert’s naive tree shows temperature rising from **2/3** to **1**. Eight copies, Black starting: `4×4 + 4×0 + 2×3 − 2×1 + 2 1/3 + 1 = 23 1/3 = 8 × (3 − 1/12)`. Bill: stop at a stable follower. The simplified tree keeps 3 − 1/12 over 6 − 1/6 and 0; 6 − 1/6 over 7 and 5 − 1/3; 5 − 1/3 over 5 + 1/3 and then the stable leaf **4**. A common reversal is the hanetsugi.
+- **Why checkable:** Recompute the eight-copy sum. Confirm the simplified tree ends at 4, not at the later 5 / 3 / 6 / 4 / 7 / 5 branch.
+- **Notes:** Batch 6 recorded the value and the eight-copy check. The simplified leaf 4 is the checkable stopping point.
+
+### Inferior plays: Bill now says an inferior gote is worth what it gains; the crawl still has no list value
+
+- **Page:** [DoInferiorPlaysHaveValues](https://senseis.xmp.net/?DoInferiorPlaysHaveValues)
+- **Claim:** The page opens with Bill reversing his earlier view: “inferior plays do have values. An inferior gote is worth whatever it gains.” The remaining question is how much an inferior sente is worth; the most important number is how much it loses. The worked crawl assumes **infinite White territory to the right**. Bill still refuses a catalogue miai value for that crawl: if the crawl were 3, the preventing play would also be 3, but the monkey jump / preventer is **4.42**. Charles’s 3.71 figure is rejected. Later Bill assigns the crawl a losing-sente reading, either **3-point** or **1.42-point**.
+- **Why checkable:** Confirm the opening “do have values” sentence, the infinity assumption on both crawl diagrams, the 4.42 preventer, and Bill’s refusal of a catalogue value.
+- **Notes:** Batch 6 recorded the 4.42 / no-catalogue-value result. The opening reversal and the infinity hypothesis were not folded.
+
+### Losing-sente arithmetic: s > 2.92 gains better than 1.5; tenuki versus monkey jump is s <?> 2.21
+
+- **Page:** same inferior-plays page
+- **Claim:** After crawl exchange, Black has lost **1.42** on average (gained 3, White took 4.42). Comparison `s − 1.42 <?> 4.42 − s` reduces to **`s <?> 2.92`**. When `s > 2.92`, the losing sente “gains better than 1.5 points.” Tenuki is even better, gaining **2.92**. Tenuki versus monkey jump: `s <?> 4.42 − s`, reducing to **`s <?> 2.21`**. Compare the value of sente with half the miai value of a play. The sente monkey jump is never reached, because White plays tenuki. A losing sente can still be correct on a whole board.
+- **Why checkable:** Reduce both inequalities. Confirm the 1.5-point and 2.92-point gain sentences and the tenuki reply to the sente monkey jump.
+- **Notes:** Batch 6 recorded the two thresholds. The 1.5-point gain and the “never get there” sente-monkey-jump sentence were not folded.
+
+### Under the Stones definition: a play in a point freed by capture of one’s own stones
+
+- **Page:** [UnderTheStones](https://senseis.xmp.net/?UnderTheStones), [UnderTheStonesProblems](https://senseis.xmp.net/?UnderTheStonesProblems)
+- **Claim:** A play under the stones (ishi-no-shita; Chinese 倒脱靴 / 脱骨) is a play in a space freed because some of one’s own stones have been captured. Beginner Exercise 55: Black can sacrifice four stones at B1; playing B1 at 2 does not save the group; after White captures four, Black recaptures **two** White stones and lives. The problem index lists Problems 1–12. Problems 1–11 are the assigned range.
+- **Why checkable:** On the Beginner Exercise 55 diagrams, confirm the four-stone sacrifice, the failed play at 2, and the two-stone recapture.
+- **Notes:** Batch 3 already folded the tesuji definition. This restates the two-stone recapture count used by the later problems.
+
+### Problem 1: Black to kill; first-line 1–6, then the inside recapture
+
+- **Page:** [UnderTheStonesProblem1](https://senseis.xmp.net/?UnderTheStonesProblem1) and `/Solution`
+- **Claim:** Objective: **Black to kill**. Intermediate, from a Chinese book. JamesA’s first solution diagram is the first-line sequence Black 1, White 2, Black 3, White 4, Black 5, White 6. SGF of that diagram: `Bgr Whs Bfr Wgq Bes Wds`. Part 2 is a single Black play inside the White shape, SGF `Bfr`, occupying the point freed after the first-line stones are captured.
+- **Why checkable:** Play the six-move first-line sequence on the starting diagram, then the inside recapture. Confirm the objective line “Black to kill.”
+- **Notes:** The solution page prints no Failure caption.
+
+### Problem 2: Black to live; corner 1–8, then the throw-in; wrong first point leaves no room
+
+- **Page:** [UnderTheStonesProblem2](https://senseis.xmp.net/?UnderTheStonesProblem2) and `/Solution`
+- **Claim:** Objective: **Black to live**. JamesA’s first diagram is the corner sequence 1–8: Black 1 on the first line, White 2 at the 1-1, then 3–8 filling the corner. SGF: `Bbn Wbm Bao Wam Bds Wan Bas Waq`. Part 2 is the throw-in `Bbo`. Failure SGF: `Bao Wbn Bds Wan Bas Waq` — Black starts at the other corner point. Dieter: Black 1 at the marked White stone is the key; the other first point leaves insufficient room for throwing in the recapturing stone.
+- **Why checkable:** Play both first moves. Confirm only the first-line start leaves a throw-in point after the capture.
+- **Notes:** The printed failure is the wrong key point, not a later misplay.
+
+### Problem 3: Black to live; JamesA’s line fails; B1 and B3 may be inverted
+
+- **Page:** [UnderTheStonesProblem3](https://senseis.xmp.net/?UnderTheStonesProblem3) and `/Solution`
+- **Claim:** Objective: **Black to live**. Advanced; Go Seigen book, first problem. JamesA’s “Does this work?” SGF is `Bcs Wes Ban Wds Baq Was`, then part 2 `Bcr`. Failure SGF `Baq Wes`, caption “W2 puts Black on the spot,” labels `an:a` and `as:b`. Dieter’s Var 1 SGF `Bas Wds Ban Wcs`: W4 at the circled point, B5 at the squared point; “The order of B1 and B3 can be inverted.”
+- **Why checkable:** Play JamesA’s first line and the Failure `Baq Wes` line. Swap B1 and B3 on Dieter’s variation and confirm both orders are claimed to work.
+- **Notes:** The objective is life.
+
+### Problem 4: Black to play; result is ko; after a answered threat, under-the-stones does not kill
+
+- **Page:** [UnderTheStonesProblem4](https://senseis.xmp.net/?UnderTheStonesProblem4) and `/Solution`
+- **Claim:** Objective: **Black to play**. Solution opens “This is a ko.” Ko-starting SGF: `Bcs Wfs Bfo Wds Bes`. If White 6 is a ko threat and Black answers, Black cannot kill by playing under the stones. Continuation 1: `Wds Bbs Was`. Continuation 2: `Bcr`, label `es:a`; White is alive because of the second eye at `a`. White 2 on the “resistance” diagram is not best; Black 7 is under the circled Black stone. If Black ignores a later ko threat and takes, the reply variations use labels `a`–`f`: one line captures four Black stones by double cut; the other makes `f` and `b` miai for White’s second eye.
+- **Why checkable:** Play the five-move ko start. After an answered threat, play Continuation 2 and confirm the eye at `a`. Confirm the four-stone double-cut sentence.
+- **Notes:** The printed result is a ko. Xuanxuan Qijing problem 10 references this page.
+
+### Problem 5: Black to play; Diagram 1 is ten numbered moves with 11 at `a`; `a` and `b` are miai
+
+- **Page:** [UnderTheStonesProblem5](https://senseis.xmp.net/?UnderTheStonesProblem5) and `/Solution`
+- **Claim:** Objective: **Black to play**. Expert; Gokyo Seimyo volume 3 problem 55. Solution Diagram 1 SGF has ten moves `Bga Wfa Bha Wib Bja Wia Bfb Wfc Beb Wec` and label `da:a`; the caption is “11 at a”. Diagrams 2–5 continue the main line. Error diagram is a ko. Chen asks whether White `b` instead of `a` grants life. unkx80: Black can play B3 and B5; then **`a` and `b` are miai**. Life? SGF: `Bga Wha Beb Wfb Bec`, labels `da:b` and `fa:a`.
+- **Why checkable:** Count the ten numbered stones on Diagram 1 and the labelled point `a`. Play the Life? line and confirm the miai reply.
+- **Notes:** The page does not name the shape “bulky five.”
+
+### Problem 6: Black to play; ko with White taking first; W4 throw-in circumvents under the stones
+
+- **Page:** [UnderTheStonesProblem6](https://senseis.xmp.net/?UnderTheStonesProblem6) and `/Solution`
+- **Claim:** Objective: **Black to play**; “What is the result?” Setup SGF: `Bab Wba Bac` — Black 1 and Black 3 set up under the stones. White’s throw-in `Wad Bae Waf` circumvents that tesuji. Next diagram is a single Black stone taking the ko; “The solution is a ko, with White taking the ko first.” If White 4 descends, Black continues the original plan; that variation is the standard under-the-stones end. Failure: if Black proceeds with B7 and B9 after the throw-in is omitted, White lives because Black cannot approach at `a` (label `bd:a`).
+- **Why checkable:** Play the setup, the throw-in, and the ko take. Confirm White takes the ko first. On the Failure diagram, confirm the approach point `a` is unavailable.
+- **Notes:** The printed result is ko, White first.
+
+### Problem 7: Black to move and live; ko is not good enough; two miai endings
+
+- **Page:** [UnderTheStonesProblem7](https://senseis.xmp.net/?UnderTheStonesProblem7), `/Solution`, `/Attempts`
+- **Claim:** Objective: **Black to move and live**. Expert. Setter: ko is not good enough. Solution Black 1 is the first-line centre point under the Black chain, SGF `Bis`. Easier part: after White 2 / Black 3, points `a` and `b` are miai (`hr:a`, `ks:b`). Harder part: if White takes the other reply, Black 5 and Black 7 lead to the classical under-the-stones position; at the end `a` and the marked point are miai for life (label `lr:a`). Attempts: a wrong Black 3 leads to ko and costs Black four extra stones. A later continuation claims two eyes, then a ko after White’s other descent; unkx80 first says Black can still live unconditionally, then retracts: “Eh... my mistake.” The Attempts page ends with a living diagram whose Black 3 is at the circled point.
+- **Why checkable:** Play `Bis`. Confirm both miai endings on the solution page. On Attempts, confirm the four-extra-stones ko sentence and unkx80’s retraction.
+- **Notes:** Batch 6 recorded “a later unconditional-life correction.” The Attempts page first offers that correction and then withdraws it; the living line that remains is the circled-point Black 3.
+
+### Problem 8: White to kill; main-line W1 ataris seven Black stones
+
+- **Page:** [UnderTheStonesProblem8](https://senseis.xmp.net/?UnderTheStonesProblem8), `/Solution`, `/Attempts`
+- **Claim:** Objective: **White to kill**. Advanced; also on the Xuanxuan Qijing path, between problems 268 and 270. Main-line SGF: `Whb Bib Wia Bja Wha Bgb Wic Bga` (White 1 through Black 8). Next diagram is a single White atari: “W1 ataris seven black stones, capturing it.” Variation SGF: `Whb Bib Wia Bjb Wic Bja Wha Bdc Wkb`. Attempts: Bill’s try was not refuted; unkx80’s solution is more direct. Bill: under some conditions Black has sente to connect against the attempt, which would not be sente under the solution.
+- **Why checkable:** Play the eight-move main line, then the seven-stone atari. Confirm the objective “White to kill.”
+- **Notes:** Batch 4 cited this problem as the bent-three sacrifice example. The seven-stone count is the checkable kill.
+
+### Problem 9: White to play; connect loses to bent four; ten White stones captured; ko for Black’s life
+
+- **Page:** [UnderTheStonesProblem9](https://senseis.xmp.net/?UnderTheStonesProblem9), `/Hint`, `/Solution`, `/Attempts`
+- **Claim:** Objective: **White to play**. Expert. Classical title 十王走马势. Hint: 十 is both the number of Black stones and a hint; the under-the-stones listing is the other hint. Solution: White 1 jumps in, SGF `Wns`. If Black connects, White connects and Black dies with a **bent four in the corner**. Black therefore cuts; White cuts; shortage of liberties forces Black to capture before atari; **White 6 captures four Black stones** (`Bms Wrr Bks Wqp Bps Wsr`). White continues donating stones; the last blow is a throw-in. Ending: **ko for life for Black**. Main line captures **ten White stones**. Attempts: starting from the other side, if Black plays at White 3 then Black dies after White at 2 with a bent four; later, Black is short of liberties and cannot take that point, and White’s throw-in gives ko.
+- **Why checkable:** Play White 1. Take the connect branch and confirm bent four. Take the cut branch and count four captured Black stones, then ten captured White stones on the main line.
+- **Notes:** The B2 bomber problem is Problem 12, outside this batch’s 1–11 range.
+
+### Problem 10: Black to play; comb is already alive; B3 is the key; ko for White’s life
+
+- **Page:** [UnderTheStonesProblem10](https://senseis.xmp.net/?UnderTheStonesProblem10) and `/Solution`
+- **Claim:** Objective: **Black to play**. The comb formation is already alive, so the first move is obvious. First solution diagram SGF: `Bhs Wgs`. Second diagram: `Bjr Wjs Bis Wkr`. “The next move to spot is Black 3. This results in a ko for life for White. Apart from the solution sequence, all other Black moves don’t work at all.”
+- **Why checkable:** Play Black 1 / White 2, then Black 3. Confirm the ko-for-White-life sentence and the “all other Black moves” sentence.
+- **Notes:** The printed result is a ko for White’s life.
+
+### Problem 11: Black to play and live; B1–W2–B3, then recapture on either eye
+
+- **Page:** [UnderTheStonesProblem11](https://senseis.xmp.net/?UnderTheStonesProblem11), `/Solution`, `/Attempts`
+- **Claim:** Objective: **Black to play and live**. Xuanxuan Qijing problem 260. Solution SGF: `Bka Wia Bna` — Black 1 threatens an eye, White 2, Black 3 secures eyes on both sides. Left eye: White takes, Black recaptures at the circled point. Right eye: White takes, Black recaptures at the other circled point. Failure: Black 1 or `a` directly at the right eye is met by White 2; White then has `x` and `y` as miai to destroy the two potential eyes. Strongest resistance B5 still leaves only a gote eye on the left; after White 8 Black is stuck with the same miai. Attempts: another first move also works; if White tries to destroy the left eye, Black makes two eyes on the right. The Attempts header says “solution 2” was moved from `/Solution` and points at a refutation note.
+- **Why checkable:** Play `Bka Wia Bna` and both recapture diagrams. Play the direct-right-eye failure and confirm the `x`/`y` miai.
+- **Notes:** The first move chooses how the two eyes are secured. The Attempts first-move alternative is a second living line, not a refutation of the main solution.
+
+### Under the Stones 1–11 result taxonomy
+
+- **Page:** synthesis of the eleven problem pages and their solution subpages
+- **Claim:** Checkable objective / result pairs: P1 Black to kill, first-line sacrifice then inside recapture; P2 Black to live, corner throw-in; P3 Black to live, B1/B3 invertible; P4 Black to play, ko; P5 Black to play, miai `a`/`b` after the long sequence; P6 Black to play, ko with White taking first; P7 Black to move and live, unconditional life required; P8 White to kill, seven-stone atari; P9 White to play, ko for Black’s life after ten White captures; P10 Black to play, ko for White’s life; P11 Black to play and live, two recapture eyes. Life problems are P2, P3, P7, P11. Kill problems are P1 and P8. Ko results are P4, P6, P9, P10. P5 asks only Black to play.
+- **Why checkable:** Read each problem page’s objective line and each solution page’s result sentence, then match this table.
+- **Notes:** A kill-only reading of the series disagrees with P2, P3, P7, and P11.
+
+## High-value pages still not fully folded after Batch 7
+
+Batch 7 independently re-read the four items named after Batch 6 and folded the SGF / diagram sequences, the extra discussion formulas, the critical-notcher sente tables, and the Problem 7/8/9/11 Attempts pages. Still available: `UnderTheStonesProblem12` and its solution (B2 bomber / “bomber sacrifice”; outside the listed 1–11 range). The `?` hrefs on `TableOfNotchers` and the `223WN` heading still did not survive the 2009 dump.
+
+## Batch 7 sweep stats
+
+- Text-dump files missing for this assignment: `MiaiValuesList/Discussion`, `DoInferiorPlaysHaveValues`, `CriticalNotchers`, all `UnderTheStonesProblem*` pages
+- HTML pages fully read: discussion, inferior plays, TableOfNotchers, CriticalNotchers, CriticalNotcher alias, UnderTheStones, UnderTheStonesProblems, Problems 1–11 and every Solution / Hint / Attempts subpage
+- Dump `?` status cells confirmed: 4 (`125WN`, `215WW`, `511WW`, `511WN`); `126WN` is plain `L`
+- Under the Stones solution SGFs consulted: every diagram SGF linked from Problems 1–11 and their subpages
+- Problem 7 Attempts correction versus Batch 6: the unconditional-life claim is later retracted; the living line that remains is Black 3 at the circled point
+- New checkable findings this batch: 26

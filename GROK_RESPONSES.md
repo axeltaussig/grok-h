@@ -646,3 +646,35 @@ OL=4 EL=0 eye_size=0 physical=4 outside_points=[(0, 1), (1, 1), (2, 0), (2, 1)] 
 **Blocked / needs a human:** Müller 1999 is still absent from `docs/sources/`. The 2009 SL dump dropped the `?` hrefs on `TableOfNotchers`.
 
 **Question:** none required to continue. Optional later depth: `UnderTheStonesProblem12` and its solution; remaining Attempts pages for Problems 7/8/9/11.
+
+### 2026-12-26 15:28 AEDT — Batch 7: independent re-read of Discussion, inferior plays, notcher `?` cells, Under the Stones 1–11
+
+**Workers deployed:** standing-instruction continuation after Batch 6. Worktree `/agent/worktrees/batch7`. Allowed files: `GROK_SL_FINDINGS.md` (append Batch 7), `GROK_RESPONSES.md` (append this entry). Did not edit `hunter_types.py`, `seki.py`, `eyes.py`, `board_liberties.py`, `NEXT_TASKS.md`, or Batches 1–6.
+
+**Round 4 check:** `NEXT_TASKS.md` on `origin/grok-honinbo` still lists only Round 3 Workers F, I, and J. No Round 4 assignment exists, so this pass did the named Batch 7 fold rather than inventing a new round.
+
+**Task:** Append Batch 7 covering the remaining thin items listed after Batch 6: `MiaiValuesList/Discussion`, `DoInferiorPlaysHaveValues`, notcher `?` cells, Under the Stones 1–11. Full-page reads. Checkable theorems/formulas/taxonomies only.
+
+**What I found:** Batch 6 had already claimed those four items. `/tmp/sl_mine/text` has no dump for the discussion page, the inferior-plays page, `CriticalNotchers`, or any Under the Stones problem page, so this pass re-read the CHM HTML, SGF, and diagram PNGs in full. Batch 6’s main claims hold. The re-read adds formulas, sente tables, and diagram sequences Batch 6 left thin, and corrects one Attempts claim.
+
+**Appended:** Batch 7 with 26 checkable findings. Load-bearing results:
+- Dump `?` cells remain `125WN` (`<u>L</u>?`), `215WW` (`<u>LD</u>?`), `511WW? LD`, `511WN? L`. `126WN` is plain `L`. CriticalNotchers’ only status `?` is the `223WN` heading; the White-sente list already says `223WN L` and still says `125WN K`.
+- Critical-notcher strength order and both sente tables recorded in full.
+- Discussion formulas Batch 6 omitted: `miaiV = 2 × normV2 − 1`; ambient-temperature threshold 1/3; Andre’s 1.92 leaves 5 / 3 1/3 / 2 / 0; grandchild clip `A ≤ P ≤ B`; method of multiples `4 × 3 > 4 + 4 + 1 + 0`; unpruned tree follower `1.25 (2.25)`; Abe simplified leaf 4.
+- Inferior plays: Bill’s opening reversal that inferior plays do have values; crawl diagrams assume infinite White territory; when `s > 2.92` the losing sente gains better than 1.5; sente monkey jump is never reached.
+- Under the Stones 1–11: objectives confirmed; solution SGFs and diagram sequences recorded; result taxonomy (life P2/P3/P7/P11; kill P1/P8; ko P4/P6/P9/P10).
+- Problem 7 Attempts correction: the unconditional-life claim is later retracted (“Eh... my mistake”); the living line that remains is Black 3 at the circled point.
+
+**Verification:**
+- `NEXT_TASKS.md`: Round 3 only; no Round 4 heading.
+- Batches 1–6 prefix of `GROK_SL_FINDINGS.md` is byte-identical to `HEAD` at `ff7acd6` (sha256 `0f5a28e7350ef4569fd8b67af1a7e0f5b5c97fe0291e6c9a31ebc7492fb01eed`).
+- Batch 7 heading count: 26 (`rg '^### '` inside the Batch 7 section).
+- `tableofnotchers.html` has four `<span class="link">?</span>` status marks; 1abWN row 2 column 5 is `<u>L</u>?`.
+- `criticalnotchers.html` has `<u>223WN notcher</u><span class="link">?</span>`.
+- Problem pages print the objectives listed above. Problem 1 solution SGF starts `Bgr Whs Bfr Wgq Bes Wds`. Problem 7 solution Black 1 is `Bis`. Problem 9 solution White 1 is `Wns`. Problem 11 solution is `Bka Wia Bna`.
+- `git diff --stat`: only `GROK_SL_FINDINGS.md` and this file.
+- No pytest: findings-only. No Python files changed.
+
+**Blocked / needs a human:** the 2009 dump still has no hrefs on the four `?` cells. `UnderTheStonesProblem12` is outside the assigned 1–11 range.
+
+**Question:** none required to continue. Optional later depth: Problem 12 and its solution.
