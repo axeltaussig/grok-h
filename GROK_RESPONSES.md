@@ -1019,3 +1019,64 @@ Classic two-liberty seki: Hunter type 2, outcome seki, board `is_seki`. Rectangu
 **Blocked:** `MatiFalcone/honinbo` is still not granted to the Cursor GitHub App. Benson's algorithm is still unimplemented; a later round would need a new module, not a wrapper.
 
 **Question:** none required to continue Worker K. When honinbo access lands, `analyze_group` is the single call to cross-check against that repo's detectors.
+
+### 2026-12-26 16:28 AEDT — Worker L (Round 5): adversarial seki fixtures
+
+**Workers deployed:** this instance is Round 5 Worker L only. Worktree `/agent/worktrees/r5-seki`. Did not do Worker K or twisted-four. Allowed files: `tests/test_seki_adversarial.py` (new), `GROK_RESPONSES.md` (append this entry). Did not edit `seki.py`, `eyeshape_liberties.py`, `api.py`, or `NEXT_TASKS.md`.
+
+**Task:** Round 5 `NEXT_TASKS.md` Worker L. Stress-test `detect_seki` / `extract_eyeshape_liberties` against StrangeSekis and SekiWithEyesQuestion. Moonshine, 1-eye-flaw, and anti-seki are ruleset-split or disputed on SL; those tests do not force one status.
+
+**Ruleset handling:** `detect_seki` has no `ruleset` argument. `SekiReport` has no ruleset field. `extract_eyeshape_liberties` has no ruleset argument. `seki.py` and `eyeshape_liberties.py` do not mention ruleset and do not document that they omit ruleset variation. Finding: this detector does not know about Japanese 1989 / AGA / Tromp-Taylor / Ing / superko. `seki.py` was left unchanged, per the preference to document the omission here and in the tests rather than rewrite the detector.
+
+**What the finishing searches actually returned:**
+- Classic two-liberty seki: seki. Control still holds.
+- Q6 outer stones alive: seki in 13.82s at default depth 16. Eyeshape extractor: White two-point eye, Black one-point eye, one L&D OL each.
+- 1-eye-flaw 4x4: `unsettled` both colours to move (“one side kills with sente; the other can hold seki”). Naive no-pass: Black win if Black moves, seki if White moves. Same local shape with remaining dame: `black_win`. SL lives only under AGA / Tromp-Taylor two-pass; the detector returns one ruleset-agnostic unsettled verdict.
+- Anti-seki commentary diagram: detector returns ordinary **seki**. Japanese 1989 calls the marked stones dead. The test records the split and does not rewrite the detector’s seki verdict into a J89 death.
+- StrangeSekis 1 either-or death, depth 7: finishing search returns **seki**. SL: not a seki. Default depth 16 does not finish in 25s.
+- StrangeSekis 5 retracted 6x6, depth 6: finishing search returns **seki**. SL: not a seki; whoever starts takes all. Default depth 16 does not finish in 25s.
+- Q1 eyeshape extractor on the 13x13 board: Black eyespaces sizes `[1, 1, 48]`. The 48-point region is open-board empty, not a seki eye. White’s large empty is likewise reported as a 49-point eye.
+
+**Default-depth timeouts (25s cap, left red):** StrangeSekis 1/2a/2b/3/4a/4c/5/neighbour-shrink/bent-fours; Q1–Q5; Q7; moonshine. Q7 finishes at depth 12 as seki, but default depth 16 does not finish in 40s.
+
+**Verification** (`python3 -m pytest -v tests/test_seki_adversarial.py --tb=line`):
+
+```
+============================= test session starts ==============================
+collected 26 items
+
+tests/test_seki_adversarial.py::test_classic_two_liberty_seki_still_detected PASSED
+tests/test_seki_adversarial.py::test_detector_api_has_no_ruleset_parameter PASSED
+tests/test_seki_adversarial.py::test_detector_does_not_document_ruleset_non_modeling FAILED
+tests/test_seki_adversarial.py::test_strange_1_either_or_death_is_not_seki FAILED
+tests/test_seki_adversarial.py::test_strange_1_shallow_search_wrongly_reports_seki FAILED
+tests/test_seki_adversarial.py::test_strange_2a_complete_seki FAILED
+tests/test_seki_adversarial.py::test_strange_2b_is_not_complete_seki FAILED
+tests/test_seki_adversarial.py::test_strange_3_many_groups_against_one_is_seki FAILED
+tests/test_seki_adversarial.py::test_strange_4a_obvious_four_group_seki FAILED
+tests/test_seki_adversarial.py::test_strange_4c_breakable_position_is_ruleset_split FAILED
+tests/test_seki_adversarial.py::test_strange_5_retracted_asymmetric_position_is_not_seki FAILED
+tests/test_seki_adversarial.py::test_strange_5_shallow_search_wrongly_reports_seki FAILED
+tests/test_seki_adversarial.py::test_strange_5_neighbour_shrink_starter_wins FAILED
+tests/test_seki_adversarial.py::test_strange_undead_bent_fours_claimed_seki FAILED
+tests/test_seki_adversarial.py::test_q1_seki_with_eyes_is_seki FAILED
+tests/test_seki_adversarial.py::test_q1_eyeshape_extractor_finds_small_seki_eyes_not_open_board FAILED
+tests/test_seki_adversarial.py::test_q2_hyperactive_seki_with_ko_is_seki_until_the_fight_starts FAILED
+tests/test_seki_adversarial.py::test_q3_one_eye_no_eye_one_eye_is_seki FAILED
+tests/test_seki_adversarial.py::test_q4_no_points_in_seki_is_still_seki FAILED
+tests/test_seki_adversarial.py::test_q5_dame_cycle_position_is_seki_under_rulesets_with_superko_or_territory_cost FAILED
+tests/test_seki_adversarial.py::test_q6_outer_stones_alive_is_seki PASSED
+tests/test_seki_adversarial.py::test_q7_white_lives_in_seki FAILED
+tests/test_seki_adversarial.py::test_one_eye_flaw_is_ruleset_split_not_a_forced_life_status PASSED
+tests/test_seki_adversarial.py::test_anti_seki_is_japanese_1989_only PASSED
+tests/test_seki_adversarial.py::test_moonshine_life_is_ruleset_split FAILED
+tests/test_seki_adversarial.py::test_q1_black_false_looking_eye_is_visible_to_eyeshape_extractor PASSED
+
+=================== 20 failed, 6 passed in 426.33s (0:07:06) ===================
+```
+
+Honest red, not rewritten: shallow search calls either-or death and the retracted 6x6 seki; default search does not finish on the larger SL boards; Q1 extractor treats open-board empty as eyes; detector neither takes nor documents a ruleset.
+
+**Blocked:** none for writing the tests. The detector itself is blocked on these fixtures by non-termination, two false seki verdicts, and missing ruleset modelling.
+
+**Question:** should a later round (1) add a ruleset parameter or an explicit “ruleset not modelled” note on `detect_seki`, (2) stop treating depth-horizon / cycle cutoffs as seki on multi-group fights, and (3) stop `extract_eyeshape_liberties` from reporting open-board empty as a 48-point eye? Until then the new tests stay red on purpose.
