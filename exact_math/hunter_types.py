@@ -15,17 +15,28 @@ This module classifies a fight from liberty counts and dispatches to
 that type's comparison. The classic Δ ≥ F formula is not the decision
 procedure. Type 2 uses the no-eye seki-threshold counts (equivalent to
 liberty-game search on diagrams [5]/[6]/[7]).
+
+Type 2 is a fast heuristic for clean enclosed races: extracted
+liberties must partition into exclusive points of one colour versus
+shared points, with no mixed corridor. When a connected liberty region
+contains both exclusive and shared points, approach-move geometry is
+outside the formula's valid domain. Callers with a board should use
+`evaluate_hunter_fight_guarded`, which returns "formula not applicable,
+use board search" instead of a silent Type 2 verdict.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
-from typing import Literal
+from typing import Iterable, Literal
 
+from exact_math.board import Board, Point, neighbors
 from exact_math.libgame import Outcome
 
 SideName = Literal["black", "white"]
+
+TYPE2_NOT_APPLICABLE = "formula not applicable, use board search"
 
 
 class HunterType(int, Enum):
@@ -132,6 +143,17 @@ class HunterClassification:
     winner: SideName | None
     seki_possible: bool
     notes: tuple[str, ...]
+    applicable: bool = True
+    validity_reason: str = ""
+
+
+@dataclass(frozen=True)
+class Type2Validity:
+    """Whether Type 2 may be applied to extracted liberty geometry."""
+
+    applicable: bool
+    reason: str
+    mixed_regions: tuple[frozenset[Point], ...] = ()
 
 
 def classify_hunter_type(black: SideEyes, white: SideEyes, shared: int) -> HunterType:
@@ -164,7 +186,12 @@ def evaluate_hunter_fight(
     *,
     to_move: SideName = "black",
 ) -> HunterClassification:
-    """Assign a Hunter type and run that type's comparison."""
+    """Assign a Hunter type and run that type's comparison.
+
+    Count-only entry point. It assumes the caller already has a clean
+    exclusive-versus-shared partition. Board geometry is checked by
+    `evaluate_hunter_fight_guarded`.
+    """
     hunter_type = classify_hunter_type(black, white, shared)
     dispatch = {
         HunterType.NO_EYE_AT_MOST_ONE_INSIDE: _type1,
@@ -175,6 +202,97 @@ def evaluate_hunter_fight(
         HunterType.SMALL_VS_SMALL: _type6,
     }
     return dispatch[hunter_type](black, white, shared, to_move)
+
+
+def check_type2_liberty_partition(
+    board: Board,
+    black_exclusive: Iterable[Point],
+    white_exclusive: Iterable[Point],
+    shared_points: Iterable[Point],
+) -> Type2Validity:
+    """Detect mixed-corridor geometry the Type 2 count cannot see.
+
+    A clean enclosed race keeps exclusive liberties and shared liberties
+    in separate connected regions. If one liberty region contains both
+    an exclusive point and a shared point, filling those points is an
+    approach-move / corridor fight, not a pure liberty count.
+    """
+    black_ex = frozenset(black_exclusive)
+    white_ex = frozenset(white_exclusive)
+    shared = frozenset(shared_points)
+    exclusive = black_ex | white_ex
+    fight = exclusive | shared
+    mixed: list[frozenset[Point]] = []
+    remaining = set(fight)
+    while remaining:
+        start = remaining.pop()
+        stack = [start]
+        region = {start}
+        while stack:
+            point = stack.pop()
+            for nb in neighbors(point[0], point[1], board.size):
+                if nb in remaining:
+                    remaining.remove(nb)
+                    region.add(nb)
+                    stack.append(nb)
+        frozen = frozenset(region)
+        if (frozen & exclusive) and (frozen & shared):
+            mixed.append(frozen)
+    if mixed:
+        return Type2Validity(
+            False,
+            "extracted liberties mix exclusive and shared points in one "
+            "corridor region; Type 2 liberty count is not applicable",
+            tuple(mixed),
+        )
+    return Type2Validity(
+        True,
+        "exclusive and shared liberties occupy separate regions",
+    )
+
+
+def evaluate_hunter_fight_guarded(
+    black: SideEyes,
+    white: SideEyes,
+    shared: int,
+    *,
+    board: Board,
+    black_exclusive_points: Iterable[Point],
+    white_exclusive_points: Iterable[Point],
+    shared_points: Iterable[Point],
+    to_move: SideName = "black",
+) -> HunterClassification:
+    """Run Hunter, but refuse Type 2 when the liberty partition is mixed.
+
+    The Type 2 formula is unchanged. Mixed-corridor fights return
+    `applicable=False` and formula text asking for board search.
+    """
+    hunter_type = classify_hunter_type(black, white, shared)
+    if hunter_type == HunterType.NO_EYE_AT_LEAST_TWO_INSIDE:
+        validity = check_type2_liberty_partition(
+            board,
+            black_exclusive_points,
+            white_exclusive_points,
+            shared_points,
+        )
+        if not validity.applicable:
+            return HunterClassification(
+                hunter_type,
+                black.outside,
+                white.outside,
+                TYPE2_NOT_APPLICABLE,
+                Outcome.UNSETTLED,
+                None,
+                True,
+                (
+                    "Hunter type 2: no eyes, at least two inside liberties",
+                    TYPE2_NOT_APPLICABLE,
+                    validity.reason,
+                ),
+                applicable=False,
+                validity_reason=validity.reason,
+            )
+    return evaluate_hunter_fight(black, white, shared, to_move=to_move)
 
 
 def _win(side: SideName) -> tuple[Outcome, SideName]:

@@ -742,3 +742,61 @@ Round 3 Worker I left these 24 extractor/composition tests red on purpose. They 
 **Blocked:** none for this task.
 
 **Question:** none required to continue. Worker F’s Type-2 validity guard is a separate Round 4 job and was not touched here.
+
+### 2026-12-26 15:38 AEDT — Worker F follow-up (Round 4): Hunter Type 2 validity guard
+
+**Workers deployed:** this instance is Round 4 Worker F follow-up only. Worktree `/agent/worktrees/r4-hunter`. Did not do Worker I’s L&D extractor. Allowed files: `exact_math/hunter_types.py` (guard), `tests/test_hunter_vs_board_seki_agreement.py`, `GROK_RESPONSES.md` (append this entry). Did not edit `seki.py`, `board_liberties.py`, `eyes.py`, `eyeshape_liberties.py`, or `tests/test_corner_eyeshapes_from_board.py`. Rebased onto Worker I `590a6a1` before this report.
+
+**Task:** Round 4 `NEXT_TASKS.md` Worker F answer. Mixed-corridor fights are outside the Type-2 liberty-count model’s valid domain. Do not change the Hunter formula or the board detector to force agreement. Board search is ground truth. Add a validity guard that returns “formula not applicable, use board search” when extracted liberties do not cleanly partition into exclusive versus shared the way an enclosed race does. Make `tests/test_hunter_vs_board_seki_agreement.py` pass by asserting the guard fires on the 13 counterexamples, not by making Hunter agree with the board on them. Enclosed no-eye races should still agree.
+
+**Done:**
+- Type 2 formula `_type2` is unchanged (`Δ` vs `F = IL − 1`).
+- Count-only `evaluate_hunter_fight` is unchanged for hand-fed OL/EL/IL, including diagrams [5]/[6]/[7].
+- New `check_type2_liberty_partition`: a connected liberty region that contains both an exclusive point and a shared point is mixed-corridor / approach-move geometry.
+- New wrapper `evaluate_hunter_fight_guarded`: on Type 2, if that partition is mixed, returns `applicable=False` and formula text `formula not applicable, use board search`.
+- The 13 Round 3 counterexamples are recorded as the boundary evidence. On every one of them the unguarded formula still disagrees with board search (Hunter seki; board unsettled, except `mixed_r3_35` board `black_win`).
+- Enclosed no-eye races stay applicable and still agree. A clean Type 2 board whose exclusive outside liberties sit in a separate region from the shared inside liberties also stays applicable and agrees.
+
+**The 13 counterexamples (unguarded Hunter vs board):**
+- `mixed_r3_3` IL=3 OL 1/1 hunter=seki board=unsettled
+- `mixed_r3_4` IL=3 OL 1/1 hunter=seki board=unsettled
+- `mixed_r3_5` IL=4 OL 1/0 hunter=seki board=unsettled
+- `mixed_r3_23` IL=2 OL 2/2 hunter=seki board=unsettled
+- `mixed_r3_24` IL=2 OL 2/2 hunter=seki board=unsettled
+- `mixed_r3_25` IL=3 OL 2/1 hunter=seki board=unsettled
+- `mixed_r3_34` IL=2 OL 2/2 hunter=seki board=unsettled
+- `mixed_r3_35` IL=3 OL 2/1 hunter=seki board=black_win
+- `mixed_r3_45` IL=3 OL 2/1 hunter=seki board=unsettled
+- `mixed_hole2` IL=4 OL 1/1 hunter=seki board=unsettled
+- `mixed_hole3` IL=3 OL 2/1 hunter=seki board=unsettled
+- `mixed_hole4` IL=3 OL 2/1 hunter=seki board=unsettled
+- `mixed_hole5` IL=3 OL 2/1 hunter=seki board=unsettled
+
+Other mixed-corridor samples (`mixed_equal_ol_seki`, `mixed_r3_235`/`245`/`345`, `mixed_hole1`) also fire the guard. Some of those happened to match the board under the unguarded formula; accidental agreement is still outside the Type 2 domain.
+
+**Verification** (`python3 -m pytest -v tests/test_hunter_vs_board_seki_agreement.py`):
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /agent/worktrees/r4-hunter
+configfile: pyproject.toml
+collecting ... collected 7 items
+
+tests/test_hunter_vs_board_seki_agreement.py::test_classic_enclosed_type2_seki_agrees PASSED [ 14%]
+tests/test_hunter_vs_board_seki_agreement.py::test_enclosed_generated_races_are_type2_and_agree PASSED [ 28%]
+tests/test_hunter_vs_board_seki_agreement.py::test_clean_exclusive_outside_liberties_stay_applicable_and_agree PASSED [ 42%]
+tests/test_hunter_vs_board_seki_agreement.py::test_mixed_equal_outside_liberties_still_extracts_as_type2 PASSED [ 57%]
+tests/test_hunter_vs_board_seki_agreement.py::test_thirteen_mixed_corridor_counterexamples_fire_the_type2_guard PASSED [ 71%]
+tests/test_hunter_vs_board_seki_agreement.py::test_sampled_type2_boards_hunter_matches_board_seki_search PASSED [ 85%]
+tests/test_hunter_vs_board_seki_agreement.py::test_sampler_covers_equal_and_unequal_outside_counts PASSED [100%]
+
+========================= 7 passed in 66.91s (0:01:06) =========================
+```
+
+Also ran `python3 -m pytest -v tests/test_hunter_types.py tests/test_board_liberties.py tests/test_sl_no_eye_vs_no_eye.py`: 47 passed. Trust gate still 6/6. Count-only Hunter Type 2 tests still pass.
+
+**Blocked:** none for this task.
+
+**Question:** none required to continue. The guard is geometric (mixed exclusive/shared liberty region). It does not claim to catch every possible Type 2 / board disagreement that still has a clean exclusive-versus-shared partition.
