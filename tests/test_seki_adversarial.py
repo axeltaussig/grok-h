@@ -511,6 +511,14 @@ def test_q1_eyeshape_extractor_finds_small_seki_eyes_not_open_board():
     assert max(white_sizes) <= 6, (
         f"Q1 White seki eyes should be small; extractor sizes={white_sizes}"
     )
+    assert 48 not in black_sizes, (
+        f"Q1 Black open-board empty must not be reported as a 48-point eye; "
+        f"extractor sizes={black_sizes}"
+    )
+    assert 49 not in white_sizes, (
+        f"Q1 White open-board empty must not be reported as a 49-point eye; "
+        f"extractor sizes={white_sizes}"
+    )
 
 
 def test_q2_hyperactive_seki_with_ko_is_seki_until_the_fight_starts():

@@ -1247,3 +1247,61 @@ Previous passing count was 251; the 12 new tests are the difference. Trust gate 
 **Blocked:** `MatiFalcone/honinbo` is still not granted to the Cursor GitHub App. Worker L’s detector gaps stay blocked on a Round 6 answer.
 
 **Question:** none required to continue the standing instruction. The three Worker L questions are still open. Separately: should a later round make the liberty-game search treat equal small eyes with one inside liberty as seki, matching SL Example 1 and Hunter type 6?
+
+### 2026-12-26 16:55 AEDT — Round 6 Priority 0b: open-board eyeshape enclosure
+
+**Workers deployed:** this instance is Round 6 Priority 0b only. Worktree `/agent/worktrees/r6-0b-eyeshape` from `origin/grok-honinbo` at `efeb86d`. Did not do 0a or 0c. Allowed files: `exact_math/eyeshape_liberties.py`, extractor tests (`tests/test_seki_adversarial.py` Q1 extractor assertions, `tests/test_eyeshape_liberties_ld_path.py`), `GROK_RESPONSES.md` (append). Did not edit `seki.py`, `detect_seki`, `NEXT_TASKS.md`, or multi-ruleset logic. Worker 0a’s `seki.py` was not present on origin at fetch time; this worker left `seki.py` untouched.
+
+**Cause:** Q1’s 13×13 board has a 48-point empty region whose bordering stones are all Black, and a 49-point region whose bordering stones are all White. `surrounding_colors == {owner}` is true for those regions, so the old extractor treated “empty, reachable, and one-colour bounded” as an eyespace. That is open board behind a wall, not an eye. Black’s real seki eyes on Q1 are the two one-point holes; White’s real eye is the one-point edge hole.
+
+**Fix in `exact_math/eyeshape_liberties.py`:** keep the one-colour bound, then require a real enclosure:
+- a real eye touches at most two board edges (centre / side / corner);
+- every eyespace point sits within depth 3 of a bordering owner stone (square nine in the corner has depth 2; Q1’s open regions have depth 4–5);
+- a region larger than 24 points that also uses the board edge is territory, not an eye; a fully stone-enclosed cavity may still be larger;
+- a region covering half the board or more is never an eyespace.
+
+Corner rectangular six / eight and square nine still extract. A fully enclosed 4×4 cavity still extracts as a 16-point eye. One Black stone on an otherwise empty 9×9 is not an eyespace.
+
+**Q1 extractor after the fix:** Black sizes `[1, 1]`; White sizes `[1]`. No 48-point or 49-point eye.
+
+**Verification** (`python3 -m pytest -v tests/test_eyeshape_liberties_ld_path.py tests/test_seki_adversarial.py::test_q1_eyeshape_extractor_finds_small_seki_eyes_not_open_board tests/test_seki_adversarial.py::test_q1_black_false_looking_eye_is_visible_to_eyeshape_extractor tests/test_corner_eyeshapes_from_board.py`):
+
+```
+============================= test session starts ==============================
+collected 41 items
+...
+tests/test_eyeshape_liberties_ld_path.py::test_q1_open_board_is_not_reported_as_a_48_point_eye PASSED
+tests/test_seki_adversarial.py::test_q1_eyeshape_extractor_finds_small_seki_eyes_not_open_board PASSED
+tests/test_seki_adversarial.py::test_q1_black_false_looking_eye_is_visible_to_eyeshape_extractor PASSED
+...
+============================== 41 passed in 0.13s ==============================
+```
+
+Passing suite excluding the adversarial file (`python3 -m pytest -v --ignore=tests/test_seki_adversarial.py`):
+
+```
+============================= test session starts ==============================
+collected 267 items
+...
+======================== 267 passed in 94.53s (0:01:34) ========================
+```
+
+Previous passing count excluding adversarial was 263; the 4 new L&D extractor tests are the difference. Trust gate `tests/test_sl_no_eye_vs_no_eye.py` still 6/6.
+
+Full adversarial suite, timeouts left red (`python3 -m pytest -v tests/test_seki_adversarial.py --tb=line`):
+
+```
+============================= test session starts ==============================
+collected 26 items
+...
+tests/test_seki_adversarial.py::test_q1_eyeshape_extractor_finds_small_seki_eyes_not_open_board PASSED
+tests/test_seki_adversarial.py::test_q6_outer_stones_alive_is_seki PASSED
+tests/test_seki_adversarial.py::test_q1_black_false_looking_eye_is_visible_to_eyeshape_extractor PASSED
+=================== 19 failed, 7 passed in 431.02s (0:07:11) ===================
+```
+
+Worker L’s previous result was 20 failed / 6 passed. The extra pass is the Q1 extractor test. Remaining red items are 0a (depth-cutoff / false seki), 0c (ruleset non-modeling note), and default-depth search timeouts. Those were not papered over. `test_q1_seki_with_eyes_is_seki` still fails because `detect_seki` does not finish in 25s.
+
+**Blocked:** `MatiFalcone/honinbo` is still not granted to the Cursor GitHub App. Priority 0a and 0c were out of scope for this worker.
+
+**Question:** none required to continue 0b. After 0a lands, the adversarial suite should be re-run for the combined 0a+0b pass count.
