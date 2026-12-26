@@ -239,3 +239,57 @@ tests/test_scoring.py::test_seki_with_eyes_breaks_the_equivalence_theorem PASSED
 **Blocked:** none for this task. Dead stones are assumed already removed from the settled board.
 
 **Question:** none required to continue Worker C. If a later layer should auto-detect seki eyes from the board, that needs the seki/L&D workers’ API.
+
+### 2026-12-26 14:52 AEDT — Priority 0 (concurrent): hanging board seki test
+
+**Workers deployed:** this instance is Priority 0 only. Worktree `/agent/worktrees/p0-seki`. Did not do Workers A/B/C/D. Allowed files touched: `exact_math/seki.py`, `GROK_RESPONSES.md`. `tests/test_seki_board.py` already had a real two-liberty seki fixture on `origin/grok-honinbo`; left unchanged. Did not touch `hunter_types.py`, `topology.py`, `scoring.py`, or `GROK_SL_FINDINGS.md`.
+
+**Independent hang reproduction (pre-fix tree `4178baa`):**
+- Original fixture had 12 empty points. `timeout 12 python3 -m pytest -v tests/test_seki_board.py::test_classic_two_liberty_seki_on_a_board` exited 124.
+- Cause: board search walked `board.legal_moves()`; `naive()` had no visited-state memo; `evaluate()` memoized completed nodes but re-visited uncached depth-horizon states. That is exponential blowup, not a wrong liberty-game model. `libgame.py` was left alone.
+
+**Fix in `exact_math/seki.py`:**
+- Visited-state memo on both `evaluate` and `naive`, including cached cycle/depth cutoffs.
+- Cycle path keys stay `(board, to_move[, passes])`; memo keys also carry remaining depth so a horizon cutoff is not reused as a full search.
+- Local moves: shared liberties plus liberties of tight fighting groups (`<= 4` liberties). Full-board dame are not searched.
+- Essential seeds: groups that share a liberty with, or touch, the opponent. Empty shared-liberty fallback no longer treats every group as essential.
+
+**Fixture note:** the original diagram
+
+```
+.XXXX.
+XOOOOX
+XO..OX
+XOOOOX
+.XXXX.
+......
+```
+
+is two-eye life for White, not two-liberty seki. Current test fixture is the real shared-liberty seki already on the branch.
+
+**Verification** (`python3 -m pytest -v tests/test_seki_board.py tests/test_sl_no_eye_vs_no_eye.py`):
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /agent/worktrees/p0-seki
+configfile: pyproject.toml
+collecting ... collected 7 items
+
+tests/test_seki_board.py::test_classic_two_liberty_seki_on_a_board PASSED [ 14%]
+tests/test_sl_no_eye_vs_no_eye.py::test_diagram_5_two_inside_zero_outside_is_seki PASSED [ 28%]
+tests/test_sl_no_eye_vs_no_eye.py::test_diagram_5_naive_minimax_without_pass_is_wrong PASSED [ 42%]
+tests/test_sl_no_eye_vs_no_eye.py::test_diagram_6_one_outside_liberty_sente_decides PASSED [ 57%]
+tests/test_sl_no_eye_vs_no_eye.py::test_diagram_7_two_outside_liberties_clean_win PASSED [ 71%]
+tests/test_sl_no_eye_vs_no_eye.py::test_fewer_than_two_inside_equal_outside_sente_kills PASSED [ 85%]
+tests/test_sl_no_eye_vs_no_eye.py::test_fewer_than_two_inside_more_outside_is_settled PASSED [100%]
+
+============================== 7 passed in 0.11s ===============================
+```
+
+Hang terminates. SL [5]/[6]/[7] trust gate still 6/6.
+
+**Blocked:** none for Priority 0. The original two-eye 6×6 diagram is a larger capturing race than this seki fixture; this task only required the named test to finish and the trust gate to stay green.
+
+**Question:** none required to continue Priority 0.

@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from exact_math.board import BLACK, OPPONENT, WHITE, Board, Point
+from exact_math.board import BLACK, OPPONENT, WHITE, Board, Point, neighbors
 from exact_math.libgame import (
     LibState,
     Outcome,
@@ -194,14 +194,30 @@ def _shared_liberties(board: Board) -> frozenset[Point]:
     return frozenset(black_libs & white_libs)
 
 
+def _group_touches_opponent(board: Board, group: frozenset[Point], color: int) -> bool:
+    opponent = OPPONENT[color]
+    for r, c in group:
+        for nr, nc in neighbors(r, c, board.size):
+            if board.get(nr, nc) == opponent:
+                return True
+    return False
+
+
 def _essential_seeds(board: Board, color: int) -> tuple[Point, ...]:
-    """Groups that share a liberty with the opponent; else the first group."""
+    """Groups that share a liberty with, or touch, the opponent.
+
+    Falling back to every group of that colour reopens the full-board
+    search that hung the classic seki test. Prefer the local fight; if
+    nothing touches, keep the first group only.
+    """
     shared = _shared_liberties(board)
     seeds: list[Point] = []
     for group, libs in board.groups(color):
-        if shared and libs.isdisjoint(shared):
+        if shared and not libs.isdisjoint(shared):
+            seeds.append(next(iter(group)))
             continue
-        seeds.append(next(iter(group)))
+        if _group_touches_opponent(board, group, color):
+            seeds.append(next(iter(group)))
     if seeds:
         return tuple(seeds)
     seed = _first_group_seed(board, color)
@@ -236,19 +252,22 @@ class _BoardSearch:
             return status
         if passes >= 2:
             return Outcome.SEKI
-        key = (board.key(), to_move, passes)
-        if key in path:
+        remaining = self.max_depth - len(path)
+        key = (board.key(), to_move, passes, remaining)
+        path_key = (board.key(), to_move, passes)
+        if path_key in path:
             self.saw_cycle = True
             return Outcome.SEKI
         if key in self.memo:
             return self.memo[key]
-        if len(path) >= self.max_depth:
+        if remaining <= 0:
+            self.memo[key] = Outcome.SEKI
             return Outcome.SEKI
 
         mover = to_move
         best = Outcome.WHITE_WIN if mover == BLACK else Outcome.BLACK_WIN
         best_rank = -1
-        next_path = path | {key}
+        next_path = path | {path_key}
 
         pass_outcome = self.evaluate(board, OPPONENT[mover], passes + 1, next_path)
         best, best_rank = self._better(best, best_rank, pass_outcome, mover)
@@ -274,9 +293,11 @@ class _BoardSearch:
         status = self._status(board)
         if status is not None:
             return status
-        key = (board.key(), to_move)
-        if key in path or depth >= self.max_depth:
+        key = (board.key(), to_move, depth)
+        path_key = (board.key(), to_move)
+        if path_key in path or depth >= self.max_depth:
             self.saw_cycle = True
+            self.naive_memo[key] = Outcome.SEKI
             return Outcome.SEKI
         if key in self.naive_memo:
             return self.naive_memo[key]
@@ -285,7 +306,7 @@ class _BoardSearch:
             self.naive_memo[key] = Outcome.SEKI
             return Outcome.SEKI
         outcomes = []
-        next_path = path | {key}
+        next_path = path | {path_key}
         for move in moves:
             nxt = board.play(*move, to_move)
             if nxt is None:
@@ -340,22 +361,32 @@ class _BoardSearch:
         return frozenset(libs)
 
     def _local_moves(self, board: Board, color: int) -> list[Point]:
-        """Liberties of the essential fighting groups only.
+        """Search shared liberties and liberties of tight fighting groups.
 
-        Full-board legal_moves explodes: empty points far from the fight
-        do not change capture status, but they make the game graph
-        exponential. Naive search without memoization on that graph is
-        what hung test_classic_two_liberty_seki_on_a_board.
+        A one-point wall can own many outside dame. Those dame do not
+        decide a two-liberty seki, but branching on them makes the
+        unmemoized game graph explode. Tight groups (few liberties) and
+        shared liberties are the local fight.
         """
-        moves: list[Point] = []
-        seen: set[Point] = set()
+        candidates: set[Point] = set(_shared_liberties(board))
         for side in (BLACK, WHITE):
-            for point in self._essential_liberties(board, side):
-                if point in seen:
+            seen_groups: set[frozenset[Point]] = set()
+            for seed in self._seeds(side):
+                if board.get(*seed) != side:
                     continue
-                seen.add(point)
-                if board.play(*point, color) is not None:
-                    moves.append(point)
+                group, libs = board.group_and_liberties(*seed)
+                if group in seen_groups:
+                    continue
+                seen_groups.add(group)
+                if len(libs) <= 4:
+                    candidates.update(libs)
+        if not candidates:
+            for side in (BLACK, WHITE):
+                candidates.update(self._essential_liberties(board, side))
+        moves: list[Point] = []
+        for point in candidates:
+            if board.play(*point, color) is not None:
+                moves.append(point)
         return moves
 
     @staticmethod
