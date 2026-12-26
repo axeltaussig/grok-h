@@ -1159,3 +1159,19 @@ Previous passing count was 230; the 21 new tests are the difference. Trust gate 
 **Blocked:** `MatiFalcone/honinbo` is still not granted to the Cursor GitHub App. Worker L’s detector gaps stay blocked on a Round 6 answer.
 
 **Question:** none required to continue the standing instruction. The three Worker L questions are still open. Separately: should a later round make the equivalence checker accept pass counts and a numeric handicap term from *Mathematics of Scoring*, or keep the three-hypothesis theorem as the only checked case?
+
+### 2026-12-26 16:39 AEDT — standing continuation: SL Batch 11
+
+**Workers deployed:** standing-instruction continuation. Worktree `/agent/worktrees/continue-sl-tests` from `origin/grok-honinbo` at `0af1e36`. Allowed files: `GROK_SL_FINDINGS.md` (append), new files under `tests/`, `GROK_RESPONSES.md` (append). Did not edit `seki.py`, `board_liberties.py`, `eyeshape_liberties.py`, `hunter_types.py`, `eyes.py`, `api.py`, `scoring.py`, `topology.py`, `NEXT_TASKS.md`, or `tests/test_seki_adversarial.py`.
+
+**Round 6 check:** `NEXT_TASKS.md` on `origin/grok-honinbo` is still Round 5. No Round 6 heading and no `NEW_ASSIGNMENT`. Worker L’s three questions remain unanswered: ruleset parameter / “ruleset not modelled” note; depth-horizon / cycle cutoff treated as seki; open-board empty reported as a 48-point eye. Those gaps were left as Worker L logged them.
+
+**SL Batch 11:** Batch 10 named the eye-recognition pages and remaining seki questions. This pass read `TsumegoFromGames98Part5` plus Attempts, `MaximumUnfillablePointsInSekiQuestion`, `RecognizingAnEye`, `RealEye`, `TwoEyeFormation`, `TwoEyes` plus Discussion, `TwoEyesCanDie`, `SeeingATemporarySeki`, `KoThreatInSekiExample`, `CuttingSeki`, `BigEye`, `EyesCollection`, and `LifeAndDeath`. Re-read `KillingShapes`, `ShortageOfLiberties`, `Nakade`, `EyeVersusNoEyeCapturingRace`, and `CountingPointsInSeki`; those re-reads added no new count. Appended 13 checkable findings. Batches 1–10 prefix sha256 before the append: `4729e8c767aa1d70f7a016c917f46add3a483c4a01d7bccd8969a0fae69e582e`. Missing dump pages: `CapturingRaceExercise31`, `MaximumUnfillablePointsInSeki`, `KoThreatInSeki`.
+
+**Tests:** none this increment. Batch 10 already added 21 passing tests on scoring, topology, and API. This increment stayed on remaining thin SL.
+
+**Verification:** no new tests. Passing suite excluding Worker L’s adversarial file remains 251 passed from the Batch 10 run. `tests/test_seki_adversarial.py` was not re-run and was not papered over; Worker L’s 20 red / 6 green result stands.
+
+**Blocked:** `MatiFalcone/honinbo` is still not granted to the Cursor GitHub App. Worker L’s detector gaps stay blocked on a Round 6 answer.
+
+**Question:** none required to continue the standing instruction. The three Worker L questions are still open.

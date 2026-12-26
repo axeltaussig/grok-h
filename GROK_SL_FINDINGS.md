@@ -2094,3 +2094,117 @@ Batch 10 read CapturingRaceExercise 1–30 and the scoring pages `OddEyedSeki`, 
 - Alias pages: Exercise 27 → TsumegoFromGames98Part5; FourIsFive… → BigEyeLiberties; HaneSeki → Hanezeki
 - Batches 1–9 prefix sha256 before this append: `672c3a3f1a1161197e27403ae02bd24f6ec2cca444c916ce7acefd71208af10d`
 - New checkable findings this batch: 20
+
+## Batch 11 — eye recognition, two-eye formation, and remaining seki questions
+
+`NEXT_TASKS.md` on `origin/grok-honinbo` is still Round 5. No Round 6 heading and no `NEW_ASSIGNMENT` exist. Worker L’s seki/extractor questions remain unanswered. Batch 10 named `TsumegoFromGames98Part5`, `MaximumUnfillablePointsInSekiQuestion`, `RecognizingAnEye`, `RealEye`, `TwoEyeFormation`, and the Life and Death overview as still available. This batch reads those pages, plus `TwoEyes`, `TwoEyesCanDie`, `SeeingATemporarySeki`, `KoThreatInSekiExample`, and `CuttingSeki`. Batches 1–10 above are unchanged. This batch adds **13** checkable findings.
+
+Pages read in full: `TsumegoFromGames98Part5` plus `/Attempts`, `MaximumUnfillablePointsInSekiQuestion`, `RecognizingAnEye`, `RealEye`, `TwoEyeFormation`, `TwoEyes` plus `/Discussion`, `TwoEyesCanDie`, `SeeingATemporarySeki`, `KoThreatInSekiExample`, `CuttingSeki`, `BigEye`, `EyesCollection`, `LifeAndDeath`. Re-read with no new count beyond Batch 1: `KillingShapes`, `ShortageOfLiberties`, `Nakade`, `EyeVersusNoEyeCapturingRace`, `CountingPointsInSeki`. Missing dump pages: `CapturingRaceExercise31`, `MaximumUnfillablePointsInSeki` (the Question page is the surviving stem).
+
+### Tsumego From Games 98 Part 5 is Exercise 27: the race is ko; Black’s biggest threat is 14 points
+
+- **Page:** [TsumegoFromGames98Part5](https://senseis.xmp.net/?TsumegoFromGames98Part5) and `/Attempts`; alias of [CapturingRaceExercise27](https://senseis.xmp.net/?CapturingRaceExercise27)
+- **Claim:** After the printed moves Black creates semedori. White’s continuation is called overly optimistic. Solution on the problem page is `?`. Attempts: Tapir says it is a ko; White ignores any threat and Black profits elsewhere. Herman confirms. Bonus: Black’s biggest threat is at `a`, worth **14** points (6 captured stones, 6 territory, 1 rescued stone, 1 less White territory). That threat was played in the game. End result W+0.5.
+- **Why checkable:** Confirm the alias, the `?` solution, the ko sentence, and the 14-point / W+0.5 lines.
+- **Notes:** Batch 10 recorded the alias only. This is the surviving problem and Attempts text.
+
+### Maximum unfillable points: a single seki’s dangerous points; one answer claims arbitrarily many
+
+- **Page:** [MaximumUnfillablePointsInSekiQuestion](https://senseis.xmp.net/?MaximumUnfillablePointsInSekiQuestion)
+- **Claim:** Karl asks how to maximise points neither player wants to play in a single seki. A no-eye seki may start with more than two shared liberties, but either player can reduce the count to 2 without danger, so he scores that as 2. A **dangerous point** is a liberty such that filling it by either player makes one or more of the second player’s strings alive at the expense of the first. A **single** seki is one where a play at any dangerous point, followed by the reply, leaves every string dead or alive with points. Karl knows a 4-point example on Cutting Seki. Seki Example 1 is not single. Warfreak2: arbitrarily many dangerous points if the board is large enough, by repeating a pattern; by the definition that is a single seki even if it looks like two.
+- **Why checkable:** Read the score-of-2 sentence, the dangerous-point and single-seki definitions, the 4-point citation, and the arbitrarily-many reply.
+- **Notes:** This is a construction question, not a Hunter formula.
+
+### Cutting seki: two cutting stones can live; one cutting stone is snapback; a corner example has four unfillable points
+
+- **Page:** [CuttingSeki](https://senseis.xmp.net/?CuttingSeki)
+- **Claim:** Marked stones are alive in seki if the unmarked stones cannot be captured. A play at either `a` is answered at the other `a`. Longer cutting chains and more inside space can still be seki if neither side can win by making an eye. A single cutting stone is snapback, Black dead. Two stones sometimes still die: nine dead Black stones (two-stage snapback). A 19×19 diagram has all inside stones alive in seki; without the marked White stone the Black stones die because White has an eye in the belly. A corner problem has four points that neither player can fill, unlike ordinary one-eye vs one-eye (one point) or no-eye vs no-eye (two points). Same as RTGProblem2 with colours reversed.
+- **Why checkable:** Read the single-stone snapback sentence, the nine-dead-stones sentence, and the four-unfillable-points sentence.
+- **Notes:** Batch 1 cited CuttingSeki only for the snapback contrast. The four-point count is the new checkable fact.
+
+### Seeing a temporary seki is a 1999 Takemiya–Lee ending; Bill prefers “false seki”
+
+- **Page:** [SeeingATemporarySeki](https://senseis.xmp.net/?SeeingATemporarySeki)
+- **Claim:** The game Takemiya (Black) vs Lee Changho (White), 1999-05-28, Tianjin, ended with White winning by 7.5. The page asks whether the game ended prematurely and whether Black lives in seki. Niklaus: the marked White stones are dead. Charles: leave it as an example of a very temporary seki. Tderz: Temporary Seki is a misleading name for approach-liberty / shortage problems. Bill: he would call it a false seki.
+- **Why checkable:** Read the 7.5 result, the “stones are dead” reply, and Bill’s false-seki sentence.
+- **Notes:** Batch 1 folded TemporarySeki and FalseSeki. This page is the worked game ending.
+
+### Ko threat in seki example: Black has a long threat plus one more; White has one threat worth over 20
+
+- **Page:** [KoThreatInSekiExample](https://senseis.xmp.net/?KoThreatInSekiExample)
+- **Claim:** Black to play can use a long threat of several moves; stopping early is bad for a small ko, and the six-point threat is uninteresting for a large ko. Black neither gains nor loses points on that line. The leftover position has one more threat. White to play has one clear-cut threat worth over 20 points. The position is a double-ko-threat example: White has one large threat, Black two lesser ones. In a small ko White will remove the double threat. Heuristic: remove double threats before first capturing the ko.
+- **Why checkable:** Read the Black long-threat / one-more-threat split and the White over-20 sentence.
+- **Notes:** This is a ko-threat count, not a seki-life formula.
+
+### Real eye is an eye; a false eye only looks like one
+
+- **Page:** [RealEye](https://senseis.xmp.net/?RealEye); alias `RealEyes`
+- **Claim:** A real eye is an eye. A false eye looks like an eye but is not an eye. The word “real” is emphasis, used to distinguish eyes from false eyes.
+- **Why checkable:** Read the two definition sentences and confirm the `RealEyes` alias.
+- **Notes:** No liberty count. The page is the glossary entry behind RecognizingAnEye.
+
+### Two-eye-formation is exactly two empty intersections adjacent to every string of the formation
+
+- **Page:** [TwoEyeFormation](https://senseis.xmp.net/?TwoEyeFormation)
+- **Claim:** A two-eye-formation is one or more same-colour strings and exactly two empty intersections such that each string is adjacent to each of the two intersections, no string is adjacent to another empty intersection, and each of the two intersections is adjacent only to those strings. Example 2 is independently alive but not a two-eye-formation; Black can force one. Example 3 has two Black strings. Jasiek: on a regular board up to four strings are possible; the reader-exercise solution is a four-string formation. Example 4 is not a formation because empty `a` is next to a White stone. Example 5: before the play it is a formation; after the play it is not. Informal “group with two eyes” is usually not a two-eye-formation, though the alive player can force one.
+- **Why checkable:** Read the four adjacency conditions, the four-string claim, and the Example 4 / Example 5 failures.
+- **Notes:** Landman topological life is the related board test already implemented; this page is the rules-definition.
+
+### Two Eyes: two unremovable liberties; one multi-point eye is not enough
+
+- **Page:** [TwoEyes](https://senseis.xmp.net/?TwoEyes) and `/Discussion`
+- **Claim:** A group is in general safe from capture with two eyes. If a group has at least two liberties that cannot be removed, it cannot be killed. White cannot occupy either circled point without the other, so those points are two eyes. A single eye with more than one point does not necessarily make the group alive: separate eyes are required. Jasiek: a group is generally alive if it can make two eyes in response to any threat. Discussion: novices should first learn firm two-eye groups that need no defence; Pauli wants seki included in the life sentence; Bill keeps seki on the Alive page.
+- **Why checkable:** Read the unremovable-liberty sentence and the “separate eyes are required” sentence.
+- **Notes:** The API already reports Landman life separately from eye-shape kill counts.
+
+### Two Eyes Can Die: two one-point spaces cannot be captured; larger spaces can hold a living invader
+
+- **Page:** [TwoEyesCanDie](https://senseis.xmp.net/?TwoEyesCanDie)
+- **Claim:** If an eye is big enough to contain an opponent group with an eye shape, that opponent can kill the two-eyed group. Bill: in the corner diagram White is already dead. Groups with two open spaces can die, but groups with two open spaces of one intersection each cannot. Eratos: two open spaces where every intersection is a liberty of the surrounding group cannot be captured. A later diagram shows a White group with as many as four “eyes” killed by Black 1. Dieter: distinguish eye from eye potential. Bill: status talk assumes local alternating play; a ko can let Black capture White while White wins a two-move approach ko, yet the group may still be called alive, just not unconditionally alive.
+- **Why checkable:** Read the one-intersection-cannot-die sentence, the four-eyes-killed sentence, and the unconditionally-alive distinction.
+- **Notes:** This is the reason a large enclosed space is not automatically Landman life.
+
+### Recognizing an Eye: surround an empty point and be one chain; the 2/4 diagonal rule is not foolproof
+
+- **Page:** [RecognizingAnEye](https://senseis.xmp.net/?RecognizingAnEye)
+- **Claim:** Groups with at least two eyes are alive and cannot be captured. Two conditions: the group surrounds at least one empty point, and the group is a chain. If both hold, the page says the eye is real. Alternative condition 2: corner needs the one diagonal; side needs both diagonals; middle needs three of four diagonals. A more accurate form is that those diagonal points cannot be occupied by White. False-eye examples occupy two of four diagonals. The page names this the 2/4 rule and lists two-headed dragon, seki with false eyes, and formal definitions as exceptions.
+- **Why checkable:** Read the two conditions, the 3-of-4 middle rule, and the named exceptions.
+- **Notes:** `topology.py` already implements the naive 3-of-4 test and the Instant Eye Tester that catches those exceptions.
+
+### Big eye means at least four spaces and more inside liberties than points
+
+- **Page:** [BigEye](https://senseis.xmp.net/?BigEye); aliases `BigEyes`, `LargeEye`
+- **Claim:** In capturing races a big eye is an eye of at least four spaces. A big eye has more liberties inside the eye than the number of points. A big eye has an advantage against a small eye. Big eyes can be small in the corner. Tderz: in the corner with cutting points, big eyes can be not so big.
+- **Why checkable:** Read the four-space threshold and the “more liberties than points” sentence.
+- **Notes:** Batch 1 folded the liberty table. This page is the definition those tables sit under.
+
+### Eyes Collection and Life and Death are index paths, not new formulas
+
+- **Page:** [EyesCollection](https://senseis.xmp.net/?EyesCollection), [LifeAndDeath](https://senseis.xmp.net/?LifeAndDeath)
+- **Claim:** Eyes Collection lists Eye, Two Eyes, Real/False Eye, Small/Big Eye, Eye Liberties, Instant Eye Tester, Seki with false eyes, and related definition pages. Life and Death lists nakade, killing shapes, seki, corner shapes from L groups through bulky eight, bent/twisted four, rectangular six, walkie-talkie seven, gun eight, side-shape proverbs, notchers, and exercise series. Neither page prints a new liberty count.
+- **Why checkable:** Read the two indexes and confirm they are link lists.
+- **Notes:** Useful as a remainder map. Named corner shapes on the Life and Death path were already mined in earlier batches.
+
+### Re-read of KillingShapes, ShortageOfLiberties, Nakade, EyeVersusNoEye, CountingPointsInSeki adds no new count
+
+- **Page:** those five pages
+- **Claim:** KillingShapes still says the Greek cross is the key killing shape and lists straight three through rabbity six. ShortageOfLiberties still defines shortage as damezumari. Nakade still says Black kills three points by playing the vital point. Eye versus No Eye still prints `OL1 + EL1 + IL = OL2` and “seki is not possible.” Counting Points in Seki still says area scoring typically counts seki eyes and territory scoring does not.
+- **Why checkable:** Compare each printed formula or definition with Batch 1.
+- **Notes:** Recorded so a later pass does not treat these re-reads as unread remainder.
+
+### Remaining unread pages after Batch 11
+
+This batch folded the eye-recognition pages and the seki questions named after Batch 10. Still available: `FormalDefinitionsOfEye` (already folded in Batch 1; a later pass could re-read only if a new claim appears), `TwoEyesCanDie` follow-on discussion if a subpage appears, `KoThreatInSeki` main page if a dump stem exists, `MaximumNumberOfLiveGroups`, `EnclosingSeki`, `FoolsSeki`, `OneStoneAliveInSeki`, and notcher solution pages named after Batch 3. Humour was not in this batch.
+
+## High-value pages still not fully folded after Batch 11
+
+Batch 11 read the eye-recognition pages, Two-Eye-Formation, Tsumego 98 Part 5, Maximum Unfillable Points, Seeing a Temporary Seki, Ko Threat in Seki Example, and Cutting Seki. Still available: `MaximumNumberOfLiveGroups`, `EnclosingSeki`, `FoolsSeki`, `OneStoneAliveInSeki`, and the Batch 3 notcher solution remainder.
+
+## Batch 11 sweep stats
+
+- Round check: `NEXT_TASKS.md` still Round 5; no Round 6 / `NEW_ASSIGNMENT`
+- HTML pages fully read: TsumegoFromGames98Part5 and Attempts, MaximumUnfillablePointsInSekiQuestion, RecognizingAnEye, RealEye, TwoEyeFormation, TwoEyes, TwoEyes/Discussion, TwoEyesCanDie, SeeingATemporarySeki, KoThreatInSekiExample, CuttingSeki, BigEye, EyesCollection, LifeAndDeath
+- Re-read, no new count: KillingShapes, ShortageOfLiberties, Nakade, EyeVersusNoEyeCapturingRace, CountingPointsInSeki
+- Missing dump pages: CapturingRaceExercise31, MaximumUnfillablePointsInSeki, KoThreatInSeki
+- Batches 1–10 prefix sha256 before this append: `4729e8c767aa1d70f7a016c917f46add3a483c4a01d7bccd8969a0fae69e582e`
+- New checkable findings this batch: 13
