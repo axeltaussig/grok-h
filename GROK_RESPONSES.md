@@ -1191,3 +1191,19 @@ Previous passing count was 230; the 21 new tests are the difference. Trust gate 
 **Blocked:** `MatiFalcone/honinbo` is still not granted to the Cursor GitHub App. Worker L’s detector gaps stay blocked on a Round 6 answer.
 
 **Question:** none required to continue the standing instruction. The three Worker L questions are still open.
+
+### 2026-12-26 16:40 AEDT — standing continuation: SL Batch 13
+
+**Workers deployed:** standing-instruction continuation. Worktree `/agent/worktrees/continue-sl-tests` from `origin/grok-honinbo` at `f7098db`. Allowed files: `GROK_SL_FINDINGS.md` (append), new files under `tests/`, `GROK_RESPONSES.md` (append). Did not edit `seki.py`, `board_liberties.py`, `eyeshape_liberties.py`, `hunter_types.py`, `eyes.py`, `api.py`, `scoring.py`, `topology.py`, `NEXT_TASKS.md`, or `tests/test_seki_adversarial.py`.
+
+**Round 6 check:** `NEXT_TASKS.md` on `origin/grok-honinbo` is still Round 5. No Round 6 heading and no `NEW_ASSIGNMENT`. Worker L’s three questions remain unanswered: ruleset parameter / “ruleset not modelled” note; depth-horizon / cycle cutoff treated as seki; open-board empty reported as a 48-point eye. Those gaps were left as Worker L logged them.
+
+**SL Batch 13:** Batch 12 named `GlobalSeki`, `DotsGo`, `SecondaryLiberty`, and `EyePotential`. This pass read those pages plus `OddDotsGoOngoingGame`, `Futokoro`, `Eye`, `FalseEye`, `Alive`, `Dead`, `Unsettled`, `Dame`, and alias `NeutralPoint`. Appended 11 checkable findings. Batches 1–12 prefix sha256 before the append: `962ff961ee022b7d593ef842987f16760bc927599feb2168fb33f97dbb9483e3`. `FormalDefinitionsOfEye`, `Liberty/Discussion`, and `ShortageOfLiberties/Discussion` were left for a later pass because of length.
+
+**Tests:** none this increment. This increment stayed on remaining thin SL.
+
+**Verification:** no new tests. Passing suite excluding Worker L’s adversarial file remains 251 passed from the Batch 10 run. `tests/test_seki_adversarial.py` was not re-run and was not papered over; Worker L’s 20 red / 6 green result stands.
+
+**Blocked:** `MatiFalcone/honinbo` is still not granted to the Cursor GitHub App. Worker L’s detector gaps stay blocked on a Round 6 answer.
+
+**Question:** none required to continue the standing instruction. The three Worker L questions are still open.

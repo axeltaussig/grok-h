@@ -2314,3 +2314,102 @@ Batch 12 read MaximumNumberOfLiveGroups, UnremovableKoThreat, EyeInTheBelly, Sma
 - Re-read, no new count: EnclosingSeki, FoolsSeki, OneStoneAliveInSeki, HalfEye, TableOfEyeshapes, KillableEyeShapes, DeadEyeShapes, UnsettledEyeShapes, BasicLivingEyeShapes, CapturingRaceFormula, ApproachMove, InsideLiberties, TemporarySeki, FalseSeki, KillableEyeShapesIntroductory
 - Batches 1–11 prefix sha256 before this append: `f254aa76b03db7effd40982b49f7b58845319149851dec162c62c7cf43ad9ac3`
 - New checkable findings this batch: 12
+
+## Batch 13 — global seki, secondary liberties, and status glossary
+
+`NEXT_TASKS.md` on `origin/grok-honinbo` is still Round 5. No Round 6 heading and no `NEW_ASSIGNMENT` exist. Worker L’s seki/extractor questions remain unanswered. Batch 12 named `GlobalSeki`, `DotsGo`, `SecondaryLiberty`, and `EyePotential` as still available. This batch reads those pages plus the status glossary. Batches 1–12 above are unchanged. This batch adds **11** checkable findings.
+
+Pages read in full: `GlobalSeki`, `DotsGo`, `OddDotsGoOngoingGame`, `SecondaryLiberty` plus `/Discussion`, `EyePotential`, `Futokoro`, `Eye`, `FalseEye`, `Alive`, `Dead`, `Unsettled`, `Dame`, `NeutralPoint` (alias). `FormalDefinitionsOfEye`, `Liberty/Discussion`, and `ShortageOfLiberties/Discussion` were left for a later pass because of length.
+
+### Global seki: the 181-string pattern is disputed; original setup is 100 Black vs 81 White
+
+- **Page:** [GlobalSeki](https://senseis.xmp.net/?GlobalSeki)
+- **Claim:** The page asks whether a board filled with the 181-string pattern can be globally stable while locally unstable. PurpleHaze: a seki is stable; this position is silly; Black wins by about 40 regardless of whose move. Original suggestion: 100 Black stones and 81 White, all border stones Black. Tas: after fifty moves of the ongoing game there is not yet a kill. rubilia: “global seki” means a whole-board position whose score is better for both players than additional moves; negative global temperature. Appropriate komi might be 100−81=19, or less because of edge weakness. A second 181-string monster: if considered a global seki, komi 0 Japanese / 3 Chinese would make a tie. Sebastian: on that second diagram White can salvage the first Black ring from the centre. Tas: an attempted actual-seki pattern is clearly very unstable.
+- **Why checkable:** Read the 100/81 counts, the 40-point guess, the 19 komi guess, and the 0 / 3 tie komi.
+- **Notes:** MaximumNumberOfLiveGroups posed the question. This page is the dispute, not a settled seki verdict.
+
+### Dots Go: only odd points are playable at the start; a centre play has 6 liberties
+
+- **Page:** [DotsGo](https://senseis.xmp.net/?DotsGo)
+- **Claim:** Dots Go starts from a Dots-and-Boxes setup. Initially only odd points can be played. A single play in the middle gets 6 liberties. White’s attack reduces both stones to 3+2. Side/corner liberty counts: `a` gives 2 liberties to both; Black `b` gives 3, White `b` gives 4; White `c` gives 3, Black `c` gives 4; either player can make 5 liberties at `d`; Black `e` has 6, White `e` has 5; `f` is the reverse. blubb: in 40–45 games he never saw a ko or superko; sekis occur rather frequently; the typical seki is a five-in-a-row eye with three foreign stones in the middle. Bill expected sekis to be rare.
+- **Why checkable:** Read the 6-liberty centre sentence, the `a`–`f` counts, and blubb’s 40–45 game / five-in-a-row seki sentences.
+- **Notes:** This is a variant, not a Hunter formula. The seki shape is checkable on a Dots Go board.
+
+### Odd Dots Go Ongoing Game starts from the unbalanced 181-string setup
+
+- **Page:** [OddDotsGoOngoingGame](https://senseis.xmp.net/?OddDotsGoOngoingGame)
+- **Claim:** The original setup is highly unbalanced and was chosen to maximise the string count, here 181. Abandoning a single stone gives a balanced start; see Dots Go Ongoing Game. Tas: shapes can almost always live here; a web wide enough to prevent escape makes plenty of inside space for eyes; “I don’t think its seki.”
+- **Why checkable:** Read the 181 count and Tas’s “not seki” sentence.
+- **Notes:** The ongoing-game move list is not a life-and-death formula.
+
+### Secondary liberty: capture can take more plays than adjacent empties; alias CaptureMetricLiberty
+
+- **Page:** [SecondaryLiberty](https://senseis.xmp.net/?SecondaryLiberty) and `/Discussion`; alias `CaptureMetricLiberty`
+- **Claim:** Sometimes it takes more plays to capture a chain than its number of adjacent empty points. Dame liberties are also called primary liberties. Approach move is the more common name. Letter A: White to capture needs an approach at the square-marked point, or two plays to fill the circle-marked liberty. Capture-metric liberties are conditional on which chains will be sacrificed and how kos work out. Discussion letter E: 13 primary liberties marked; Black still needs an approach at `a` or `b` to atari White without losing two stones, so White has one extra secondary liberty. Single-secondary example: count `a` as two liberties for White and `b` as one, or the other way round, not both. Charles later doubts a rigorous secondary-liberty concept. Bill: the two counts coincide when a group has no liberties, which is what defines capture.
+- **Why checkable:** Read the 13-primary / approach sentence and the `a`=2 / `b`=1 count.
+- **Notes:** The board extractor counts primary liberties. Hunter approach-move arithmetic is the capture-metric sense.
+
+### Eye potential is ease of making eyes; Futokoro is the pocket in which to make life
+
+- **Page:** [EyePotential](https://senseis.xmp.net/?EyePotential), [Futokoro](https://senseis.xmp.net/?Futokoro)
+- **Claim:** Eye potential is the ease or difficulty a shape has in creating eyes, depending on terrain amount and shape. The trumpet connection is rich in eye potential. Futokoro literally means pocket or purse: the area surrounded or almost surrounded by a group, in which to make life.
+- **Why checkable:** Read the two definitions and the trumpet-connection sentence.
+- **Notes:** No liberty count.
+
+### Eye is an empty space surrounded by one colour and a temporarily irremovable liberty
+
+- **Page:** [Eye](https://senseis.xmp.net/?Eye)
+- **Claim:** Two eyes guarantee life; one eye can be a great advantage in a capturing race. Common understanding: an empty space surrounded by stones of one colour. The function of an eye is that it serves as a temporarily irremovable liberty. Larger surrounded spaces are also called eyes, or more generally eyespace. Beware of a false eye.
+- **Why checkable:** Read the surrounded-space sentence and the irremovable-liberty sentence.
+- **Notes:** Glossary entry behind RecognizingAnEye.
+
+### False eye: edge needs at least one opposing diagonal; centre needs at least two
+
+- **Page:** [FalseEye](https://senseis.xmp.net/?FalseEye)
+- **Claim:** A false eye looks like an eye but is not one. Usually false eyes on the edge suffer from at least one opposing diagonal stone, and those in the centre from at least two. Worked diagram: the false eye is at `a`; if White fills exterior liberties `b` and `c`, the two Black stones are in atari; connecting at `a` makes the “eye” disappear.
+- **Why checkable:** Read the one-diagonal / two-diagonal sentence and the `b`/`c` atari sentence.
+- **Notes:** Batch 9 folded FalseEyeLife and the FalseEye SGF. This is the glossary page.
+
+### Alive: two eyes, seki, invasion-proof, double ko, dragon-eats-tail, or moonshine life
+
+- **Page:** [Alive](https://senseis.xmp.net/?Alive)
+- **Claim:** A group is alive if not all of its strings can currently be captured, or if the ruleset defines the term and it applies during scoring. Ways to live: two eyes; seki; secure enough to survive an invasion; double ko, either double-ko seki or double-ko life; Dragon Eats its Own Tail; moonshine life.
+- **Why checkable:** Read the two alive definitions and the six ways-to-live list.
+- **Notes:** The API reports Landman life and seki separately; Benson is documented as unavailable.
+
+### Dead: owner cannot live with two eyes, seki, or ko for life; area rules treat remaining stones as alive
+
+- **Page:** [Dead](https://senseis.xmp.net/?Dead)
+- **Claim:** Informally, a group is dead when its owner cannot, playing first with correct play, make it live with two eyes or in seki or make a ko for life. Chinese rules: stones both players agree could inevitably be captured are dead. Ing: stones that can be removed are dead. Japanese rules determine life and death by hypothetical play with a special ko rule. Plain area-scoring rulesets such as Tromp-Taylor do not need life-and-death definitions: all stones on the board at the end of play are alive. Status of a group is alive, unsettled, or dead.
+- **Why checkable:** Read the informal definition, the three ruleset sentences, and the Tromp-Taylor sentence.
+- **Notes:** Scoring assumes dead stones already removed.
+
+### Unsettled: status depends on who plays first, or a weak middle-game group
+
+- **Page:** [Unsettled](https://senseis.xmp.net/?Unsettled); alias `UnsettledStatus`
+- **Claim:** In life and death, a group is unsettled when its status depends on who plays first. In the middle game, unsettled means weak and lacking eyeshape. Worked L&D shape: Black `a` lives, White `a` kills. Another shape: White first lives in straight four because `a` and `b` are miai; Black first kills White.
+- **Why checkable:** Read the two meanings and the two worked shapes.
+- **Notes:** Matches SettledAndUnsettled from Batch 12.
+
+### Dame has two meanings: liberty, and neutral point; NeutralPoint is an alias
+
+- **Page:** [Dame](https://senseis.xmp.net/?Dame); [NeutralPoint](https://senseis.xmp.net/?NeutralPoint) is an alias of Dame
+- **Claim:** Meaning 1: an empty point adjacent to a stone, a basic liberty. Meaning 2: a neutral point or area between the two sides. In the endgame, remaining neutral points are filled by alternation (`dame wo tsumeru`). In the opening, dame can mean a low-priority area.
+- **Why checkable:** Read the two numbered meanings and confirm the NeutralPoint alias.
+- **Notes:** Batch 9 folded DameUnderAreaScoring. Scoring treats dame as non-scoring under both rulesets.
+
+### Remaining unread pages after Batch 13
+
+This batch folded GlobalSeki, DotsGo, SecondaryLiberty, EyePotential, and the status glossary. Still available: `FormalDefinitionsOfEye` re-read, `Liberty/Discussion`, `ShortageOfLiberties/Discussion`, `DotsGoOngoingGame`, `DotsGoOngoingGame2`, `FalseEye/Discussion`, `Ko`, `KoThreat`, notcher solution pages named after Batch 3. Humour was not in this batch.
+
+## High-value pages still not fully folded after Batch 13
+
+Batch 13 read GlobalSeki, DotsGo, OddDotsGoOngoingGame, SecondaryLiberty, EyePotential, Futokoro, and the Alive/Dead/Unsettled/Dame glossary. Still available: `FormalDefinitionsOfEye` re-read, `Liberty/Discussion`, `ShortageOfLiberties/Discussion`, the two balanced Dots Go ongoing games, and the Batch 3 notcher solution remainder.
+
+## Batch 13 sweep stats
+
+- Round check: `NEXT_TASKS.md` still Round 5; no Round 6 / `NEW_ASSIGNMENT`
+- HTML pages fully read: GlobalSeki, DotsGo, OddDotsGoOngoingGame, SecondaryLiberty, SecondaryLiberty/Discussion, EyePotential, Futokoro, Eye, FalseEye, Alive, Dead, Unsettled, Dame, NeutralPoint
+- Alias pages: NeutralPoint → Dame; CaptureMetricLiberty → SecondaryLiberty; UnsettledStatus → Unsettled
+- Batches 1–12 prefix sha256 before this append: `962ff961ee022b7d593ef842987f16760bc927599feb2168fb33f97dbb9483e3`
+- New checkable findings this batch: 11
