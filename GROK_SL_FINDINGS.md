@@ -2208,3 +2208,109 @@ Batch 11 read the eye-recognition pages, Two-Eye-Formation, Tsumego 98 Part 5, M
 - Missing dump pages: CapturingRaceExercise31, MaximumUnfillablePointsInSeki, KoThreatInSeki
 - Batches 1–10 prefix sha256 before this append: `4729e8c767aa1d70f7a016c917f46add3a483c4a01d7bccd8969a0fae69e582e`
 - New checkable findings this batch: 13
+
+## Batch 12 — live-group packing, unremovable ko threats, and remaining glossary pages
+
+`NEXT_TASKS.md` on `origin/grok-honinbo` is still Round 5. No Round 6 heading and no `NEW_ASSIGNMENT` exist. Worker L’s seki/extractor questions remain unanswered. Batch 11 named `MaximumNumberOfLiveGroups` as still available. This batch reads that page plus remaining glossary and discussion pages that earlier remainder lists had not fully folded. Batches 1–11 above are unchanged. This batch adds **12** checkable findings.
+
+Pages read in full: `MaximumNumberOfLiveGroups`, `UnremovableKoThreat`, `UnremovableKoThreats` (alias), `EyeInTheBelly`, `SmallEye`, `AlmostFill`, `LibertyNomenclature`, `SettledAndUnsettled`, `BigEyeSmallEye` (alias), `TemporarySeki/Discussion`, `EyeSpace` plus `/Discussion`, `EyeShape`, `ApproachMove/Discussion`. Re-read with no new count beyond Batch 1: `EnclosingSeki`, `FoolsSeki`, `OneStoneAliveInSeki`, `HalfEye`, `TableOfEyeshapes`, `KillableEyeShapes`, `DeadEyeShapes`, `UnsettledEyeShapes`, `BasicLivingEyeShapes`, `CapturingRaceFormula`, `ApproachMove`, `InsideLiberties`, `TemporarySeki`, `FalseSeki`, `KillableEyeShapesIntroductory`.
+
+### Maximum live groups on 19×19: published constructions run from 28 independently alive to 181 seki strings
+
+- **Page:** [MaximumNumberOfLiveGroups](https://senseis.xmp.net/?MaximumNumberOfLiveGroups)
+- **Claim:** Bill Taylor first posted 28 independently alive groups and 60 groups alive in seki. Michael Smith improved the independent count to 29. Tapani Raiko’s point-count argument: corner group at least 8 points, middle 12, border 10 or 11, leading to a maximum of 33. Bass posted 30 then 31 independently alive groups. Taylor later posted 63 groups alive in seki. David Wolfe posted 108 live strings / 104 groups; B.J. said two White groups in that diagram have three liberties, so the strings are not alive. Taylor then posted 128 groups counting orthogonal connections only, or 114 if two bits joined by an eye count as one; Chinese counting of that game is an exact tie, 151 each with 59 neutral. Maiorana posted 132 connected components, or 65 areas if connections through empty intersections are allowed. blubb posted 174 then 181 strings, and asked whether the 181-string pattern is a global seki. Without the live restriction, 0.8×361 is an upper bound; a 276-group pattern is shown; Gunnar Farnebäck says the 19×19 maximum is 277 strings. George Caplan quotes 31 two-eyed, 42 one-eyed, and 129 seki groups from Fearnley; Morten says he is not sure that is correct.
+- **Why checkable:** Read each printed record: 28, 29, 33, 31, 63, 108/104, 128/114, 151–151 with 59 neutral, 132/65, 181, 276, 277, and Caplan’s 31/42/129.
+- **Notes:** These are construction records, not a proof of the maximum. The page itself says a proof is still wanted.
+
+### Unremovable ko threat cannot be removed without executing the threat; seki is the usual source
+
+- **Page:** [UnremovableKoThreat](https://senseis.xmp.net/?UnremovableKoThreat); aliases `UnremovableKothreats`, `UnremovableThreats`
+- **Claim:** An unremovable ko threat cannot be removed without also executing the threat. Such threats typically occur in seki. In the example White has a threat at `a` that Black can never remove, because Black playing `a` is instant capture. Dead groups can contain unremovable threats for unremovable kos. A one-sided variant: Black can play any internal point as a threat that loses nothing, while White cannot threaten anything. If a bent four in the corner happens in another corner, Black would feel cheated under Japanese rules. chewtonic: Black may ignore a White seki play if the ko is worth more than 10 points.
+- **Why checkable:** Read the definition, the `a`-point example, the one-sided sentence, and the 10-point sentence.
+- **Notes:** Batch 10 folded KoThreatInSekiExample. This is the glossary page those examples sit under.
+
+### Eye in the belly: a potential eye can stop almost-filling; one extra space can turn a won race into seki
+
+- **Page:** [EyeInTheBelly](https://senseis.xmp.net/?EyeInTheBelly); alias `EyeInTheStomach`
+- **Claim:** A potential eye at the marked point can affect almost-filling even if it is not a real eye. In the real-eye capturing race Black has already won, and White cannot make seki. With one more space inside, Black can kill by making the eye; after White 1, White lives in seki because Black can no longer almost-fill successfully.
+- **Why checkable:** Read the “Black has already won” / “no seki” sentences and the “White lives in seki” sentence after the extra space.
+- **Notes:** CuttingSeki cites eye in the belly as the reason an enclosing race can collapse.
+
+### Small eye means one, two, or three spaces and as many liberties as empty points
+
+- **Page:** [SmallEye](https://senseis.xmp.net/?SmallEye); alias `SmallEyes`
+- **Claim:** Small eyes are one-space, two-space, and three-space eyes. Unlike a big eye, a small eye provides as many liberties as the number of empty points. Small eyes are at a disadvantage against big eyes in a capturing race.
+- **Why checkable:** Read the 1/2/3 list and the “as many liberties as empty points” sentence.
+- **Notes:** Batch 10 folded SmallEyeLiberties. This page is the definition.
+
+### Almost fill means leaving one liberty inside the eye shape
+
+- **Page:** [AlmostFill](https://senseis.xmp.net/?AlmostFill); aliases `AlmostFilled`, `AlmostFilling`, `AlmostFills`
+- **Claim:** Almost filling an eye shape means leaving one liberty inside the eye shape. Outside liberties need not all be filled. If the enemy eyeshape is almost filled with a killing shape and the group cannot escape, the group is dead. The worked kill uses the farmer’s hat.
+- **Why checkable:** Read the one-liberty definition and the farmer’s-hat kill sentence.
+- **Notes:** Batch 1 folded the almost-fill concept. This page is the dedicated definition and the alias list.
+
+### Liberty nomenclature: primary liberties are adjacent empties; capture-metric liberties count plays to capture
+
+- **Page:** [LibertyNomenclature](https://senseis.xmp.net/?LibertyNomenclature)
+- **Claim:** Primary / physical liberties are empty points adjacent to a chain. Capture-metric liberties count plays in a sequence to capture a group; surviving chains must be specified, because sacrifice is possible. Artificial example: Black’s chain has two primary liberties, White’s chain has three, but White to play can still win by connecting to either two-stone chain. Secondary liberty is close to approach move. False-eye approach moves can be negative secondary liberties.
+- **Why checkable:** Read the 2-versus-3 primary counts and the “White to play, White can win” sentence.
+- **Notes:** The board extractor currently counts physical liberties. Capture-metric counts are Hunter / approach-move arithmetic.
+
+### Settled and unsettled have two go meanings: decided status, or a group that has come to rest
+
+- **Page:** [SettledAndUnsettled](https://senseis.xmp.net/?SettledAndUnsettled); aliases `Settle`, `Settled`
+- **Claim:** Meaning (1): status decided one way or the other; an unsettled group can be killed or made to live by the side playing first. Meaning (2): whether groups have come to rest in terms of eyes, or are still waiting to find them. The opposite of settled in the middle game may be a weak group that can be attacked but not clearly killed.
+- **Why checkable:** Read the two numbered meanings.
+- **Notes:** The API uses “unsettled” for Hunter / seki outcomes in meaning (1).
+
+### Big Eye - Small Eye is an alias of BigEyeWinsSemeai
+
+- **Page:** [BigEyeSmallEye](https://senseis.xmp.net/?BigEyeSmallEye)
+- **Claim:** The page type is Alias and the target is `BigEyeWinsSemeai`.
+- **Why checkable:** Confirm the alias target.
+- **Notes:** Batch 10 folded BigEyeWinsSemeai. This alias adds no new count.
+
+### TemporarySeki/Discussion preserves the old definition and the objection that the position is not a seki
+
+- **Page:** [TemporarySeki/Discussion](https://senseis.xmp.net/?TemporarySeki/Discussion)
+- **Claim:** The old definition: stones are in seki or appear to be, but later the seki is broken, usually because surrounding groups are not alive. Another case: a player gives up seki by auto-atari as a ko threat. Example 1: locally seki, but Black can later capture the White stones. Bill: “What is temporary about it? It’s not a seki at all.” Example 2 from RTG Problem 20: outside Black stones are dead, so the apparent seki was temporary. FHayashi: it is either a seki or it isn’t; “temporary seki” is shortage of liberties for one side.
+- **Why checkable:** Read Bill’s “not a seki at all” sentence and the Example 2 dead-outside sentence.
+- **Notes:** Batch 1 folded the main TemporarySeki page. This discussion is the older text and the naming dispute.
+
+### Eye space is Landman’s term for the space available to make eyes; eye shape is the empty-point shape
+
+- **Page:** [EyeSpace](https://senseis.xmp.net/?EyeSpace), [EyeShape](https://senseis.xmp.net/?EyeShape)
+- **Claim:** Eye space is the space available for a group to make an eye or eyes; Landman coined the term. Tsumego often reduces eye space from the outside by a hane. Eye shape is the shape formed by the empty points of an eye. Named shapes listed: straight three, bent three, straight four, bent four, bent four in the corner, twisted four, squared four, pyramid four, crossed five, bulky five, rabbity six, rectangular six, butterfly seven. Those shapes can be alive, dead, unsettled, or killable with more moves.
+- **Why checkable:** Confirm Landman as the coiner. Read the named-shape list.
+- **Notes:** The classifier already names those shapes. These pages are the glossary.
+
+### ApproachMove/Discussion: “approach” is the general term; “approach move” is the capturing-race sense
+
+- **Page:** [ApproachMove/Discussion](https://senseis.xmp.net/?ApproachMove/Discussion)
+- **Claim:** Sebastian notes that approach and approach move have different definitions. Bill: Approach is the general term covering kakari, tsuke, yose, and approach moves.
+- **Why checkable:** Read Bill’s four-item list.
+- **Notes:** No new liberty count.
+
+### Re-read of already folded seki and eyeshape pages adds no new count
+
+- **Page:** EnclosingSeki, FoolsSeki, OneStoneAliveInSeki, HalfEye, TableOfEyeshapes, KillableEyeShapes, DeadEyeShapes, UnsettledEyeShapes, BasicLivingEyeShapes, CapturingRaceFormula, ApproachMove, InsideLiberties, TemporarySeki, FalseSeki
+- **Claim:** Each page still prints the same definition or table already recorded in Batch 1.
+- **Why checkable:** Compare each page with the Batch 1 finding that cites it.
+- **Notes:** Recorded so a later pass does not treat these re-reads as unread remainder.
+
+### Remaining unread pages after Batch 12
+
+This batch folded MaximumNumberOfLiveGroups and the remaining glossary / discussion pages named above. Still available: `GlobalSeki`, `DotsGo`, `OddDotsGoOngoingGame`, `SecondaryLiberty`, `Liberty/Discussion`, `EyePotential`, `Futokoro`, notcher solution pages named after Batch 3, and `FormalDefinitionsOfEye` re-read. Humour was not in this batch.
+
+## High-value pages still not fully folded after Batch 12
+
+Batch 12 read MaximumNumberOfLiveGroups, UnremovableKoThreat, EyeInTheBelly, SmallEye, AlmostFill, LibertyNomenclature, and the glossary pages named above. Still available: `GlobalSeki`, `DotsGo`, `SecondaryLiberty`, `EyePotential`, and the Batch 3 notcher solution remainder.
+
+## Batch 12 sweep stats
+
+- Round check: `NEXT_TASKS.md` still Round 5; no Round 6 / `NEW_ASSIGNMENT`
+- HTML pages fully read: MaximumNumberOfLiveGroups, UnremovableKoThreat, UnremovableKoThreats, EyeInTheBelly, SmallEye, AlmostFill, LibertyNomenclature, SettledAndUnsettled, BigEyeSmallEye, TemporarySeki/Discussion, EyeSpace, EyeSpace/Discussion, EyeShape, ApproachMove/Discussion
+- Re-read, no new count: EnclosingSeki, FoolsSeki, OneStoneAliveInSeki, HalfEye, TableOfEyeshapes, KillableEyeShapes, DeadEyeShapes, UnsettledEyeShapes, BasicLivingEyeShapes, CapturingRaceFormula, ApproachMove, InsideLiberties, TemporarySeki, FalseSeki, KillableEyeShapesIntroductory
+- Batches 1–11 prefix sha256 before this append: `f254aa76b03db7effd40982b49f7b58845319149851dec162c62c7cf43ad9ac3`
+- New checkable findings this batch: 12
