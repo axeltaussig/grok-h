@@ -1507,3 +1507,23 @@ Previous passing count was 299. Adversarial timeouts and Q6 / 1-eye-flaw / anti-
 **Blocked:** `MatiFalcone/honinbo` still not granted.
 
 **Question:** none.
+
+### 2026-12-26 17:32 AEDT — Batch 21 snapback workshop 17–41, double snapback, move one space further
+
+**Workers deployed:** continued after Batch 20 `7784186`. Checkout worktree from `origin/grok-honinbo`. `NEXT_TASKS.md` still Round 6. No Round 7 / `NEW_ASSIGNMENT`. Did not edit seki / eyeshape / hunter / eyes. Did not revert inconclusive-on-cutoff. Did not implement a ko-recapture ban in `board.py`. Did not paper over adversarial timeouts.
+
+**SL Batch 21.** Appended 27 checkable findings from Snapback Problems 17–41 and surviving solution / attempts / discussion subpages, DoubleSnapback and its attempts / solution subpages, and MoveOneSpaceFurtherWithSnapback plus Discussion. Problem 23 and Problem 33 remain unsolved in the dump and on live SL. Problem 30 is an alias of CapturingRaceExercise12; Problem 32 is an alias of RTGProblem10. DoubleSnapback dump Japanese/Korean are `-`; live SL later added 両ウッテガエシ, Korean, and a sixth problem. Dump MoveOneSpaceFurther killing diagram captures three; the discussion original-problem caption says five. Problem 31: Bill’s snapback value is 4 points, from 8 gote minus 4 already claimable.
+
+**Tests added:** `tests/test_snapback_workshop_remainder.py` (6). Problem 24: White at `a` is snapback of three; capturing two does not reduce the remaining White liberties. Problem 26: simple snapback retakes seven. Problem 36: 5-at-3 snapback retakes six. Double snapback: each marked stone’s capture is retaken as eight. Move one space further: White at `a` is snapback of three. These tests do not require a ko-recapture ban. `test_immediate_ko_recapture_is_legal_on_this_board` still documents that `Board.play` allows immediate ko recapture.
+
+**Verification** (`python3 -m pytest -q --ignore=tests/test_seki_adversarial.py`):
+
+```
+308 passed in 70.04s (0:01:10)
+```
+
+Previous passing count was 302. Adversarial timeouts and Q6 / 1-eye-flaw / anti-seki inconclusive results were left red.
+
+**Blocked:** `MatiFalcone/honinbo` still not granted.
+
+**Question:** none.

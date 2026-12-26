@@ -3042,3 +3042,213 @@ Batch 20 read HanamiKo, RogueKo, FindingAKo, SnapbackWorkshop, and Snapback Prob
 - HTML pages fully read: HanamiKo, HanamiKo/Discussion, FlowerViewingKo, PicnicKo, RogueKo, FindingAKo, SnapbackWorkshop, SnapbackProblem0, SnapbackProblem0/Attempts, SnapbackProblem1–16 and solution subpages
 - Batches 1–19 prefix sha256 before this append: `945e44c1f24227f2163da15f31ad54ed359294deb4651692a73f7e560925898d`
 - New checkable findings this batch: 25
+
+## Batch 21 — snapback workshop 17–41, double snapback, and move one space further
+
+`NEXT_TASKS.md` on `origin/grok-honinbo` is still Round 6. No Round 7 heading and no `NEW_ASSIGNMENT` exist. Batch 20 left Snapback Problems 17–41, `DoubleSnapback`, and `MoveOneSpaceFurtherWithSnapback`. This batch reads those pages in full from the 2009 dump. `HalfPointKo` remains already folded. Batches 1–20 above are unchanged. This batch adds **27** checkable findings.
+
+Pages read in full: `SnapbackProblem17`–`29` and surviving solution / attempts / discussion subpages; alias pages `SnapbackProblem30` and `SnapbackProblem32`; `SnapbackProblem31` and solution; `SnapbackProblem33` and `/Attempt`; `SnapbackProblem34`–`41` and surviving solution / attempts / discussion subpages; `DoubleSnapback` plus `attempts0`–`attempts5`, `Solution4`, and `Solution5`; `MoveOneSpaceFurtherWithSnapback` and `/Discussion`. Dump gaps: Problem 23 has no solution HTML and is marked unsolved; Problem 25 and 26 solution pages are diagram-only; Problem 33 has no solution HTML and is marked unsolved; Problem 41 shows `/ Attempts ?` with no surviving attempts HTML; DoubleSnapback Solution1–3 are `?` with no HTML; `attempts0` and `Attempts5` have no content.
+
+### Snapback Problem 17: White dies (9 at 5); without the side connection Black destroys first-line eyes
+
+- **Page:** [SnapbackProblem17](https://senseis.xmp.net/?SnapbackProblem17) and `/Solution`
+- **Claim:** Advanced; Black first. Also on the Xuanxuan Qijing path between problems 111 and 113. Solution: after Black 1, one White line dies with 9 at 5. If White plays 6 at 8, Black 7 at 5 and Black 9 at 7. If White does not connect to the side, Black can destroy all eyes on the first line. HolIgor: Correct.
+- **Why checkable:** Read the 9-at-5 caption and the first-line eyes sentence.
+- **Notes:** Xuanxuan alias is truncated in the dump sidebar as `XuanxuanQijingPro...`.
+
+### Snapback Problem 18: simplest defence lets White snap back four; Black 1 is a nose tesuji
+
+- **Page:** [SnapbackProblem18](https://senseis.xmp.net/?SnapbackProblem18) and `/Solution`
+- **Claim:** Intermediate. HolIgor: White’s circled play hoped to use aji; Black played `a` and two stones were caught in a ladder. If Black defends the two stones in the simplest way, White has a snapback to capture four stones. Black 1 both breaks the ladder and prevents a snapback. After Black 5 White would hardly get two eyes. Charles Matthews: Black 1 is a nose tesuji. After Black 1 the snapback does not work anymore.
+- **Why checkable:** Read the capture-four sentence and the nose-tesuji sentence.
+- **Notes:** Whole-board diagram. This batch does not add a Problem 18 board test.
+
+### Snapback Problem 19: White 1 threatens a snapback at White 2; Black at `a` or `b` is useless
+
+- **Page:** [SnapbackProblem19](https://senseis.xmp.net/?SnapbackProblem19) and `/Solution`
+- **Claim:** White first. The workshop title is called a big hint. dougm: White 1 threatens to play White 2, capturing in snapback. Black at `a` or `b` is useless.
+- **Why checkable:** Read the White-2 snapback sentence and the `a`-or-`b` sentence.
+- **Notes:** Advanced tesuji.
+
+### Snapback Problem 20: White ataris the marked stone, then needs to win a corner ko twice
+
+- **Page:** [SnapbackProblem20](https://senseis.xmp.net/?SnapbackProblem20) and `/Solution`
+- **Claim:** White first. White needs to give atari to the marked Black stone, otherwise Black takes one of the two remaining liberties of the top White group or takes the single White stone. Solution: White 1 atari, then White 3 sets up a corner ko. White needs to win this ko twice to kill Black. A reference diagram shows the snapback that should be considered. Failure: careless White 1; if Black 2 descends instead of capturing at `a`, White is completely dead.
+- **Why checkable:** Read the win-the-ko-twice sentence and the descend-instead-of-capture sentence.
+- **Notes:** Ko status is an SL reading. This batch does not add a board test that requires a ko-recapture ban.
+
+### Snapback Problem 21: Black `a` instead of Black 3 dies in snapback; capturing two lets White throw in
+
+- **Page:** [SnapbackProblem21](https://senseis.xmp.net/?SnapbackProblem21) and `/Solution`
+- **Claim:** Black first. If Black `a` instead of Black 3, White plays at White 3 and Black dies in snapback. Double-snapback diagram: if Black captures two stones, White wins with a throw-in at the marked point. Bad variation: White 2 kills unconditionally.
+- **Why checkable:** Read the Black-`a` snapback sentence and the throw-in sentence.
+- **Notes:** Intermediate.
+
+### Snapback Problem 22: placement captures four in sente or threatens the whole group; wise defence still gives White ten points
+
+- **Page:** [SnapbackProblem22](https://senseis.xmp.net/?SnapbackProblem22) and `/Solution`
+- **Claim:** White first yose. Placement at 1 lets White capture four Black stones in sente or break along the first line. White 1 threatens snapback at `a`. Simple Black 2 loses the left-side group; after White 9 White wins the capturing race by one move. Black should give up the four stones; White still gains ten points in sente. Charles: Black loses about 6 points in gote on one resistance. HolIgor: placement White 1 gives White sente. Bill: simply connecting takes sente. If Black is surrounded, one ko looks orthodox unless Black is komaster.
+- **Why checkable:** Read the ten-points-in-sente sentence and the capturing-race-by-one-move sentence.
+- **Notes:** Also on the YoseFromGames path. Ko-master line is commentary; no ko-rule test.
+
+### Snapback Problem 23 is unsolved; Bill’s `B4` is bad and one variation features a snapback
+
+- **Page:** [SnapbackProblem23](https://senseis.xmp.net/?SnapbackProblem23)
+- **Claim:** Intermediate yose. After the circled White play, Black’s circled sente and the numbered replies were a mistake: Punish. White closed territory and penetrated with White 7 in sente, but missed an opportunity. Bill: Black 4 is bad; White 5 threatens the placement at Black 6. HolIgor: Bill’s answer is correct; one variation features a snapback. Bill later: Black 1 connects, then if White 2, Black 3. Qi: Black can play at 2. The dump page says **This problem is unsolved** and has no solution HTML. Live SL still says unsolved.
+- **Why checkable:** Read the unsolved line and HolIgor’s snapback-variation sentence.
+- **Notes:** No solution page in the dump.
+
+### Snapback Problem 24: Black 1 snapback captures three; capturing two does not reduce White’s liberties
+
+- **Page:** [SnapbackProblem24](https://senseis.xmp.net/?SnapbackProblem24) and `/Solution`
+- **Claim:** Beginner capturing race. Black 1 takes one White liberty and sets up a snapback; if White captures at `a`, Black captures three stones. White is one liberty behind and loses the race. Failure: capturing the two White stones does not reduce White’s liberties and Black loses the race.
+- **Why checkable:** Read the capture-three sentence. `tests/test_snapback_workshop_remainder.py` plays Black 1, White at `a` capturing one Black stone, and Black’s recapture of three; the failure capture of two leaves the remaining White group with the same three liberties.
+- **Notes:** Snapback, not ko.
+
+### Snapback Problem 25: dump solution page is a diagram plus Dieter’s name only
+
+- **Page:** [SnapbackProblem25](https://senseis.xmp.net/?SnapbackProblem25) and `/Solution`
+- **Claim:** Advanced; White first. The problem page has a Solution link. The solution page shows one diagram captioned White first and the name Dieter, with no further prose.
+- **Why checkable:** Open the dump solution HTML and confirm the only body text is Dieter.
+- **Notes:** Diagram-only solution.
+
+### Snapback Problem 26: solution caption is “Simple snapback”
+
+- **Page:** [SnapbackProblem26](https://senseis.xmp.net/?SnapbackProblem26) and `/Solution`
+- **Claim:** Advanced; Black to play; “Variation on a known theme.” The solution page is a single diagram captioned **Simple snapback**, with no further prose. The dump SGF sequence is Black, White, Black, White, Black; White can then take one Black stone and is left with one liberty; Black retakes seven White stones.
+- **Why checkable:** Read the Simple snapback caption. The remainder test plays that sequence and the seven-stone recapture.
+- **Notes:** Immediate recapture is legal on this board.
+
+### Snapback Problem 27: first-line snapback; exhaustive search finds Black 1; difficulty disputed
+
+- **Page:** [SnapbackProblem27](https://senseis.xmp.net/?SnapbackProblem27) and `/Solution`
+- **Claim:** Advanced; Black first. Charles: not hard for a computer. Bill: about 2-kyu, with two of three points about 5-kyu; later he maps 5-kyu IGS to about 3-kyu Maeda. Alex Weldon solved it in about a minute. kishi, self-described 25 kyu, also solved it quickly. Solution: first-line snapback variation. Black 1 kills some White stones and lives in all variations.
+- **Why checkable:** Read the first-line snapback sentence and Bill’s 2-kyu sentence.
+- **Notes:** Difficulty debate, not a liberty count.
+
+### Snapback Problem 28: White can tenuki; White 2 saves four White stones and captures four Black stones
+
+- **Page:** [SnapbackProblem28](https://senseis.xmp.net/?SnapbackProblem28) and `/Solution`
+- **Claim:** Black 1 threatens to cut White with the `a`/`b`/`c` sequence. Solution caption Tenuki: White 2 threatens to save four White stones and capture four Black stones, so Black 3 would harm Black. White can play elsewhere.
+- **Why checkable:** Read the four-and-four sentence and the play-elsewhere sentence.
+- **Notes:** Advanced.
+
+### Snapback Problem 29: White 1 is first; four corner Black stones have two liberties; White 5 is snapback
+
+- **Page:** [SnapbackProblem29](https://senseis.xmp.net/?SnapbackProblem29), `/Solution`, `/Attempts`, `/Discussion`
+- **Claim:** White first. White 1 is first, otherwise Black at that point makes two eyes. If Black 2 connects, White 3 cuts; the four corner Black stones have only two liberties. If Black 4 ataris, White 5 is a snapback and Black has only one eye. White 3 to White 5 also works but is suboptimal. Another Black 2 line: White 3 leaves Black with double shortage of liberties. Attempts: unkx80 says White cannot stop Black saving the right half; the snapback line is better. Shaydwyrm extended the right side so `b` is not the board edge and capture there is not a ko. Discussion: Bill would add a Black stone so White 1 is clearly not best.
+- **Why checkable:** Read the two-liberties sentence and the White-5-snapback sentence.
+- **Notes:** The attempts page explicitly distinguishes snapback from ko by keeping `b` off the edge.
+
+### Snapback Problem 30 is an alias of CapturingRaceExercise12
+
+- **Page:** [SnapbackProblem30](https://senseis.xmp.net/?SnapbackProblem30)
+- **Claim:** PageType Alias, Advanced. The dump body is only `CapturingRaceExercise12`.
+- **Why checkable:** Read the alias body.
+- **Notes:** Not re-solved here; Batch 20 already recorded the alias.
+
+### Snapback Problem 31: the snapback is worth 4 points; the local correction is 1 point better; tenuki costs 1.5 gote
+
+- **Page:** [SnapbackProblem31](https://senseis.xmp.net/?SnapbackProblem31) and `/Solution`
+- **Claim:** Black 1 in a library game showed a lack of snapback practice. White 2 creates a 4-point miai threat of snapback with White 3. Correct local Black 1 saves two stones; Black is 1 point better off than in the first diagram. Later Black 5 and White 6 are 1-point miai. Tenuki: White 1–3 gains 1.5 points in gote. Carcer asked whether the snapback is 0. Bill: the snapback is worth 4 points. If White captures the 3 Black stones she gets 8 points in gote; before the snapback White can claim 4 of those points.
+- **Why checkable:** Read Bill’s 4-point and 8-point sentences and the 1.5-point tenuki sentence.
+- **Notes:** 8−4=4 matches Bill’s snapback value.
+
+### Snapback Problem 32 is an alias of RTGProblem10
+
+- **Page:** [SnapbackProblem32](https://senseis.xmp.net/?SnapbackProblem32)
+- **Claim:** PageType Alias. The dump body is only `RTGProblem10`.
+- **Why checkable:** Read the alias body.
+- **Notes:** Not re-solved here.
+
+### Snapback Problem 33 is unsolved; getting out is typically worth 7 or more versus 5 or 6 for life
+
+- **Page:** [SnapbackProblem33](https://senseis.xmp.net/?SnapbackProblem33) and `/Attempt`
+- **Claim:** Intermediate yose; White first. HolIgor saw it in a pro versus 2-dan game, White won by 0.5, and is unsure White was 100% correct. The dump says **This problem is unsolved**. Bill: much depends on the rest of the board and ko threats. One Black 8–White 9 line is 3-point sente. Black 4 and White 5 are mistakes. White 1 then Black 2, White 3–5 kills by damezumari. JoelR asked whether the first diagram is gote seki. Bill: life is not necessarily better than seki; getting out on the right is typically worth 7 points or more, versus 5 or 6 for life. Live SL still says unsolved.
+- **Why checkable:** Read the unsolved line and Bill’s 7 / 5-or-6 sentence.
+- **Notes:** No solution HTML. Ko-threat dependence is explicit; no ko-rule test.
+
+### Snapback Problem 34: the snapback saves the marked stones; connecting loses the capturing race
+
+- **Page:** [SnapbackProblem34](https://senseis.xmp.net/?SnapbackProblem34) and `/Solution`
+- **Claim:** How to save the marked stones? From goproblems.com problem 2862. JoelR: here is the snapback; if Black 2 at White 3, then Black 3 at White 2 captures more stones. Karl Knechtel: if Black connects the 3 stones instead, White gives atari and Black loses the semeai.
+- **Why checkable:** Read the snapback sentence and the loses-semeai sentence.
+- **Notes:** Intermediate.
+
+### Snapback Problem 35: the snapback does not capture immediately; it obtains a cut
+
+- **Page:** [SnapbackProblem35](https://senseis.xmp.net/?SnapbackProblem35), `/Solution`, `/Attempts`
+- **Claim:** Beginner; White to play. The snapback does not capture immediately; it is used to obtain a cut. Solution page is diagram-only. Attempts: Hikaru79’s first line fails; after White 5 connects, White 7 leaves a false eye and the group cut off. unkx80: Yeah.
+- **Why checkable:** Read the does-not-capture-immediately sentence and the false-eye sentence.
+- **Notes:** Delayed snapback used as a cutting tesuji.
+
+### Snapback Problem 36: Black 1 is forced; 5 at 3 is the snapback kill
+
+- **Page:** [SnapbackProblem36](https://senseis.xmp.net/?SnapbackProblem36) and `/Solution`
+- **Claim:** Black first to kill. Black 1 is forced; White at 1 would give life. After that White is dead. White 2, Black 3, White 4, Black 5 shows the snapback kill, with 5 at 3.
+- **Why checkable:** Read the 5-at-3 caption. The remainder test plays that sequence: White takes two, then one, and Black retakes six.
+- **Notes:** Immediate recapture is legal on this board.
+
+### Snapback Problem 37: Black 3 gets two eyes; Black 3 at `a` lets White 4 at `b` kill
+
+- **Page:** [SnapbackProblem37](https://senseis.xmp.net/?SnapbackProblem37) and `/Solution`
+- **Claim:** Beginner; Black first. Black 3 gets two eyes. If Black 3 at `a`, White 4 at `b` kills Black.
+- **Why checkable:** Read the two-eyes sentence and the `a`/`b` kill sentence.
+- **Notes:** Short solution page.
+
+### Snapback Problem 38: White 6 at `a` snapbacks; then both sides are in atari and White is dead
+
+- **Page:** [SnapbackProblem38](https://senseis.xmp.net/?SnapbackProblem38) and `/Solution`
+- **Claim:** Black 1 is forced; if White plays there the stones live. White 4 either at `a` or `b`. After the next diagram, White 6 at `a` gives snapback at Black 5, so White 6 at `b`. Then both sides are in atari and trying to kill the offending stone will snap back. White is dead.
+- **Why checkable:** Read the White-6-at-`a` snapback sentence and the both-sides-in-atari sentence.
+- **Notes:** Intermediate.
+
+### Snapback Problem 39: `a` was seki; White 2 was wrong; Black 1 double atari then snapback
+
+- **Page:** [SnapbackProblem39](https://senseis.xmp.net/?SnapbackProblem39), `/Solution`, `/Discussion`
+- **Claim:** HolIgor: Black played 1; `a` produced seki; White 2 was tempting and wrong. Show how Black wins. ProtoDeuteric: Black 1 double-ataris the E19 group and the F18 group; White 2 captures E18 and puts the D17 group in atari; Black 3 completes the snapback. Discussion: Charles asks whether White 2 was at `b`; HolIgor thanks him.
+- **Why checkable:** Read the seki-at-`a` sentence and the double-atari / snapback sentences.
+- **Notes:** Beginner. Coordinates E19 / F18 / E18 / D17 are SL’s labels.
+
+### Snapback Problem 40: 200 Endgame Problems set 2 number 52; the book omits White 2 and the snapback refutation
+
+- **Page:** [SnapbackProblem40](https://senseis.xmp.net/?SnapbackProblem40) and `/Solution`
+- **Claim:** Intermediate. Problem 52 of the second, more difficult set in *200 Endgame Problems*. The two marked stones cannot be rescued but can be used in a tesuji. Correct endgame move is Black 1. The White 2 defence is not given in the book; the refutation is the snapback set up by Black 5, capturing with a snapback at Black 3. Alternate variation: otherwise Black connects due to shortage of liberties.
+- **Why checkable:** Read the problem-52 citation and the White-2-not-in-the-book sentence.
+- **Notes:** ilan’s commentary.
+
+### Snapback Problem 41: move order matters; Black captures three inside or two at the bottom in snapback
+
+- **Page:** [SnapbackProblem41](https://senseis.xmp.net/?SnapbackProblem41) and `/Solution`
+- **Claim:** Hint: the move order is important. Dump shows `/ Attempts ?` with no surviving attempts HTML. fractic: Black starts with Black 1; if White 2 she cannot save all her stones; after Black 5 Black either captures the three White stones inside or the two at the bottom in a snapback. White cannot play at `a` because of snapback. Iz’s sente line fails: Bill says Black captures three White stones at 5 and has two eyes. Iz: this is double snapback.
+- **Why checkable:** Read the move-order hint and the three-inside / two-at-the-bottom sentence.
+- **Notes:** DoubleSnapback cites this as a classical solution diagram that is not itself a double snapback, because only one Black stone is in atari. Live SL still prints the move-order hint.
+
+### Double snapback joins two snapbacks; crossed versus parallel; Problem 41 is not one
+
+- **Page:** [DoubleSnapback](https://senseis.xmp.net/?DoubleSnapback) and subpages
+- **Claim:** Intermediate tesuji. Chinese 双倒扑. Dump Japanese and Korean are `-`. A double snapback is when two separate snapbacks are joined. Feldmann’s bestiary gives another type; crossed or parallel may distinguish them. A third diagram is Malcolm’s “not a double snapback”: two circled White chains in atari and a snapback on the circled Black stone, but only one Black stone is in atari; that diagram is Snapback Problem 41. Five 1980 WeiQi problems, Black sente in all. Solution1–3 are `?`. `attempts0` and Attempts 5 have no content. Problem 1 attempt: White cannot play `a` or `b` because Black retakes. Problem 4 solution: the double snapback is Black 9; any reordering fails; wrong order at Black 1, 3, or 5 lets White prevent it. unkx80: leaving it alone after Black 5, the swing is 10 points. Solution 5: White cannot connect with 6 because 7 makes a double snapback. Live SL later added Japanese 両ウッテガエシ, Korean 양환격, and a sixth problem from Xuanxuan Qijing.
+- **Why checkable:** Read the two-separate-snapbacks sentence and the only-one-black-stone-in-atari sentence. The remainder test: each marked Black stone has one liberty; White’s capture of either leaves eight White stones with one liberty; Black retakes eight.
+- **Notes:** Immediate recapture is legal. Live extras are later than the 2009 dump.
+
+### Move one space further: if White `a`, Black captures three; the endgame vulgar move loses two points
+
+- **Page:** [MoveOneSpaceFurtherWithSnapback](https://senseis.xmp.net/?MoveOneSpaceFurtherWithSnapback) and `/Discussion`
+- **Claim:** Tesuji path after DoubleSnapback. Black to play and kill after the circled White stone. If White `a`, Black captures three stones with snapback. Black 1 uses snapback to move one space further. Otherwise White lives. unkx80: the technique also applies to endgame. Endgame solution notes the snapback of Black 3. Black 3 on the inferior diagram loses two points. Discussion original problem: if White `a`, Black captures **five** stones; Mef asks whether White can force the snapback into a ko with White 2. Live SL adds the motto sentence and says Black 1 ruins White’s second eye.
+- **Why checkable:** Read the dump capture-three sentence and the loses-two-points sentence. The remainder test plays Black 1, White at `a` capturing one, and Black’s recapture of three.
+- **Notes:** Dump killing diagram says three; discussion’s original-problem caption says five. Ko question on the discussion page is unanswered in the dump; no ko-rule test.
+
+### Remaining unread pages after Batch 21
+
+The named Snapback Workshop remainder 17–41, `DoubleSnapback`, and `MoveOneSpaceFurtherWithSnapback` are now read. Still thin or missing as dump HTML: Problem 0 solution; Problem 23 and 33 solutions; DoubleSnapback Solution1–3; Problem 41 Attempts. Live DoubleSnapback has a later Problem 6 that the 2009 dump does not. Humour pages were not in this batch.
+
+## High-value pages still not fully folded after Batch 21
+
+Batch 21 read Snapback Problems 17–41, DoubleSnapback, and MoveOneSpaceFurtherWithSnapback. Named remainder from Batch 20 is closed except dump-missing solution pages listed above.
+
+## Batch 21 sweep stats
+
+- Round check: `NEXT_TASKS.md` still Round 6; no Round 7 / `NEW_ASSIGNMENT`
+- HTML pages fully read: SnapbackProblem17–41 and surviving solution/attempts/discussion subpages; DoubleSnapback and attempts/solution subpages; MoveOneSpaceFurtherWithSnapback and Discussion
+- Batches 1–20 prefix sha256 before this append: `41a2cefc19386b5a03467dfbd59e89b403401e84faed27334f0c499a33a5e4c4`
+- New checkable findings this batch: 27
