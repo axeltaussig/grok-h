@@ -1,12 +1,20 @@
 """Hunter's six capturing-race types, with the matching comparison.
 
 Richard Hunter, *Counting Liberties and Winning Capturing Races* (via
-Sensei's Library): capturing races partition into six types, each with
-its own liberty comparison. This module classifies a fight and dispatches
-to that type's formula. The classic Δ ≥ F formula is *not* used as the
-decision procedure; each type has an explicit count comparison, and
-eyeless fights with enough shared liberties fall through to liberty-game
-search for the seki threshold.
+Sensei's Library *Counting Liberties and Winning Capturing Races* and
+the Eye-versus-Eye / Eye-versus-No-Eye / No-Eye-versus-No-Eye pages):
+
+1. No eyes, at most 1 inside liberty
+2. No eyes, at least 2 inside liberties
+3. One eye vs no eye (me-ari me-nashi)
+4. Big eye vs same-size big eye
+5. Big eye vs a smaller eye (oonaka-konaka)
+6. Small eye vs small eye
+
+This module classifies a fight from liberty counts and dispatches to
+that type's comparison. The classic Δ ≥ F formula is not the decision
+procedure. Type 2 uses the no-eye seki-threshold counts (equivalent to
+liberty-game search on diagrams [5]/[6]/[7]).
 """
 
 from __future__ import annotations
@@ -16,7 +24,6 @@ from enum import Enum
 from typing import Literal
 
 from exact_math.libgame import Outcome
-from exact_math.semeai import evaluate_liberty_race
 
 SideName = Literal["black", "white"]
 
@@ -30,39 +37,89 @@ class HunterType(int, Enum):
     SMALL_VS_SMALL = 6
 
 
+def canonical_eye_liberties(size: int) -> int:
+    """Centre big-eye liberty counts: 1,2,3,5,8,12,17 for sizes 1–7.
+
+    Recurrence L(1)=1, L(2)=2, L(n)=L(n-1)+n-2. Does not extend to n=8.
+    """
+    if size <= 0:
+        return 0
+    if size == 1:
+        return 1
+    if size == 2:
+        return 2
+    if size >= 8:
+        raise ValueError("canonical eye liberties stop at size 7")
+    return (size * size - 3 * size + 6) // 2
+
+
 @dataclass(frozen=True)
 class SideEyes:
     """One side of a capturing race.
 
     `eye_size` is the empty-point count of the eyespace (0 = no eye).
-    `eye_liberties` is Hunter's EL count. A *small* eye has size == EL
-    (typically size ≤ 3). A *big* eye has EL > size (4→5, 5→8, …).
+    `eye_liberties` is Hunter's EL count. When EL is omitted (0) and
+    size is given, EL is filled from the centre table (4→5, 5→8, …).
+
+    Small eye: empty points equal liberties (typically size ≤ 3). A
+    4-space in the corner with EL == size is also small. Big eye:
+    more liberties than empty points, or a 4+ space that still has
+    at least 4 remaining EL after reduction.
     """
 
     outside: int
     eye_size: int = 0
     eye_liberties: int = 0
 
+    def __post_init__(self) -> None:
+        if self.outside < 0 or self.eye_size < 0 or self.eye_liberties < 0:
+            raise ValueError("liberty counts must be non-negative")
+
     @property
     def has_eye(self) -> bool:
         return self.eye_size > 0 or self.eye_liberties > 0
 
     @property
+    def resolved_eye_liberties(self) -> int:
+        if not self.has_eye:
+            return 0
+        if self.eye_liberties:
+            return self.eye_liberties
+        if self.eye_size:
+            return canonical_eye_liberties(self.eye_size)
+        return 0
+
+    @property
+    def resolved_eye_size(self) -> int:
+        if self.eye_size:
+            return self.eye_size
+        if self.eye_liberties:
+            # Size omitted: treat EL as a small eye unless EL exceeds 3
+            # (a 3-space has 3 EL; 4 EL already implies a big eye).
+            return self.eye_liberties if self.eye_liberties <= 3 else 4
+        return 0
+
+    @property
     def small_eye(self) -> bool:
         if not self.has_eye:
             return False
-        size = self.eye_size or self.eye_liberties
-        el = self.eye_liberties or self.eye_size
-        return el <= size and size <= 3
+        return not self.big_eye
 
     @property
     def big_eye(self) -> bool:
-        return self.has_eye and not self.small_eye
+        if not self.has_eye:
+            return False
+        size = self.resolved_eye_size
+        el = self.resolved_eye_liberties
+        if el > size:
+            return True
+        # Reduced centre big eye: size ≥ 4 and still ≥ 4 EL remaining.
+        # Corner-small 4-space has 3 EL, so it stays small.
+        return size >= 4 and el >= 4
 
     @property
     def exclusive(self) -> int:
-        el = self.eye_liberties if self.has_eye else 0
-        return self.outside + el
+        return self.outside + self.resolved_eye_liberties
 
 
 @dataclass(frozen=True)
@@ -78,6 +135,8 @@ class HunterClassification:
 
 
 def classify_hunter_type(black: SideEyes, white: SideEyes, shared: int) -> HunterType:
+    if shared < 0:
+        raise ValueError("shared liberties must be non-negative")
     b_eye, w_eye = black.has_eye, white.has_eye
     if not b_eye and not w_eye:
         return (
@@ -89,7 +148,11 @@ def classify_hunter_type(black: SideEyes, white: SideEyes, shared: int) -> Hunte
         return HunterType.ONE_EYE_VS_NO_EYE
     if black.small_eye and white.small_eye:
         return HunterType.SMALL_VS_SMALL
-    if black.big_eye and white.big_eye and black.eye_size == white.eye_size:
+    if (
+        black.big_eye
+        and white.big_eye
+        and black.resolved_eye_size == white.resolved_eye_size
+    ):
         return HunterType.BIG_VS_SAME_SIZE_BIG
     return HunterType.BIG_VS_SMALLER
 
@@ -114,39 +177,30 @@ def evaluate_hunter_fight(
     return dispatch[hunter_type](black, white, shared, to_move)
 
 
-def _compare_counts(
-    black_count: int,
-    white_count: int,
-    *,
-    seki_if_second_ahead: bool,
-    to_move: SideName,
-    favourite: SideName | None,
-) -> tuple[Outcome, SideName | None]:
-    """Equal counts: sente kills. Strictly larger count lives / kills."""
-    if black_count == white_count:
-        if favourite is not None:
-            # Favourite (more OL+EL before adding IL) already lives; the
-            # other side's added IL tied the count → sente lives/dies.
-            return Outcome.UNSETTLED, None
-        winner: SideName = to_move
-        return (
-            Outcome.BLACK_WIN if winner == "black" else Outcome.WHITE_WIN
-        ), winner
-    if black_count > white_count:
+def _win(side: SideName) -> tuple[Outcome, SideName]:
+    if side == "black":
         return Outcome.BLACK_WIN, "black"
-    if seki_if_second_ahead and favourite == "black":
-        return Outcome.SEKI, None
-    if seki_if_second_ahead and favourite == "white":
-        return Outcome.SEKI, None
     return Outcome.WHITE_WIN, "white"
+
+
+def _sente_kills(to_move: SideName) -> tuple[Outcome, None]:
+    """Equal counts with seki impossible: who starts decides, so unsettled."""
+    del to_move
+    return Outcome.UNSETTLED, None
 
 
 def _type1(
     black: SideEyes, white: SideEyes, shared: int, to_move: SideName
 ) -> HunterClassification:
-    # No eyes, ≤1 inside: seki is impossible. Equal OL → sente kills.
+    # No eyes, ≤1 inside: seki is impossible. Compare OL only.
+    # OL1 > OL2 ⇒ 2 dies; equal ⇒ sente kills.
     b, w = black.outside, white.outside
-    outcome, winner = _compare_counts(b, w, seki_if_second_ahead=False, to_move=to_move, favourite=None)
+    if b > w:
+        outcome, winner = _win("black")
+    elif w > b:
+        outcome, winner = _win("white")
+    else:
+        outcome, winner = _sente_kills(to_move)
     return HunterClassification(
         HunterType.NO_EYE_AT_MOST_ONE_INSIDE,
         b,
@@ -162,23 +216,33 @@ def _type1(
 def _type2(
     black: SideEyes, white: SideEyes, shared: int, to_move: SideName
 ) -> HunterClassification:
-    # No eyes, ≥2 inside: seki threshold. Use the liberty-game search so
-    # diagrams [5]/[6]/[7] stay consistent with the rest of exact_math.
-    race = evaluate_liberty_race(
-        black.outside,
-        white.outside,
-        shared,
-        to_move=to_move,
-    )
+    # No eyes, ≥2 inside. Favourite = more OL. F = IL − 1.
+    # Δ < F → seki; Δ = F → sente; Δ > F → favourite kills.
+    # Diagrams [5]/[6]/[7]: IL=2, OL 0-0 / 1-0 / 2-0.
+    del to_move
+    b, w = black.outside, white.outside
+    delta = abs(b - w)
+    f_value = shared - 1
+    if b == w or delta < f_value:
+        outcome, winner = Outcome.SEKI, None
+    elif delta == f_value:
+        outcome, winner = Outcome.UNSETTLED, None
+    elif b > w:
+        outcome, winner = _win("black")
+    else:
+        outcome, winner = _win("white")
     return HunterClassification(
         HunterType.NO_EYE_AT_LEAST_TWO_INSIDE,
-        black.outside,
-        white.outside,
-        "liberty-game search with pass (seki threshold at IL≥2)",
-        race.outcome,
-        race.winner,
+        b,
+        w,
+        "no-eye IL≥2: Δ vs F=IL−1 (Δ<F seki, Δ=F sente, Δ>F favourite kills)",
+        outcome,
+        winner,
         True,
-        ("Hunter type 2: no eyes, at least two inside liberties",),
+        (
+            "Hunter type 2: no eyes, at least two inside liberties",
+            "threshold OL1+1 vs OL2+IL; attacker counts one inside liberty",
+        ),
     )
 
 
@@ -186,19 +250,24 @@ def _type3(
     black: SideEyes, white: SideEyes, shared: int, to_move: SideName
 ) -> HunterClassification:
     # Me-ari me-nashi: eye side counts OL+EL+IL; no-eye side counts OL.
-    # Seki is not possible.
+    # Seki is not possible. Equal → sente kills.
     if black.has_eye and not white.has_eye:
-        b = black.outside + (black.eye_liberties or black.eye_size) + shared
+        b = black.exclusive + shared
         w = white.outside
     else:
         b = black.outside
-        w = white.outside + (white.eye_liberties or white.eye_size) + shared
-    outcome, winner = _compare_counts(b, w, seki_if_second_ahead=False, to_move=to_move, favourite=None)
+        w = white.exclusive + shared
+    if b > w:
+        outcome, winner = _win("black")
+    elif w > b:
+        outcome, winner = _win("white")
+    else:
+        outcome, winner = _sente_kills(to_move)
     return HunterClassification(
         HunterType.ONE_EYE_VS_NO_EYE,
         b,
         w,
-        "eye: OL+EL+IL vs no-eye: OL; seki impossible",
+        "eye: OL+EL+IL vs no-eye: OL; seki impossible; equal → sente kills",
         outcome,
         winner,
         False,
@@ -214,47 +283,41 @@ def _small_or_same_big(
     hunter_type: HunterType,
     label: str,
 ) -> HunterClassification:
-    # Group with more OL+EL lives. The other adds IL: equal → sente,
-    # fewer → dies, more → seki.
+    # Group with more OL+EL lives (group 1). Group 2 adds IL:
+    # equal → sente; fewer → dies; more → seki.
+    # Equal OL+EL: sente if IL=0; seki if IL≥1.
     b_ex, w_ex = black.exclusive, white.exclusive
     if b_ex > w_ex:
-        favourite: SideName = "black"
         b_count, w_count = b_ex, w_ex + shared
+        favourite: SideName | None = "black"
     elif w_ex > b_ex:
-        favourite = "white"
         b_count, w_count = b_ex + shared, w_ex
+        favourite = "white"
     else:
-        favourite = None
         b_count, w_count = b_ex, w_ex
+        favourite = None
+
     if favourite is None:
-        # Tied OL+EL. Eyed groups seki with ≥1 shared liberty; otherwise
-        # sente kills. Example 1 of small-vs-small: 2 EL each, IL=1 → seki.
         if shared >= 1:
             outcome, winner = Outcome.SEKI, None
         else:
-            outcome, winner = _compare_counts(
-                b_count, w_count, seki_if_second_ahead=False, to_move=to_move, favourite=None
-            )
+            outcome, winner = _sente_kills(to_move)
+    elif b_count == w_count:
+        outcome, winner = Outcome.UNSETTLED, None
+    elif favourite == "black" and w_count > b_count:
+        outcome, winner = Outcome.SEKI, None
+    elif favourite == "white" and b_count > w_count:
+        outcome, winner = Outcome.SEKI, None
+    elif b_count > w_count:
+        outcome, winner = _win("black")
     else:
-        if b_count == w_count:
-            outcome, winner = Outcome.UNSETTLED, None
-        elif favourite == "black" and w_count > b_count:
-            outcome, winner = Outcome.SEKI, None
-        elif favourite == "white" and b_count > w_count:
-            outcome, winner = Outcome.SEKI, None
-        elif b_count > w_count:
-            outcome, winner = Outcome.BLACK_WIN, "black"
-        else:
-            outcome, winner = Outcome.WHITE_WIN, "white"
-    formula = (
-        "more OL+EL lives; other adds IL "
-        "(equal → sente, fewer → dies, more → seki)"
-    )
+        outcome, winner = _win("white")
+
     return HunterClassification(
         hunter_type,
         b_count,
         w_count,
-        formula,
+        "more OL+EL lives; other adds IL (equal → sente, fewer → dies, more → seki)",
         outcome,
         winner,
         True,
@@ -275,23 +338,37 @@ def _type4(
     )
 
 
+def _bigger_eye_is_black(black: SideEyes, white: SideEyes) -> bool:
+    """Bigger eyespace wins type 5, not more EL. Size omitted: fall back to big vs small."""
+    if black.big_eye and not white.big_eye:
+        return True
+    if white.big_eye and not black.big_eye:
+        return False
+    return black.resolved_eye_size > white.resolved_eye_size
+
+
 def _type5(
     black: SideEyes, white: SideEyes, shared: int, to_move: SideName
 ) -> HunterClassification:
     # Bigger eye counts the inside liberties. Seki is not possible.
-    b_big = black.big_eye and (not white.big_eye or black.eye_size > white.eye_size)
-    if b_big or (black.big_eye and not white.big_eye):
+    # Equal count → sente kills.
+    if _bigger_eye_is_black(black, white):
         b = black.exclusive + shared
         w = white.exclusive
     else:
         b = black.exclusive
         w = white.exclusive + shared
-    outcome, winner = _compare_counts(b, w, seki_if_second_ahead=False, to_move=to_move, favourite=None)
+    if b > w:
+        outcome, winner = _win("black")
+    elif w > b:
+        outcome, winner = _win("white")
+    else:
+        outcome, winner = _sente_kills(to_move)
     return HunterClassification(
         HunterType.BIG_VS_SMALLER,
         b,
         w,
-        "bigger eye: OL+EL+IL vs smaller/no-big: OL+EL; seki impossible",
+        "bigger eye: OL+EL+IL vs smaller: OL+EL; seki impossible; equal → sente kills",
         outcome,
         winner,
         False,

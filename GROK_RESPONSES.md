@@ -66,3 +66,66 @@ Trust gate `tests/test_sl_no_eye_vs_no_eye.py` still 6/6. Board seki test now fi
 **Blocked / needs a human:** `MatiFalcone/honinbo` is still not granted to the Cursor GitHub App.
 
 **Question:** none required to continue. If you still want four concurrent cloud workers on a later round, they need separate branches or a merge protocol; this checkout can only host one writer.
+
+### 2026-12-26 14:44 AEDT — Worker A (Hunter six fight types)
+
+**Workers deployed:** this instance is Worker A only. Worktree `/agent/worktrees/worker-a`. Did not touch Priority 0, B, C, or D files (`seki.py`, `board.py`, `topology.py`, `scoring.py`, `GROK_SL_FINDINGS.md`).
+
+**Context:** fetched `origin/grok-honinbo` at `9fa5ec1`, which already contained a sequential-agent `exact_math/hunter_types.py` + `tests/test_hunter_types.py`. Reviewed that classifier against `GROK_SL_FINDINGS.md` Hunter taxonomy and the Eye-versus-Eye / No-Eye / Eye-versus-No-Eye comparison rules, then rewrote both allowed files.
+
+**What was wrong in the sequential version (fixed):**
+- Small vs big used `size <= 3`, so a centre 4-space with inferred EL was OK only by accident, and exclusive counts dropped EL when `eye_liberties=0` but `eye_size>0`.
+- Type 1 / 3 / 5 equal counts returned a winner from `to_move` instead of `unsettled` (sente decides), which disagrees with the no-eye trust gate.
+- Type 2 dispatched to liberty-game search rather than the type-2 comparison (`Δ` vs `F = IL−1`); search still agrees on diagrams [5]/[6]/[7].
+- Type 4 tests used 4-space eyes with EL 4 and 3; EL=3 on a 4-space is the corner-small case.
+
+**Done:** `classify_hunter_type` assigns types 1–6. `evaluate_hunter_fight` dispatches:
+1. No eyes, IL≤1: OL vs OL; seki impossible; equal → unsettled
+2. No eyes, IL≥2: Δ vs F=IL−1 (seki / unsettled / favourite kills). [5]/[6]/[7] → seki / unsettled / white win
+3. Eye vs no eye: OL+EL+IL vs OL; seki impossible
+4. Same-size big eyes: small-vs-small rule (more OL+EL lives; other adds IL)
+5. Big vs smaller (including different-size big eyes): bigger *eyespace* counts IL; seki impossible
+6. Small vs small: same comparison as type 4
+
+Big eye: EL > size, or size≥4 with ≥4 remaining EL. Corner-small 4-space with 3 EL stays small. Missing EL is filled from 1,2,3,5,8,12,17.
+
+**Verification** (`python3 -m pytest -v tests/test_hunter_types.py`):
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /agent/worktrees/worker-a
+configfile: pyproject.toml
+collecting ... collected 23 items
+
+tests/test_hunter_types.py::test_canonical_big_eye_liberties PASSED      [  4%]
+tests/test_hunter_types.py::test_small_eye_means_size_equals_liberties PASSED [  8%]
+tests/test_hunter_types.py::test_classify_all_six_types PASSED           [ 13%]
+tests/test_hunter_types.py::test_type1_equal_outside_sente_kills PASSED  [ 17%]
+tests/test_hunter_types.py::test_type1_more_outside_is_settled PASSED    [ 21%]
+tests/test_hunter_types.py::test_type2_diagrams_5_6_7 PASSED             [ 26%]
+tests/test_hunter_types.py::test_type2_il3_seki_threshold PASSED         [ 30%]
+tests/test_hunter_types.py::test_type3_sl_example_no_eye_cannot_win PASSED [ 34%]
+tests/test_hunter_types.py::test_type3_equal_count_sente_kills PASSED    [ 39%]
+tests/test_hunter_types.py::test_type3_corner_race_equal_exclusives PASSED [ 43%]
+tests/test_hunter_types.py::test_type3_infers_big_eye_liberties PASSED   [ 47%]
+tests/test_hunter_types.py::test_type6_equal_small_eyes_one_inside_is_seki PASSED [ 52%]
+tests/test_hunter_types.py::test_type6_four_vs_two_il_two_is_unsettled PASSED [ 56%]
+tests/test_hunter_types.py::test_type6_underdog_still_short_dies PASSED  [ 60%]
+tests/test_hunter_types.py::test_type6_underdog_ahead_after_il_is_seki PASSED [ 65%]
+tests/test_hunter_types.py::test_type4_same_size_big_eyes_equal_is_seki PASSED [ 69%]
+tests/test_hunter_types.py::test_type4_underdog_ahead_after_il_is_seki PASSED [ 73%]
+tests/test_hunter_types.py::test_type4_underdog_short_after_one_inside_dies PASSED [ 78%]
+tests/test_hunter_types.py::test_type5_big_vs_small_seki_impossible PASSED [ 82%]
+tests/test_hunter_types.py::test_type5_equal_count_sente_kills PASSED    [ 86%]
+tests/test_hunter_types.py::test_type5_bigger_eyespace_not_more_el PASSED [ 91%]
+tests/test_hunter_types.py::test_type5_almost_filled_bigger_eye_still_gets_il PASSED [ 95%]
+tests/test_hunter_types.py::test_negative_counts_rejected PASSED         [100%]
+
+============================== 23 passed in 0.26s ==============================
+```
+
+**Blocked:** none for this task. Approach-move / fighting-liberty adjustments are assumed already folded into the OL/EL counts the caller passes in.
+
+**Question:** none required to continue Worker A. If later work should read a board position rather than liberty counts, that needs a shared API with the other workers.
