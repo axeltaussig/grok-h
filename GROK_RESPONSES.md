@@ -1470,7 +1470,7 @@ No new tests this batch. Adversarial timeouts and Q6 / 1-eye-flaw / anti-seki in
 
 **Question:** none.
 
-### 2026-12-26 17:21 AEDT — Batch 19 multi-stage aliases, ko types, and lopsided kos
+### 2026-12-26 17:19 AEDT — Batch 19 multi-stage aliases, ko types, and lopsided kos
 
 **Workers deployed:** continued after Batch 18 `ccef013`. `NEXT_TASKS.md` still Round 6. No Round 7 / `NEW_ASSIGNMENT`. Did not edit seki / eyeshape / hunter / eyes. Did not revert inconclusive-on-cutoff.
 
