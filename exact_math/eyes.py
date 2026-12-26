@@ -1,8 +1,10 @@
 """Eye-size and eye-shape classifier.
 
 Geometry in, classification out. Shape names and kill counts follow
-Sensei's Library KillableEyeShapes and TableOfEyeshapes. Corner and
-edge exceptions are flagged rather than treated as centre shapes.
+Sensei's Library KillableEyeShapes and TableOfEyeshapes. Corner
+exceptions (rectangular six / eight, square nine, bent four, and the
+"big eyes can be small in the corner" liberty correction) override the
+centre table. Side rectangular six keeps the centre status.
 """
 
 from __future__ import annotations
@@ -25,6 +27,8 @@ class EyeClassification:
     vital_points: tuple[Point, ...]
     location: Location
     notes: tuple[str, ...] = ()
+    outside_liberties: int | None = None
+    local_result: str | None = None
 
     @property
     def killable(self) -> bool:
@@ -159,6 +163,20 @@ _CATALOG_RAW = [
         3,
         17,
     ),
+    _shape(
+        [(r, c) for r in range(2) for c in range(4)],
+        "rectangular eight",
+        "alive",
+        None,
+        None,
+    ),
+    _shape(
+        [(r, c) for r in range(3) for c in range(3)],
+        "square nine",
+        "alive",
+        None,
+        None,
+    ),
 ]
 
 _CATALOG = {canon: meta for canon, meta in _CATALOG_RAW}
@@ -167,10 +185,13 @@ _CATALOG = {canon: meta for canon, meta in _CATALOG_RAW}
 def classify_points(
     points: Iterable[Point],
     location: Location = "center",
+    outside_liberties: int | None = None,
 ) -> EyeClassification:
     pts = tuple(sorted(set(points)))
     if not pts:
         raise ValueError("eye space is empty")
+    if outside_liberties is not None and outside_liberties < 0:
+        raise ValueError("outside liberties must be non-negative")
     size = len(pts)
     canon = canonical(pts)
     notes: list[str] = []
@@ -187,18 +208,40 @@ def classify_points(
         name = meta["name"]
         vital = _vital_in_original(pts, meta)
 
-    if location == "corner" and name == "bent four":
-        status = "unsettled"
-        stones = 1
-        notes.append("bent four in the corner is killable; centre bent four is alive")
-    if location == "corner" and name == "rectangular six":
-        status = "unsettled"
-        stones = 1
-        notes.append("rectangular six in the corner is not the centre classification")
+    local_result: str | None = None
+    corner_exception = False
+
+    if location == "edge" and name == "rectangular six":
+        notes.append(
+            "rectangular six on the side keeps the centre status: alive, "
+            "vital points miai"
+        )
+
+    if location == "corner":
+        (
+            status,
+            stones,
+            liberties,
+            vital,
+            local_result,
+            corner_exception,
+            corner_notes,
+        ) = _apply_corner_rules(
+            pts,
+            name=name,
+            size=size,
+            status=status,
+            stones=stones,
+            liberties=liberties,
+            vital=vital,
+            outside_liberties=outside_liberties,
+        )
+        notes.extend(corner_notes)
+
     if location != "center" and size >= 4:
         notes.append("big eyes can be small on the edge or in the corner")
 
-    if size >= 8:
+    if size >= 8 and not corner_exception:
         status = "alive"
         stones = None
         liberties = None
@@ -213,6 +256,8 @@ def classify_points(
         vital_points=vital,
         location=location,
         notes=tuple(notes),
+        outside_liberties=outside_liberties,
+        local_result=local_result,
     )
 
 
@@ -263,8 +308,260 @@ def _vital_in_original(points: tuple[Point, ...], meta: dict) -> tuple[Point, ..
 def classify_eye_shape(
     points: Iterable[Point],
     location: Location = "center",
+    outside_liberties: int | None = None,
 ) -> EyeClassification:
-    return classify_points(points, location=location)
+    return classify_points(
+        points, location=location, outside_liberties=outside_liberties
+    )
+
+
+def _corner_anchor(points: tuple[Point, ...]) -> Point:
+    """Guess the 1-1 point of a corner eyespace.
+
+    Prefer a point that sits on both minimum row and minimum column
+    (top-left embedding). Otherwise use the occupied bounding-box corner
+    nearest the origin of the normalized shape.
+    """
+    rows = [r for r, _ in points]
+    cols = [c for _, c in points]
+    min_r, min_c = min(rows), min(cols)
+    max_r, max_c = max(rows), max(cols)
+    occupied = set(points)
+    candidates = [
+        (min_r, min_c),
+        (min_r, max_c),
+        (max_r, min_c),
+        (max_r, max_c),
+    ]
+    for cand in candidates:
+        if cand in occupied:
+            return cand
+    return (min_r, min_c)
+
+
+def _points_on_corner_arms(
+    points: tuple[Point, ...], anchor: Point
+) -> tuple[int, int]:
+    ar, ac = anchor
+    on_row = sum(1 for r, _ in points if r == ar)
+    on_col = sum(1 for _, c in points if c == ac)
+    return on_row, on_col
+
+
+def _two_two_point(points: tuple[Point, ...], anchor: Point) -> Point | None:
+    ar, ac = anchor
+    occupied = set(points)
+    rows = {r for r, _ in points}
+    cols = {c for _, c in points}
+    dr = 1 if any(r > ar for r in rows) else -1
+    dc = 1 if any(c > ac for c in cols) else -1
+    candidate = (ar + dr, ac + dc)
+    if candidate in occupied:
+        return candidate
+    return None
+
+
+def _apply_corner_rules(
+    points: tuple[Point, ...],
+    *,
+    name: str,
+    size: int,
+    status: Status,
+    stones: int | None,
+    liberties: int | None,
+    vital: tuple[Point, ...],
+    outside_liberties: int | None,
+) -> tuple[
+    Status,
+    int | None,
+    int | None,
+    tuple[Point, ...],
+    str | None,
+    bool,
+    list[str],
+]:
+    notes: list[str] = []
+    local_result: str | None = None
+    exception = False
+    anchor = _corner_anchor(points)
+    two_two = _two_two_point(points, anchor)
+
+    if name == "square four":
+        liberties = 3
+        notes.append(
+            "squared four in the corner has 3 liberties, not 5; "
+            "preventing the inner eye leaves 2"
+        )
+        local_result = "dead; 3 liberties (2 after preventing the inner eye)"
+
+    if name == "bulky five":
+        on_row, on_col = _points_on_corner_arms(points, anchor)
+        stay_big = max(on_row, on_col) >= 3
+        if stay_big:
+            liberties = 7
+            notes.append(
+                "bulky five in this corner orientation stays a big eye: "
+                "7 liberties vs 5, big-eye side wins"
+            )
+            local_result = "big eye; 7 vs 5"
+        else:
+            liberties = 3
+            notes.append(
+                "bulky five in this corner orientation needs a 2-move "
+                "exchange first: 5-2=3 liberties, dead even with sente"
+            )
+            local_result = "small after exchange; 3 vs 5"
+
+    if size == 6:
+        liberties = 6
+        notes.append(
+            "six-point big eye in the corner: count 8-2=6, not 11; "
+            "sente wins an equal race"
+        )
+        if local_result is None:
+            local_result = "6 liberties, not 11"
+
+    if name == "bent four":
+        exception = True
+        if outside_liberties is not None and outside_liberties >= 2:
+            status = "alive"
+            stones = 2
+            notes.append(
+                "bent four in the corner with ≥2 outside liberties is alive: "
+                "oshitsubushi works"
+            )
+            local_result = "alive"
+        else:
+            status = "unsettled"
+            stones = 1
+            notes.append(
+                "bent four in the corner is killable; centre bent four is alive"
+            )
+            if outside_liberties is None or outside_liberties < 2:
+                notes.append(
+                    "fewer than two outside liberties: attacker can start a ko"
+                )
+            local_result = "ko" if outside_liberties in {0, 1} else "unsettled"
+        if two_two is not None:
+            vital = (two_two,)
+
+    if name == "rectangular six":
+        exception = True
+        if two_two is not None:
+            vital = (two_two,)
+        if outside_liberties is None:
+            status = "unsettled"
+            stones = 1
+            notes.append(
+                "rectangular six in the corner depends on outside liberties: "
+                "0 dead / 1 ko / ≥2 alive; centre status is alive"
+            )
+            local_result = "depends on outside liberties"
+        elif outside_liberties == 0:
+            status = "dead"
+            stones = 0
+            notes.append(
+                "rectangular six in the corner, 0 outside liberties: "
+                "attacker kills unconditionally at the vital point; "
+                "defender lives with 5 points at a or b"
+            )
+            local_result = "dead if attacker first"
+        elif outside_liberties == 1:
+            status = "unsettled"
+            stones = 1
+            notes.append(
+                "rectangular six in the corner, 1 outside liberty: ko "
+                "(rogue ko). Defender throw-in is required, else bent four "
+                "in the corner. Attacker must win the ko twice to kill; "
+                "defender once to live. Killing placement fails: defender "
+                "is not in atari"
+            )
+            local_result = "ko"
+        else:
+            status = "alive"
+            stones = 2
+            notes.append(
+                "rectangular six in the corner, ≥2 outside liberties: "
+                "unconditionally alive; oshitsubushi works because ≥2 "
+                "liberties remain"
+            )
+            local_result = "alive"
+
+    if name == "rectangular eight":
+        exception = True
+        if outside_liberties is None or outside_liberties == 0:
+            status = "unsettled"
+            stones = None
+            liberties = None
+            notes.append(
+                "rectangular eight in the corner, 0 outside liberties: "
+                "hyperactive. Komaster attacker can often make sente seki; "
+                "variation is 10,000-year ko, usually worse than seki"
+            )
+            local_result = "hyperactive; sente seki or 10,000-year ko"
+        else:
+            status = "alive"
+            stones = None
+            liberties = None
+            notes.append(
+                "rectangular eight in the corner, ≥1 outside liberty: "
+                "alive with 7 points (throw-in + oiotoshi; without the "
+                "liberty the throw-in is self-atari)"
+            )
+            local_result = "alive with 7 points"
+
+    if name == "square nine":
+        exception = True
+        if two_two is not None:
+            vital = (two_two,)
+        if outside_liberties is None or outside_liberties == 0:
+            status = "unsettled"
+            stones = 1
+            liberties = None
+            notes.append(
+                "square nine in the corner, 0 outside liberties: attacker "
+                "can force sente seki at the vital point; 2 and 4 are miai. "
+                "A defender move exists that avoids the 10,000-year ko. "
+                "If the defender tenukis after the attack, the eyespace is "
+                "almost-filled with bulky five and the group is dead"
+            )
+            local_result = "sente seki; tenuki dies to bulky five"
+        elif outside_liberties == 1:
+            status = "unsettled"
+            stones = 1
+            liberties = None
+            notes.append(
+                "square nine in the corner, 1 outside liberty: same main "
+                "line as 0 OL, except the attacker must play in gote to "
+                "make seki"
+            )
+            local_result = "gote seki"
+        else:
+            status = "alive"
+            stones = None
+            liberties = None
+            notes.append(
+                "square nine in the corner, ≥2 outside liberties: the seki "
+                "attempt fails. Hyperactive if the attacker is komaster; "
+                "otherwise gote seki remains available to the attacker only "
+                "as a concession"
+            )
+            local_result = "alive; seki attempt fails"
+
+    if size >= 4 and name not in {
+        "square four",
+        "bulky five",
+        "rectangular six",
+        "rectangular eight",
+        "square nine",
+        "bent four",
+    }:
+        notes.append(
+            "corner geometry can void extra eye liberties; do not use the "
+            "centre big-eye table unchanged"
+        )
+
+    return status, stones, liberties, vital, local_result, exception, notes
 
 
 def infer_location(points: Iterable[Point], board_size: int) -> Location:

@@ -318,3 +318,59 @@ Hang terminates. SL [5]/[6]/[7] trust gate still 6/6.
 **Blocked / needs a human:** `MatiFalcone/honinbo` is still not granted to the Cursor GitHub App.
 
 **Question:** none required to continue Worker H. Remaining optional SL depth: miai discussion game trees, Under the Stones problem solutions 1–11, and the `?` notcher-table cells.
+
+### 2026-12-26 15:00 AEDT — Worker G (concurrent): corner/side eye-shape classifier
+
+**Workers deployed:** this instance is Worker G only. Worktree `/agent/worktrees/worker-g`. Did not do E, F, or H. Allowed files: `exact_math/eyes.py`, `tests/test_eyes.py`, `GROK_RESPONSES.md`. Did not touch `board_liberties.py`, `hunter_types.py`, `seki.py`, or `GROK_SL_FINDINGS.md`.
+
+**Context:** fetched `origin/grok-honinbo` at `e1e7e31`. Centre catalog was already in `eyes.py`. Corner handling was a stub: bent four always unsettled, rectangular six always unsettled, and every 8+ space forced alive. That last override is wrong for rectangular eight and square nine in the corner.
+
+**Done:** extended `classify_points` with `outside_liberties`. Corner rules, tested against the SL diagrams named in `GROK_SL_FINDINGS.md`:
+
+- Rectangular six in the corner: 0 OL dead / 1 OL ko (attacker must win twice) / ≥2 OL alive. Side rectangular six stays centre-alive.
+- Rectangular eight in the corner: 0 OL hyperactive (sente seki / 10,000-year ko); ≥1 OL alive with 7 points. Centre rectangular eight stays alive. The blanket “8 points are alive” rule no longer fires for this corner shape.
+- Square nine in the corner: 0 OL sente seki (tenuki → bulky-five death); 1 OL gote seki; ≥2 OL seki attempt fails. Vital point is the 2-2.
+- Big eyes can be small in the corner: squared four 3 liberties not 5 (2 after preventing the inner eye); bulky five shrinks to 3 vs 5 in one orientation and stays 7 vs 5 in the other; six-point corner eye counts 6, not 11.
+- Bent four in the corner: still unsettled with <2 OL (existing test); ≥2 OL alive via oshitsubushi.
+
+**Verification** (`python3 -m pytest -v tests/test_eyes.py`):
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /agent/worktrees/worker-g
+configfile: pyproject.toml
+collecting ... collected 22 items
+
+tests/test_eyes.py::test_straight_and_bent_three_are_unsettled PASSED    [  4%]
+tests/test_eyes.py::test_square_four_is_dead_pyramid_four_is_unsettled PASSED [  9%]
+tests/test_eyes.py::test_straight_four_and_bent_four_are_alive_in_the_centre PASSED [ 13%]
+tests/test_eyes.py::test_bent_four_in_the_corner_is_not_centre_alive PASSED [ 18%]
+tests/test_eyes.py::test_bulky_five_crossed_five_and_rabbity_six PASSED  [ 22%]
+tests/test_eyes.py::test_eight_points_are_alive PASSED                   [ 27%]
+tests/test_eyes.py::test_rectangular_six_centre_and_side_are_alive PASSED [ 31%]
+tests/test_eyes.py::test_rectangular_six_in_the_corner_zero_outside_liberties_is_dead PASSED [ 36%]
+tests/test_eyes.py::test_rectangular_six_in_the_corner_one_outside_liberty_is_ko PASSED [ 40%]
+tests/test_eyes.py::test_rectangular_six_in_the_corner_two_outside_liberties_is_alive PASSED [ 45%]
+tests/test_eyes.py::test_rectangular_six_in_the_corner_without_ol_is_not_centre_alive PASSED [ 50%]
+tests/test_eyes.py::test_rectangular_eight_in_the_corner_zero_ol_is_hyperactive PASSED [ 54%]
+tests/test_eyes.py::test_rectangular_eight_in_the_corner_one_ol_is_alive_with_seven_points PASSED [ 59%]
+tests/test_eyes.py::test_rectangular_eight_in_the_centre_stays_alive PASSED [ 63%]
+tests/test_eyes.py::test_square_nine_in_the_corner_zero_ol_is_sente_seki PASSED [ 68%]
+tests/test_eyes.py::test_square_nine_in_the_corner_one_ol_is_gote_seki PASSED [ 72%]
+tests/test_eyes.py::test_square_nine_in_the_corner_two_ol_seki_attempt_fails PASSED [ 77%]
+tests/test_eyes.py::test_square_nine_in_the_centre_is_alive PASSED       [ 81%]
+tests/test_eyes.py::test_square_four_in_the_corner_has_three_liberties_not_five PASSED [ 86%]
+tests/test_eyes.py::test_bulky_five_corner_orientations_match_liberty_race_counts PASSED [ 90%]
+tests/test_eyes.py::test_six_point_corner_eye_counts_six_not_eleven PASSED [ 95%]
+tests/test_eyes.py::test_bent_four_in_the_corner_with_two_outside_liberties_is_alive PASSED [100%]
+
+============================== 22 passed in 0.06s ==============================
+```
+
+Full suite on this worktree: 75 passed in 0.45s. Trust gate still 6/6.
+
+**Blocked:** none for Worker G. Caller still supplies `location` and `outside_liberties`; this module does not read a board.
+
+**Question:** none required to continue Worker G. Worker E’s board extractor can pass corner location and OL into this classifier.
